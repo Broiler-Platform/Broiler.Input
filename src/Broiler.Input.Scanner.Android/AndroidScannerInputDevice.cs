@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   12
+// Annotated:        12/12
+// Exempt:           11
+// Human-reviewed:   0/12
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         10/10
+// Resource impact:  3/10 max
+// Unverified:       12
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Collections.Generic;
 using System.Threading;
@@ -9,6 +26,9 @@ namespace Broiler.Input.Scanner.Android;
 /// <summary>
 /// A <see cref="ScannerInputDevice"/> driven by the Android host Activity (such as system document scanner intents or network eSCL bridges).
 /// </summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=4008CF
+// Hairs-Falsified-If: State and CaptureState checks and SetNegotiatedFormat run outside _gate while DeliverScannedPage dispatches toDeliver after releasing _gate without disposing it on exception or concurrent stop.
+// Hairs-Human:        PENDING
 public sealed class AndroidScannerInputDevice(
     InputDeviceDescriptor descriptor,
     AndroidUptimeInputClock clock,
@@ -29,6 +49,9 @@ public sealed class AndroidScannerInputDevice(
     private long _formatChangedCount;
     private long _bytesTransferred;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=E30AF6
+    // Hairs-Falsified-If: State check, SetNegotiatedFormat, and TransitionCaptureTo run outside _gate across await base.StartAsync, allowing concurrent lifecycle calls to race on capture state and reset counters.
+    // Hairs-Human:        PENDING
     public override async ValueTask StartAsync(CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -63,6 +86,9 @@ public sealed class AndroidScannerInputDevice(
         TransitionCaptureTo(ScannerCaptureState.Scanning);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=1E83AB
+    // Hairs-Falsified-If: State and CaptureState checks and TransitionCaptureTo occur outside _gate across await base.StopAsync, allowing concurrent page delivery or stop calls to race with queue clearing.
+    // Hairs-Human:        PENDING
     public override async ValueTask StopAsync(CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -82,6 +108,9 @@ public sealed class AndroidScannerInputDevice(
         TransitionCaptureTo(ScannerCaptureState.Stopped);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=3A23C3
+    // Hairs-Falsified-If: _gate is released before await base.CloseAsync and TransitionCaptureTo, allowing concurrent DeliverScannedPage calls to enqueue or dispatch a lease during close.
+    // Hairs-Human:        PENDING
     public override async ValueTask CloseAsync(CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -98,6 +127,8 @@ public sealed class AndroidScannerInputDevice(
     /// <summary>
     /// Reports intermediate scan progress from the Android host.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=192189
+    // Hairs-Human:        PENDING
     public void ReportProgress(
         long pageNumber,
         double progressFraction,
@@ -117,6 +148,9 @@ public sealed class AndroidScannerInputDevice(
     /// <summary>
     /// Delivers a scanned page buffer acquired by the Android host into the bounded scanner pipeline.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=475C45
+    // Hairs-Falsified-If: CanDeliverInput and CaptureState are checked outside _gate and toDeliver is passed to RaisePageReady after releasing _gate without disposing toDeliver if RaisePageReady throws or the device stops concurrently.
+    // Hairs-Human:        PENDING
     public bool DeliverScannedPage(
         byte[] pixelBytes,
         int width,
@@ -240,6 +274,8 @@ public sealed class AndroidScannerInputDevice(
     /// <summary>
     /// Marks the current multi-page scan batch completed when the Android host finishes returning pages.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=2985F4
+    // Hairs-Human:        PENDING
     public void CompleteBatch(long eventTimeMilliseconds = 0)
     {
         ThrowIfDisposed();
@@ -253,6 +289,9 @@ public sealed class AndroidScannerInputDevice(
     /// <summary>
     /// Reports a hardware or host scanner fault (such as paper jam, feeder empty, or user cancellation).
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=D59B7A
+    // Hairs-Falsified-If: _gate is released after ClearQueueLocked before MarkCaptureInvalidated or MarkCaptureFaulted, allowing concurrent DeliverScannedPage calls to deliver pages before the fault state transition takes effect.
+    // Hairs-Human:        PENDING
     public void ReportFault(
         ScannerFaultCode faultCode,
         string message,
@@ -273,6 +312,9 @@ public sealed class AndroidScannerInputDevice(
             MarkCaptureFaulted(fault, faultCode);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=64EA1C
+    // Hairs-Falsified-If: _gate is released after ClearQueueLocked before MarkCaptureInvalidated, allowing concurrent page delivery to race with device removal invalidation.
+    // Hairs-Human:        PENDING
     void IAndroidInputDevice.NotifyRemoved(InputFault fault)
     {
         lock (_gate)
@@ -284,6 +326,9 @@ public sealed class AndroidScannerInputDevice(
         MarkCaptureInvalidated(fault, ScannerFaultCode.None);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=0AD6D1
+    // Hairs-Falsified-If: CaptureState is checked outside _gate and _gate is released before MarkCaptureFaulted, allowing concurrent page delivery or state transitions to race with capture-lost queue cleanup.
+    // Hairs-Human:        PENDING
     void IAndroidInputDevice.NotifyCaptureLost(string reason)
     {
         if (CaptureState != ScannerCaptureState.Scanning)
@@ -303,12 +348,18 @@ public sealed class AndroidScannerInputDevice(
         MarkCaptureFaulted(AndroidInputFaults.CaptureLost(reason), ScannerFaultCode.TransferAborted);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=BD68A3
+    // Hairs-Falsified-If: _queue is drained and leases are disposed without asserting _gate.IsHeldByCurrentThread, so calling ClearQueueLocked unlocked can corrupt _queue or double-dispose ScannerPageLease instances.
+    // Hairs-Human:        PENDING
     private void ClearQueueLocked()
     {
         while (_queue.TryDequeue(out ScannerPageLease? lease))
             lease.Dispose();
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=9AD3B9
+    // Hairs-Falsified-If: Shared statistics counters and _queue.Count are read without asserting _gate.IsHeldByCurrentThread, so calling PublishStatisticsLocked unlocked produces torn statistics snapshots.
+    // Hairs-Human:        PENDING
     private void PublishStatisticsLocked()
     {
         SetCaptureStatistics(new ScannerCaptureStatistics(

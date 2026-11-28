@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   14
+// Annotated:        14/14
+// Exempt:           4
+// Human-reviewed:   0/14
+// IP risk:          Low
+// Security risk:    Critical
+// Criteria:         8/8
+// Resource impact:  4/10 max
+// Unverified:       14
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using Broiler.Input.Windows;
 using Broiler.Native.Windows;
 using Broiler.Native.Windows.Wasapi;
@@ -11,6 +28,9 @@ using System.Text;
 
 namespace Broiler.Input.Microphone.Windows;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=2703DC
+// Hairs-Falsified-If: If any COM interface, PropVariant, or CoTaskMem string pointer fails to be released or freed on an exception path, or if COM interop marshaling mismatches native WASAPI signatures.
+// Hairs-Human:        PENDING
 [SupportedOSPlatform("windows")]
 internal static class WindowsMicrophoneEndpointEnumerator
 {
@@ -19,8 +39,13 @@ internal static class WindowsMicrophoneEndpointEnumerator
     private const string CaptureModeValue = "wasapi-shared-event";
     private const ushort PropVariantString = 31;
 
+    // Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=1A766F
+    // Hairs-Human:        PENDING
     private static readonly PropertyKey FriendlyNameKey = new(new Guid("A45C254E-DF1C-4EFD-8020-67D146A850E0"), 14);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=A2101F
+    // Hairs-Falsified-If: If collection or device COM references leak on failure or count exceeds int.MaxValue causing a negative capacity ArgumentOutOfRangeException.
+    // Hairs-Human:        PENDING
     public static IReadOnlyList<InputDeviceDescriptor> EnumerateCaptureDevices()
     {
         using WindowsComApartmentScope apartment = WindowsComApartmentScope.Enter(
@@ -62,6 +87,9 @@ internal static class WindowsMicrophoneEndpointEnumerator
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=EBF2C2
+    // Hairs-Falsified-If: If device or enumeratorObject COM references fail to be released on error paths or E_NOTFOUND handling masks an unexpected COM failure.
+    // Hairs-Human:        PENDING
     public static InputDeviceDescriptor? TryGetDefaultCaptureDevice(MicrophoneEndpointRole role)
     {
         using WindowsComApartmentScope apartment = WindowsComApartmentScope.Enter(
@@ -86,12 +114,17 @@ internal static class WindowsMicrophoneEndpointEnumerator
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B33766
+    // Hairs-Human:        PENDING
     public static string? GetNativeEndpointId(InputDeviceDescriptor descriptor)
     {
         ArgumentNullException.ThrowIfNull(descriptor);
         return descriptor.Capabilities.FirstOrDefault(static capability => capability.Name == EndpointIdCapability).Value;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=A746BA
+    // Hairs-Falsified-If: If GetDefaultAudioEndpoint or GetDevice throws after CreateEnumerator succeeds without the caller releasing enumeratorObject, leaking the COM enumerator.
+    // Hairs-Human:        PENDING
     public static IMMDevice GetDevice(InputDeviceDescriptor descriptor, MicrophoneEndpointRole role, out object? enumeratorObject)
     {
         IMMDeviceEnumerator enumerator = CreateEnumerator(out enumeratorObject);
@@ -111,6 +144,9 @@ internal static class WindowsMicrophoneEndpointEnumerator
         return device;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=9FFB1A
+    // Hairs-Falsified-If: If CoCreateInstance returns a non-zero pointer that WindowsComInterop.Wrap fails to wrap without releasing enumeratorPointer, leaking the native COM reference.
+    // Hairs-Human:        PENDING
     private static IMMDeviceEnumerator CreateEnumerator(out object? enumeratorObject)
     {
         Guid classId = WindowsWasapiNative.MMDeviceEnumeratorClassId;
@@ -130,6 +166,9 @@ internal static class WindowsMicrophoneEndpointEnumerator
         return enumerator;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=B21B78
+    // Hairs-Falsified-If: If GetDefaultAudioEndpoint returns a non-null COM reference when HRESULT < 0 or succeeds with a null endpoint causing GetDeviceId to dereference null.
+    // Hairs-Human:        PENDING
     private static Dictionary<MicrophoneEndpointRole, string> GetDefaultEndpointIds(IMMDeviceEnumerator enumerator)
     {
         Dictionary<MicrophoneEndpointRole, string> defaults = [];
@@ -151,6 +190,8 @@ internal static class WindowsMicrophoneEndpointEnumerator
         return defaults;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=63468D
+    // Hairs-Human:        PENDING
     private static InputDeviceDescriptor CreateDescriptor(IMMDevice device, IReadOnlyDictionary<MicrophoneEndpointRole, string> defaults)
     {
         string endpointId = GetDeviceId(device);
@@ -172,6 +213,9 @@ internal static class WindowsMicrophoneEndpointEnumerator
             displayName, availability, capabilities);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=084236
+    // Hairs-Falsified-If: If device.GetId leaves id non-zero on failure without freeing or if id is not a null-terminated UTF-16 string causing Marshal.PtrToStringUni to read out of bounds.
+    // Hairs-Human:        PENDING
     private static string GetDeviceId(IMMDevice device)
     {
         WindowsMicrophoneFaults.ThrowIfFailed(device.GetId(out IntPtr id), "Microphone endpoint id lookup failed.");
@@ -187,6 +231,9 @@ internal static class WindowsMicrophoneEndpointEnumerator
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=FA7743
+    // Hairs-Falsified-If: If PropVariant.ValueType is zero while holding native resources or PointerValue is invalid or non-null-terminated for PropVariantString, causing a PropVariantClear leak or invalid read.
+    // Hairs-Human:        PENDING
     private static string? GetFriendlyName(IMMDevice device)
     {
         IPropertyStore? propertyStore = null;
@@ -214,6 +261,8 @@ internal static class WindowsMicrophoneEndpointEnumerator
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F42787
+    // Hairs-Human:        PENDING
     private static InputDeviceAvailability GetAvailability(IMMDevice device)
     {
         int result = device.GetState(out DeviceState state);
@@ -223,6 +272,8 @@ internal static class WindowsMicrophoneEndpointEnumerator
         return (state & DeviceState.Active) != 0 ? InputDeviceAvailability.Available : InputDeviceAvailability.Unavailable;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=3A800D
+    // Hairs-Human:        PENDING
     private static string ToStableInputId(string endpointId)
     {
         byte[] hash = SHA256.HashData(Encoding.UTF8.GetBytes(endpointId));
@@ -231,6 +282,8 @@ internal static class WindowsMicrophoneEndpointEnumerator
         return $"windows:wasapi:microphone:{suffix}";
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=91F3C0
+    // Hairs-Human:        PENDING
     private static ERole ToRole(MicrophoneEndpointRole role) => role switch
     {
         MicrophoneEndpointRole.Console => ERole.Console,

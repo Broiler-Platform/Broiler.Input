@@ -1,5 +1,24 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   1
+// Annotated:        1/1
+// Exempt:           26
+// Human-reviewed:   0/1
+// IP risk:          None
+// Security risk:    None
+// Criteria:         0/0
+// Resource impact:  0/10 max
+// Unverified:       1
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 namespace Broiler.Input.Windows;
 
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=5E9C2D
+// Hairs-Human:        PENDING
 public static class WindowsMessageIds
 {
     public const uint MouseMove = 0x0200;

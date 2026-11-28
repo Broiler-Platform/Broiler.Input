@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   2
+// Annotated:        2/2
+// Exempt:           1
+// Human-reviewed:   0/2
+// IP risk:          Low
+// Security risk:    Critical
+// Criteria:         2/2
+// Resource impact:  4/10 max
+// Unverified:       2
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using static Broiler.Native.Windows.Input.RawInputReaderNative;
 using System;
 using System.ComponentModel;
@@ -6,12 +23,18 @@ using System.Runtime.Versioning;
 
 namespace Broiler.Input.Windows;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=103979
+// Hairs-Falsified-If: GetRawInputData returns fewer bytes than RawInputHeader plus RawMouse or RawKeyboard before Marshal.PtrToStructure reads from the pinned buffer, or GCHandle.Free is skipped
+// Hairs-Human:        PENDING
 [SupportedOSPlatform("windows")]
 public sealed partial class WindowsRawInputReader(IInputClock? clock = null)
 {
 
     private readonly IInputClock _clock = clock ?? WindowsInputClock.Shared;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=5BE356
+    // Hairs-Falsified-If: Marshal.PtrToStructure reads RawMouse or RawKeyboard from pinned buffer without verifying size >= Marshal.SizeOf<RawInputHeader>() + payload struct size, risking out-of-bounds unmanaged read.
+    // Hairs-Human:        PENDING
     public bool TryRead(IntPtr rawInputHandle, out WindowsRawInputReport report)
     {
         report = default;

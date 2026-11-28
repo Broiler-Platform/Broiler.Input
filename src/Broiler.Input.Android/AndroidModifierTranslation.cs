@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   3
+// Annotated:        3/3
+// Exempt:           0
+// Human-reviewed:   0/3
+// IP risk:          Low
+// Security risk:    Low
+// Criteria:         0/0
+// Resource impact:  0/10 max
+// Unverified:       3
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using Broiler.Input.Keyboard;
 
 namespace Broiler.Input.Android;
@@ -5,6 +22,8 @@ namespace Broiler.Input.Android;
 /// <summary>
 /// Translates an Android <c>metaState</c> bitfield into <see cref="KeyboardModifierState"/>.
 /// </summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9CE04C
+// Hairs-Human:        PENDING
 public static class AndroidModifierTranslation
 {
     /// <summary>
@@ -12,6 +31,8 @@ public static class AndroidModifierTranslation
     /// (<c>META_SHIFT_ON</c>) and side-specific bits (<c>META_SHIFT_LEFT_ON</c>); a side bit implies
     /// the general one, so the general flag is set whenever either is present.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B232DD
+    // Hairs-Human:        PENDING
     public static KeyboardModifierState FromMetaState(int metaState)
     {
         KeyboardModifierState modifiers = KeyboardModifierState.None;
@@ -52,5 +73,7 @@ public static class AndroidModifierTranslation
         return modifiers;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2AB3D1
+    // Hairs-Human:        PENDING
     private static bool Has(int metaState, int flag) => (metaState & flag) == flag;
 }

@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   11
+// Annotated:        11/11
+// Exempt:           5
+// Human-reviewed:   0/11
+// IP risk:          Low
+// Security risk:    Medium
+// Criteria:         0/0
+// Resource impact:  2/10 max
+// Unverified:       11
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Collections.Generic;
 using Broiler.Input.Android;
@@ -15,6 +32,8 @@ namespace Broiler.Input.Keyboard.Android;
 /// <c>InputConnection</c> without ever synthesizing a key event. A host wires both and lets each
 /// own its half.
 /// </remarks>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=876032
+// Hairs-Human:        PENDING
 public sealed class AndroidKeyboardInputDevice(InputDeviceDescriptor descriptor, AndroidUptimeInputClock clock,
     KeyboardOpenOptions? options = null) : KeyboardInputDevice(descriptor, clock), IAndroidInputDevice
 {
@@ -30,6 +49,8 @@ public sealed class AndroidKeyboardInputDevice(InputDeviceDescriptor descriptor,
     /// and text delivery is enabled — a text event.
     /// </summary>
     /// <returns>True when the event produced at least one input event.</returns>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A426C5
+    // Hairs-Human:        PENDING
     public bool ProcessKeyEvent(in AndroidKeyEventSample sample)
     {
         ThrowIfDisposed();
@@ -56,6 +77,8 @@ public sealed class AndroidKeyboardInputDevice(InputDeviceDescriptor descriptor,
     /// Delivers a batch of characters that arrived without a corresponding key, which is what
     /// <c>ACTION_MULTIPLE</c> with <c>KEYCODE_UNKNOWN</c> represents.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=FEAA2E
+    // Hairs-Human:        PENDING
     public bool ProcessCharacters(string characters, long eventTimeMilliseconds)
     {
         ThrowIfDisposed();
@@ -78,6 +101,8 @@ public sealed class AndroidKeyboardInputDevice(InputDeviceDescriptor descriptor,
     /// Releases every key still held. The host calls this on focus loss, because Android does not
     /// deliver a key-up for a key that was down when the window went away.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=422C0C
+    // Hairs-Human:        PENDING
     public bool ReleaseHeldKeys(string reason = "focus lost")
     {
         ThrowIfDisposed();
@@ -105,6 +130,8 @@ public sealed class AndroidKeyboardInputDevice(InputDeviceDescriptor descriptor,
         return true;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=CACF09
+    // Hairs-Human:        PENDING
     void IAndroidInputDevice.NotifyRemoved(InputFault fault)
     {
         ReleaseHeldKeys("device removed");
@@ -113,12 +140,16 @@ public sealed class AndroidKeyboardInputDevice(InputDeviceDescriptor descriptor,
 
     void IAndroidInputDevice.NotifyCaptureLost(string reason) => ReleaseHeldKeys(reason);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=821EE2
+    // Hairs-Human:        PENDING
     protected override void Dispose(bool disposing)
     {
         _downKeys.Clear();
         base.Dispose(disposing);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=89050E
+    // Hairs-Human:        PENDING
     private bool ProcessTransition(in AndroidKeyEventSample sample, KeyboardKeyTransition transition)
     {
         bool wasDown = _downKeys.Contains(sample.KeyCode);
@@ -139,6 +170,8 @@ public sealed class AndroidKeyboardInputDevice(InputDeviceDescriptor descriptor,
         return true;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=8FF284
+    // Hairs-Human:        PENDING
     private bool ProcessRepeatedKey(in AndroidKeyEventSample sample)
     {
         if (sample.KeyCode == AndroidKeyEventConstants.KeycodeUnknown)
@@ -157,6 +190,8 @@ public sealed class AndroidKeyboardInputDevice(InputDeviceDescriptor descriptor,
         return true;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=6B642C
+    // Hairs-Human:        PENDING
     private void RaiseTextForKey(in AndroidKeyEventSample sample)
     {
         if (!_options.ReceiveText || sample.UnicodeChar == 0)
@@ -174,6 +209,8 @@ public sealed class AndroidKeyboardInputDevice(InputDeviceDescriptor descriptor,
     /// Converts a <c>getUnicodeChar</c> result into text, filtering the control characters that
     /// have their own key events and would otherwise be inserted into a document as garbage.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E022C1
+    // Hairs-Human:        PENDING
     internal static string? ToText(int unicodeChar)
     {
         // The combining-accent flag marks a dead key whose character is not yet resolved. Dead-key
@@ -191,5 +228,7 @@ public sealed class AndroidKeyboardInputDevice(InputDeviceDescriptor descriptor,
         return char.ConvertFromUtf32(unicodeChar);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6AA5E2
+    // Hairs-Human:        PENDING
     private static bool IsValidUnicodeScalar(int value) => value >= 0 && value <= 0x10FFFF && (value < 0xD800 || value > 0xDFFF);
 }

@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   3
+// Annotated:        3/3
+// Exempt:           28
+// Human-reviewed:   0/3
+// IP risk:          Low
+// Security risk:    Low
+// Criteria:         0/0
+// Resource impact:  0/10 max
+// Unverified:       3
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 namespace Broiler.Input.Android;
 
 /// <summary>
@@ -11,6 +28,8 @@ namespace Broiler.Input.Android;
 /// <c>Android.Views</c> type reaches Broiler.Input or Broiler.UI. The host — which owns the
 /// Activity and the View — reads the real event objects and forwards these primitives.
 /// </remarks>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=974BF8
+// Hairs-Human:        PENDING
 public static class AndroidMotionEventConstants
 {
     /// <summary>Masks the action code out of the packed action field.</summary>
@@ -51,8 +70,12 @@ public static class AndroidMotionEventConstants
     public const int ButtonStylusSecondary = 64;
 
     /// <summary>Extracts the action code from a packed <c>getAction()</c> value.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B1D8F3
+    // Hairs-Human:        PENDING
     public static int MaskedAction(int packedAction) => packedAction & ActionMask;
 
     /// <summary>Extracts the pointer index from a packed <c>getAction()</c> value.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=29313D
+    // Hairs-Human:        PENDING
     public static int PointerIndex(int packedAction) => (packedAction & ActionPointerIndexMask) >> ActionPointerIndexShift;
 }

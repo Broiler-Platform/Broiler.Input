@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   14
+// Annotated:        14/14
+// Exempt:           5
+// Human-reviewed:   0/14
+// IP risk:          Low
+// Security risk:    Critical
+// Criteria:         9/9
+// Resource impact:  4/10 max
+// Unverified:       14
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using Broiler.Input.Windows;
 using Broiler.Native.Windows;
 using Broiler.Native.Windows.MediaFoundation;
@@ -12,6 +29,9 @@ using System.Text;
 
 namespace Broiler.Input.Camera.Windows;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=9E9473
+// Hairs-Falsified-If: COM activate objects, attribute stores, or CoTaskMem native allocations leak during enumeration or device activation.
+// Hairs-Human:        PENDING
 [SupportedOSPlatform("windows")]
 internal static class WindowsCameraDeviceEnumerator
 {
@@ -19,6 +39,9 @@ internal static class WindowsCameraDeviceEnumerator
     private const string SourceKindCapability = "camera.capture.source";
     private const string SourceKindValue = "mediafoundation-video-capture";
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=672787
+    // Hairs-Falsified-If: Any ActivateEntry or MediaFoundationPlatformScope is not disposed if CreateDescriptor throws.
+    // Hairs-Human:        PENDING
     public static IReadOnlyList<InputDeviceDescriptor> EnumerateVideoDevices()
     {
         using MediaFoundationPlatformScope platform = new();
@@ -40,6 +63,9 @@ internal static class WindowsCameraDeviceEnumerator
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=81012A
+    // Hairs-Falsified-If: mediaSourcePointer or activateObject leaks on partial activation failure, or the wrong device is activated.
+    // Hairs-Human:        PENDING
     public static IMFMediaSource ActivateMediaSource(InputDeviceDescriptor descriptor,
         out object? activateObject, out object? mediaSourceObject)
     {
@@ -106,12 +132,17 @@ internal static class WindowsCameraDeviceEnumerator
         throw WindowsCameraFaults.CreateException(ComNative.E_NOTFOUND, "Selected camera was not found.");
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D4F5CE
+    // Hairs-Human:        PENDING
     public static string? GetNativeSymbolicLink(InputDeviceDescriptor descriptor)
     {
         ArgumentNullException.ThrowIfNull(descriptor);
         return descriptor.Capabilities.FirstOrDefault(static capability => capability.Name == SymbolicLinkCapability).Value;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=3BBB05
+    // Hairs-Falsified-If: Marshal.ReadIntPtr indexes past count, CoTaskMemFree is skipped, or individual IMFActivate pointers in activateArray leak on exception.
+    // Hairs-Human:        PENDING
     private static List<ActivateEntry> EnumerateActivates()
     {
         WindowsCameraFaults.ThrowIfFailed(MediaFoundationPlatformNative.MFCreateAttributes(out IMFAttributes attributes, 1),
@@ -153,6 +184,9 @@ internal static class WindowsCameraDeviceEnumerator
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=E7F047
+    // Hairs-Falsified-If: The IMFAttributes COM object or partial IMFMediaSource leaks when MFCreateDeviceSource or attribute setup fails.
+    // Hairs-Human:        PENDING
     private static bool TryActivateMediaSourceFromSymbolicLink(string symbolicLink, out IMFMediaSource? mediaSource,
         out object? mediaSourceObject, out InputCameraException? exception)
     {
@@ -204,6 +238,9 @@ internal static class WindowsCameraDeviceEnumerator
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=4C6433
+    // Hairs-Falsified-If: SetUINT32 is called with an invalid GUID or fails to surface an HRESULT error.
+    // Hairs-Human:        PENDING
     private static void SetFrameServerShareMode(IMFAttributes attributes)
     {
         Guid frameServerShareMode = WindowsMediaFoundationNative.MF_DEVSOURCE_ATTRIBUTE_FRAMESERVER_SHARE_MODE;
@@ -212,6 +249,8 @@ internal static class WindowsCameraDeviceEnumerator
         WindowsCameraFaults.ThrowIfFailed(result, "Media Foundation camera frame-server share mode selection failed.");
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=5ED061
+    // Hairs-Human:        PENDING
     private static InputDeviceDescriptor CreateDescriptor(IMFActivate activate)
     {
         string? friendlyName = GetAllocatedString(activate, WindowsMediaFoundationNative.MF_DEVSOURCE_ATTRIBUTE_FRIENDLY_NAME);
@@ -227,6 +266,9 @@ internal static class WindowsCameraDeviceEnumerator
             InputKind.Camera, friendlyName ?? stableSeed, InputDeviceAvailability.Available, capabilities);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=8EB565
+    // Hairs-Falsified-If: Unmanaged CoTaskMem string pointer leaks on exception or PtrToStringUni reads an invalid or non-null-terminated pointer.
+    // Hairs-Human:        PENDING
     private static string? GetAllocatedString(IMFAttributes attributes, Guid key)
     {
         IntPtr value = IntPtr.Zero;
@@ -246,6 +288,8 @@ internal static class WindowsCameraDeviceEnumerator
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=B8223B
+    // Hairs-Human:        PENDING
     private static string ToStableInputId(string seed)
     {
         byte[] hash = SHA256.HashData(Encoding.UTF8.GetBytes(seed));
@@ -254,16 +298,26 @@ internal static class WindowsCameraDeviceEnumerator
         return $"windows:mediafoundation:camera:{suffix}";
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=5BA7DC
+    // Hairs-Falsified-If: Dispose is skipped or called after Detach, or ShutdownObject/Release order leaks the COM IMFActivate.
+    // Hairs-Human:        PENDING
     private sealed class ActivateEntry(IMFActivate activate) : IDisposable
     {
         private bool _detached;
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4C2D14
+        // Hairs-Human:        PENDING
         public object ActivateObject => Activate;
 
         public IMFActivate Activate { get; } = activate;
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=F33189
+        // Hairs-Human:        PENDING
         public void Detach() => _detached = true;
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=445925
+        // Hairs-Falsified-If: ShutdownObject throws before WindowsComInterop.Release runs, leaking the IMFActivate COM reference, or double-Dispose releases an already-released RCW.
+        // Hairs-Human:        PENDING
         public void Dispose()
         {
             if (!_detached)

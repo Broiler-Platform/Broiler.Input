@@ -1,0 +1,55 @@
+{
+  "$comment": [
+    "Per-declaration assurance for Broiler.Input. Product projects only: the 27 packable projects eng/pack.ps1 packs and verifies. Broiler.Input.All is a references-only meta-package with no sources. src/Broiler.Input.Linux.Diagnostic and src/tests/* (IsPackable=false) are not listed, so they are not covered.",
+    "Named values are watched, not assessed: constants, enums and literal static readonly handles/GUIDs carry no annotation block and the manifest records their fingerprints.",
+    "A falsification criterion is written only for Security=High or Critical, and the check reports one on a block assessed None, Low or Medium."
+  ],
+  "schema": 1,
+  "component": "Broiler.Input",
+  "projects": [
+    "src/Broiler.Input/Broiler.Input.csproj",
+    "src/Broiler.Input.All/Broiler.Input.All.csproj",
+    "src/Broiler.Input.Android/Broiler.Input.Android.csproj",
+    "src/Broiler.Input.Camera/Broiler.Input.Camera.csproj",
+    "src/Broiler.Input.Camera.Windows/Broiler.Input.Camera.Windows.csproj",
+    "src/Broiler.Input.Keyboard/Broiler.Input.Keyboard.csproj",
+    "src/Broiler.Input.Keyboard.Android/Broiler.Input.Keyboard.Android.csproj",
+    "src/Broiler.Input.Keyboard.Linux/Broiler.Input.Keyboard.Linux.csproj",
+    "src/Broiler.Input.Keyboard.Windows/Broiler.Input.Keyboard.Windows.csproj",
+    "src/Broiler.Input.Legacy/Broiler.Input.Legacy.csproj",
+    "src/Broiler.Input.Linux/Broiler.Input.Linux.csproj",
+    "src/Broiler.Input.Microphone/Broiler.Input.Microphone.csproj",
+    "src/Broiler.Input.Microphone.Windows/Broiler.Input.Microphone.Windows.csproj",
+    "src/Broiler.Input.Mouse/Broiler.Input.Mouse.csproj",
+    "src/Broiler.Input.Mouse.Linux/Broiler.Input.Mouse.Linux.csproj",
+    "src/Broiler.Input.Mouse.Windows/Broiler.Input.Mouse.Windows.csproj",
+    "src/Broiler.Input.Pen/Broiler.Input.Pen.csproj",
+    "src/Broiler.Input.Pen.Android/Broiler.Input.Pen.Android.csproj",
+    "src/Broiler.Input.Scanner/Broiler.Input.Scanner.csproj",
+    "src/Broiler.Input.Scanner.Android/Broiler.Input.Scanner.Android.csproj",
+    "src/Broiler.Input.Scanner.Linux/Broiler.Input.Scanner.Linux.csproj",
+    "src/Broiler.Input.Scanner.Windows/Broiler.Input.Scanner.Windows.csproj",
+    "src/Broiler.Input.Text/Broiler.Input.Text.csproj",
+    "src/Broiler.Input.Text.Android/Broiler.Input.Text.Android.csproj",
+    "src/Broiler.Input.Touch/Broiler.Input.Touch.csproj",
+    "src/Broiler.Input.Touch.Android/Broiler.Input.Touch.Android.csproj",
+    "src/Broiler.Input.Windows/Broiler.Input.Windows.csproj"
+  ],
+  "exclude": [],
+  "exemptionPredicate": "owning-component",
+  "namedValues": "watched",
+  "criteriaBelowHigh": "refused",
+  "spdx": {
+    "copyright": ["2026 Broiler Platform contributors"],
+    "license": "Apache-2.0"
+  },
+  "spdxOverrides": [],
+  "artefacts": {
+    "report": "CODE-ASSURANCE.md",
+    "humanReview": "HUMAN_REVIEW.md",
+    "manifest": "hairs.manifest.json"
+  },
+  "forbidDirectives": false,
+  "forgeryVocabulary": "narrow",
+  "regenerateCommand": "dotnet tool run hairs -- assurance generate --root ."
+}

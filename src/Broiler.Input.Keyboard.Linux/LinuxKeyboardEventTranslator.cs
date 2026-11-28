@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   10
+// Annotated:        10/10
+// Exempt:           1
+// Human-reviewed:   0/10
+// IP risk:          Low
+// Security risk:    Medium
+// Criteria:         0/0
+// Resource impact:  1/10 max
+// Unverified:       10
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -5,8 +22,12 @@ using Broiler.Input.Linux;
 
 namespace Broiler.Input.Keyboard.Linux;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=0ECAA9
+// Hairs-Human:        PENDING
 public sealed class LinuxKeyboardEventTranslator
 {
+    // Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=9A2881
+    // Hairs-Human:        PENDING
     private static readonly string[] s_digitNames =
     [
         "Digit1",
@@ -21,6 +42,8 @@ public sealed class LinuxKeyboardEventTranslator
         "Digit0",
     ];
 
+    // Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=8749C7
+    // Hairs-Human:        PENDING
     private static readonly string[] s_topRowNames =
     [
         "KeyQ",
@@ -35,6 +58,8 @@ public sealed class LinuxKeyboardEventTranslator
         "KeyP",
     ];
 
+    // Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=DBF1FC
+    // Hairs-Human:        PENDING
     private static readonly string[] s_homeRowNames =
     [
         "KeyA",
@@ -48,6 +73,8 @@ public sealed class LinuxKeyboardEventTranslator
         "KeyL",
     ];
 
+    // Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=03FA43
+    // Hairs-Human:        PENDING
     private static readonly string[] s_bottomRowNames =
     [
         "KeyZ",
@@ -61,6 +88,8 @@ public sealed class LinuxKeyboardEventTranslator
 
     private readonly HashSet<int> _downKeys = [];
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=BB9981
+    // Hairs-Human:        PENDING
     public bool TryTranslate(in LinuxInputEvent inputEvent, Func<InputTimestamp, InputEventHeader> createHeader,
         out KeyboardKeyEvent keyboardEvent)
     {
@@ -91,6 +120,8 @@ public sealed class LinuxKeyboardEventTranslator
         return true;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D56AC2
+    // Hairs-Human:        PENDING
     private KeyboardModifierState ReadModifiers()
     {
         KeyboardModifierState modifiers = KeyboardModifierState.None;
@@ -122,6 +153,8 @@ public sealed class LinuxKeyboardEventTranslator
         return modifiers;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6F9129
+    // Hairs-Human:        PENDING
     private static KeyboardKey KeyFromEvdevCode(int code)
     {
         if (code >= LinuxEvdevConstants.Key1 && code <= LinuxEvdevConstants.Key0)
@@ -200,6 +233,8 @@ public sealed class LinuxKeyboardEventTranslator
         };
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D5B449
+    // Hairs-Human:        PENDING
     private static KeyboardKeyLocation LocationFromEvdevCode(int code) =>
         code switch
         {
@@ -217,6 +252,8 @@ public sealed class LinuxKeyboardEventTranslator
             _ => KeyboardKeyLocation.Standard,
         };
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=30A256
+    // Hairs-Human:        PENDING
     private static bool IsExtended(int code) =>
         code is LinuxEvdevConstants.KeyRightCtrl or LinuxEvdevConstants.KeyRightAlt or LinuxEvdevConstants.KeyKpEnter or
                 LinuxEvdevConstants.KeyKpSlash or LinuxEvdevConstants.KeyHome or LinuxEvdevConstants.KeyUp or

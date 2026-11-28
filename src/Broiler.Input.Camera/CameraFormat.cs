@@ -1,9 +1,30 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   3
+// Annotated:        3/3
+// Exempt:           5
+// Human-reviewed:   0/3
+// IP risk:          Low
+// Security risk:    Medium
+// Criteria:         0/0
+// Resource impact:  0/10 max
+// Unverified:       3
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 
 namespace Broiler.Input.Camera;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8DD704
+// Hairs-Human:        PENDING
 public sealed record CameraFormat
 {
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=6EF906
+    // Hairs-Human:        PENDING
     public CameraFormat(int width, int height, int frameRateNumerator, int frameRateDenominator, CameraPixelFormat pixelFormat)
     {
         if (width <= 0)
@@ -35,5 +56,7 @@ public sealed record CameraFormat
 
     public CameraPixelFormat PixelFormat { get; }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7E1E75
+    // Hairs-Human:        PENDING
     public double FramesPerSecond => FrameRateDenominator == 0 ? 0 : (double)FrameRateNumerator / FrameRateDenominator;
 }

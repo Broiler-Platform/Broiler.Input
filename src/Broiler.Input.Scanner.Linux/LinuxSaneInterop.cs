@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   32
+// Annotated:        32/32
+// Exempt:           35
+// Human-reviewed:   0/32
+// IP risk:          Low
+// Security risk:    Critical
+// Criteria:         13/13
+// Resource impact:  3/10 max
+// Unverified:       32
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
@@ -51,12 +68,16 @@ internal enum SaneUnit
     Microsecond = 6,
 }
 
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=8B98D6
+// Hairs-Human:        PENDING
 internal sealed record SaneDeviceInfo(
     string Name,
     string Vendor,
     string Model,
     string Type);
 
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=C98AAF
+// Hairs-Human:        PENDING
 internal readonly record struct SaneParameters(
     SaneFrame Format,
     bool LastFrame,
@@ -65,35 +86,65 @@ internal readonly record struct SaneParameters(
     int Lines,
     int Depth);
 
+// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=CD9045
+// Hairs-Human:        PENDING
 internal interface ILinuxSaneInterop
 {
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=7528A1
+    // Hairs-Human:        PENDING
     SaneStatus Init(out int versionCode);
 
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=34994E
+    // Hairs-Human:        PENDING
     void Exit();
 
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=2A753E
+    // Hairs-Human:        PENDING
     SaneStatus GetDevices(bool localOnly, out IReadOnlyList<SaneDeviceInfo> devices);
 
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=1AA5EF
+    // Hairs-Human:        PENDING
     SaneStatus Open(string deviceName, out IntPtr handle);
 
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=66FC95
+    // Hairs-Human:        PENDING
     void Close(IntPtr handle);
 
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=10E359
+    // Hairs-Human:        PENDING
     bool TrySetStringOption(IntPtr handle, string optionName, string value);
 
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=350AD6
+    // Hairs-Human:        PENDING
     bool TrySetIntOrFixedOption(IntPtr handle, string optionName, double value);
 
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=0FFB42
+    // Hairs-Human:        PENDING
     SaneStatus GetParameters(IntPtr handle, out SaneParameters parameters);
 
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=9B2F3F
+    // Hairs-Human:        PENDING
     SaneStatus Start(IntPtr handle);
 
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=8F1D44
+    // Hairs-Human:        PENDING
     SaneStatus Read(IntPtr handle, Span<byte> buffer, out int bytesRead);
 
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=CA184F
+    // Hairs-Human:        PENDING
     void Cancel(IntPtr handle);
 }
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=CF590E
+// Hairs-Falsified-If: NativeSane.LinuxSaneNative interop calls, unsafe pointer pinning, or Marshal pointer/struct/UTF-8 operations mismatch sane/sane.h ABI, dereference invalid pointers, or leak CoTaskMem/SANE handles
+// Hairs-Human:        PENDING
 internal sealed class NativeLinuxSaneInterop : ILinuxSaneInterop
 {
     public static NativeLinuxSaneInterop Shared { get; } = new();
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=0BDF03
+    // Hairs-Falsified-If: NativeSane.LinuxSaneNative.Init fails to initialize libsane state or misses non-DllNotFoundException native load failures
+    // Hairs-Human:        PENDING
     public SaneStatus Init(out int versionCode)
     {
         try
@@ -107,6 +158,9 @@ internal sealed class NativeLinuxSaneInterop : ILinuxSaneInterop
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=5C9352
+    // Hairs-Falsified-If: NativeSane.LinuxSaneNative.Exit is called when libsane is still in use by active handles or throws unexpected native exceptions
+    // Hairs-Human:        PENDING
     public void Exit()
     {
         try
@@ -118,6 +172,9 @@ internal sealed class NativeLinuxSaneInterop : ILinuxSaneInterop
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=E2106C
+    // Hairs-Falsified-If: sane_get_devices returns a non-NULL-terminated device_list array or invalid SANE_Device pointers causing out-of-bounds Marshal.ReadIntPtr or PtrToStructure reads
+    // Hairs-Human:        PENDING
     public SaneStatus GetDevices(bool localOnly, out IReadOnlyList<SaneDeviceInfo> devices)
     {
         devices = [];
@@ -154,6 +211,9 @@ internal sealed class NativeLinuxSaneInterop : ILinuxSaneInterop
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=011B12
+    // Hairs-Falsified-If: Opened handle returned by NativeSane.LinuxSaneNative.Open is not paired with Close(handle) or fails to zero handle on error
+    // Hairs-Human:        PENDING
     public SaneStatus Open(string deviceName, out IntPtr handle)
     {
         try
@@ -167,12 +227,18 @@ internal sealed class NativeLinuxSaneInterop : ILinuxSaneInterop
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=CD8AFD
+    // Hairs-Falsified-If: Close is invoked with a dangling or double-freed non-zero SANE handle or throws DllNotFoundException if libsane is absent
+    // Hairs-Human:        PENDING
     public void Close(IntPtr handle)
     {
         if (handle != IntPtr.Zero)
             NativeSane.LinuxSaneNative.Close(handle);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=1; Fingerprint=6B45FF
+    // Hairs-Falsified-If: CoTaskMemUTF8 buffer allocated for value is smaller than descriptor.Size when sane_control_option writes back into value, or utf8 is not freed on exception
+    // Hairs-Human:        PENDING
     public bool TrySetStringOption(IntPtr handle, string optionName, string value)
     {
         if (!TryFindOption(handle, optionName, out int index, out NativeSane.SaneOptionDescriptor descriptor) ||
@@ -192,6 +258,9 @@ internal sealed class NativeLinuxSaneInterop : ILinuxSaneInterop
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=EFC6B3
+    // Hairs-Falsified-If: descriptor.Size is greater than sizeof(int) so ControlOption reads or writes past stack variable rawValue, or fixed-point scaling overflows int
+    // Hairs-Human:        PENDING
     public unsafe bool TrySetIntOrFixedOption(IntPtr handle, string optionName, double value)
     {
         if (!TryFindOption(handle, optionName, out int index, out NativeSane.SaneOptionDescriptor descriptor))
@@ -210,6 +279,9 @@ internal sealed class NativeLinuxSaneInterop : ILinuxSaneInterop
         return NativeSane.LinuxSaneNative.ControlOption(handle, index, NativeSane.SaneAction.SetValue, (IntPtr)(&rawValue), out _) == NativeSane.SaneStatus.Good;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=F0C4AA
+    // Hairs-Falsified-If: NativeSane.SaneParameters layout or enum values diverge from SANE_Parameters in sane/sane.h or output is used when status != Good
+    // Hairs-Human:        PENDING
     public SaneStatus GetParameters(IntPtr handle, out SaneParameters parameters)
     {
         SaneStatus status = (SaneStatus)NativeSane.LinuxSaneNative.GetParameters(handle, out NativeSane.SaneParameters native);
@@ -223,8 +295,14 @@ internal sealed class NativeLinuxSaneInterop : ILinuxSaneInterop
         return status;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=8AA05D
+    // Hairs-Falsified-If: Start is invoked with an invalid or closed handle or fails to propagate SANE status errors before Read
+    // Hairs-Human:        PENDING
     public SaneStatus Start(IntPtr handle) => (SaneStatus)NativeSane.LinuxSaneNative.Start(handle);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=9341E5
+    // Hairs-Falsified-If: sane_read writes more than buffer.Length bytes at pinned ptr or sets bytesRead outside 0..buffer.Length
+    // Hairs-Human:        PENDING
     public unsafe SaneStatus Read(IntPtr handle, Span<byte> buffer, out int bytesRead)
     {
         fixed (byte* ptr = buffer)
@@ -233,12 +311,18 @@ internal sealed class NativeLinuxSaneInterop : ILinuxSaneInterop
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=40252B
+    // Hairs-Falsified-If: Cancel is called on an invalid or closed handle or violates libsane thread-safety requirements for sane_cancel
+    // Hairs-Human:        PENDING
     public void Cancel(IntPtr handle)
     {
         if (handle != IntPtr.Zero)
             NativeSane.LinuxSaneNative.Cancel(handle);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=0; Fingerprint=94B560
+    // Hairs-Falsified-If: Option 0 size is not sizeof(int) when reading count, GetOptionDescriptor returns an invalid pointer, or SaneOptionDescriptor layout mismatches SANE_Option_Descriptor
+    // Hairs-Human:        PENDING
     private static unsafe bool TryFindOption(IntPtr handle, string optionName, out int optionIndex, out NativeSane.SaneOptionDescriptor descriptor)
     {
         optionIndex = -1;
@@ -268,14 +352,20 @@ internal sealed class NativeLinuxSaneInterop : ILinuxSaneInterop
     }
 }
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=A16F83
+// Hairs-Human:        PENDING
 internal static class LinuxScannerFaults
 {
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=7B4CF2
+    // Hairs-Human:        PENDING
     public static InputScannerException CreateException(SaneStatus status, string message)
     {
         (InputFault fault, ScannerFaultCode faultCode) = CreateFault(status, message);
         return new InputScannerException(fault, faultCode);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=DE4836
+    // Hairs-Human:        PENDING
     public static (InputFault Fault, ScannerFaultCode FaultCode) CreateFault(SaneStatus status, string message)
     {
         (InputErrorCategory category, ScannerFaultCode faultCode) = status switch
@@ -296,12 +386,16 @@ internal static class LinuxScannerFaults
         return (fault, faultCode);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=539E7A
+    // Hairs-Human:        PENDING
     public static void ThrowIfFailed(SaneStatus status, string message)
     {
         if (status != SaneStatus.Good)
             throw CreateException(status, message);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CF0A3B
+    // Hairs-Human:        PENDING
     private static string GetStatusName(SaneStatus status) => status switch
     {
         SaneStatus.Good => "SANE_STATUS_GOOD",

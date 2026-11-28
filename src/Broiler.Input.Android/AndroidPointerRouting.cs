@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   4
+// Annotated:        4/4
+// Exempt:           5
+// Human-reviewed:   0/4
+// IP risk:          Low
+// Security risk:    Low
+// Criteria:         0/0
+// Resource impact:  0/10 max
+// Unverified:       4
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 
 namespace Broiler.Input.Android;
@@ -31,6 +48,8 @@ public enum AndroidPointerDestination
 /// This is a pure classification helper. The glue that calls the touch and pen devices lives in the
 /// host coordinator, matching where <c>LinuxInputCoordinator</c> sits for the desktop applications.
 /// </remarks>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3BC986
+// Hairs-Human:        PENDING
 public static class AndroidPointerRouting
 {
     /// <summary>
@@ -38,6 +57,8 @@ public static class AndroidPointerRouting
     /// Android reports for touchscreens that predate the tool-type API and for synthetic events in
     /// instrumentation tests.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4BA625
+    // Hairs-Human:        PENDING
     public static AndroidPointerDestination Classify(int toolType) =>
         toolType switch
         {
@@ -50,6 +71,8 @@ public static class AndroidPointerRouting
         };
 
     /// <summary>True when the event carries at least one pointer bound for <paramref name="destination"/>.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9C98E9
+    // Hairs-Human:        PENDING
     public static bool HasPointerFor(AndroidMotionSample sample, AndroidPointerDestination destination)
     {
         ArgumentNullException.ThrowIfNull(sample);
@@ -67,6 +90,8 @@ public static class AndroidPointerRouting
     /// Classifies the pointer the action refers to, which is the one that decides where a
     /// press or release is delivered.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F6456E
+    // Hairs-Human:        PENDING
     public static AndroidPointerDestination ClassifyActionPointer(AndroidMotionSample sample)
     {
         ArgumentNullException.ThrowIfNull(sample);

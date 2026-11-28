@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   21
+// Annotated:        21/21
+// Exempt:           7
+// Human-reviewed:   0/21
+// IP risk:          Low
+// Security risk:    Medium
+// Criteria:         0/0
+// Resource impact:  2/10 max
+// Unverified:       21
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Collections.Generic;
 using Broiler.Input.Android;
@@ -26,6 +43,8 @@ namespace Broiler.Input.Text.Android;
 /// So a consumer replaces the pre-edit span on every composition event and inserts on text events,
 /// and exactly one of the two fires for any given piece of text.
 /// </remarks>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=FF884C
+// Hairs-Human:        PENDING
 public sealed class AndroidTextInputDevice(InputDeviceDescriptor descriptor, AndroidUptimeInputClock clock,
     TextInputOpenOptions? options = null, IAndroidEditorTextSource? editorTextSource = null) :
     TextInputDevice(descriptor, clock), IAndroidInputDevice
@@ -39,6 +58,8 @@ public sealed class AndroidTextInputDevice(InputDeviceDescriptor descriptor, And
     /// Raised when an input method asks for an editor mutation the neutral text contract cannot
     /// express.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=E2C20A
+    // Hairs-Human:        PENDING
     public event Action<AndroidTextEditRequest>? EditRequested;
 
     /// <summary>
@@ -58,6 +79,8 @@ public sealed class AndroidTextInputDevice(InputDeviceDescriptor descriptor, And
     /// updates it afterwards. An empty string ends the composition without committing anything,
     /// which is how Android clears a pre-edit.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=4AA4F4
+    // Hairs-Human:        PENDING
     public bool SetComposingText(string text, int newCursorPosition = 1, long eventTimeMilliseconds = 0)
     {
         ArgumentNullException.ThrowIfNull(text);
@@ -86,6 +109,8 @@ public sealed class AndroidTextInputDevice(InputDeviceDescriptor descriptor, And
     /// Backs <c>InputConnection.commitText</c>. Terminates a composition in flight, or delivers
     /// standalone text when nothing is composing.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=D4051E
+    // Hairs-Human:        PENDING
     public bool CommitText(string text, int newCursorPosition = 1, long eventTimeMilliseconds = 0)
     {
         ArgumentNullException.ThrowIfNull(text);
@@ -118,6 +143,8 @@ public sealed class AndroidTextInputDevice(InputDeviceDescriptor descriptor, And
     /// Backs <c>InputConnection.finishComposingText</c>. The composing text stays in the document
     /// and stops being a pre-edit, so it is delivered as committed.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=51CF9E
+    // Hairs-Human:        PENDING
     public bool FinishComposingText(long eventTimeMilliseconds = 0)
     {
         ThrowIfDisposed();
@@ -141,6 +168,8 @@ public sealed class AndroidTextInputDevice(InputDeviceDescriptor descriptor, And
     /// Ends a composition in flight without committing it — the editor lost focus, or the input
     /// method was dismissed.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=46D3FF
+    // Hairs-Human:        PENDING
     public bool CancelComposition(long eventTimeMilliseconds = 0)
     {
         ThrowIfDisposed();
@@ -160,6 +189,8 @@ public sealed class AndroidTextInputDevice(InputDeviceDescriptor descriptor, And
     }
 
     /// <summary>Backs <c>InputConnection.deleteSurroundingText</c>.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=F7E200
+    // Hairs-Human:        PENDING
     public bool DeleteSurroundingText(int beforeLength, int afterLength)
     {
         ThrowIfDisposed();
@@ -172,6 +203,8 @@ public sealed class AndroidTextInputDevice(InputDeviceDescriptor descriptor, And
     }
 
     /// <summary>Backs <c>InputConnection.setSelection</c>.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=3DF4BE
+    // Hairs-Human:        PENDING
     public bool SetSelection(int start, int end)
     {
         ThrowIfDisposed();
@@ -187,6 +220,8 @@ public sealed class AndroidTextInputDevice(InputDeviceDescriptor descriptor, And
     /// Backs <c>InputConnection.setComposingRegion</c>, which marks existing text as composing
     /// without changing it.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=07CDDC
+    // Hairs-Human:        PENDING
     public bool SetComposingRegion(int start, int end)
     {
         ThrowIfDisposed();
@@ -200,6 +235,8 @@ public sealed class AndroidTextInputDevice(InputDeviceDescriptor descriptor, And
     }
 
     /// <summary>Backs <c>InputConnection.performEditorAction</c>.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=2AC63A
+    // Hairs-Human:        PENDING
     public bool PerformEditorAction(int actionCode)
     {
         ThrowIfDisposed();
@@ -212,22 +249,32 @@ public sealed class AndroidTextInputDevice(InputDeviceDescriptor descriptor, And
     }
 
     /// <summary>Backs <c>InputConnection.getTextBeforeCursor</c>.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=72222F
+    // Hairs-Human:        PENDING
     public string GetTextBeforeCursor(int maxLength) =>
         maxLength <= 0 ? string.Empty : EditorTextSource?.GetTextBeforeCursor(maxLength) ?? string.Empty;
 
     /// <summary>Backs <c>InputConnection.getTextAfterCursor</c>.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=07C633
+    // Hairs-Human:        PENDING
     public string GetTextAfterCursor(int maxLength) =>
         maxLength <= 0 ? string.Empty : EditorTextSource?.GetTextAfterCursor(maxLength) ?? string.Empty;
 
     /// <summary>Backs <c>InputConnection.getSelectedText</c>.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DB04C3
+    // Hairs-Human:        PENDING
     public string GetSelectedText() => EditorTextSource?.GetSelectedText() ?? string.Empty;
 
     /// <summary>The current selection and composing region, as the input method sees it.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D822E7
+    // Hairs-Human:        PENDING
     public AndroidEditorSelection GetSelection() => EditorTextSource?.GetSelection() ?? default;
 
     /// <summary>
     /// The editor lost focus. Cancels a composition in flight when the open options ask for it.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=0DB0D2
+    // Hairs-Human:        PENDING
     public bool NotifyFocusLost()
     {
         ThrowIfDisposed();
@@ -241,18 +288,24 @@ public sealed class AndroidTextInputDevice(InputDeviceDescriptor descriptor, And
         return CancelComposition();
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=A486FE
+    // Hairs-Human:        PENDING
     void IAndroidInputDevice.NotifyRemoved(InputFault fault)
     {
         CancelComposition();
         MarkUnavailable(fault);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=7C395B
+    // Hairs-Human:        PENDING
     void IAndroidInputDevice.NotifyCaptureLost(string reason)
     {
         EmitDiagnostic(InputDiagnosticLevel.Information, "input.text.capture-lost", new Dictionary<string, string> { ["reason"] = reason });
         CancelComposition();
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=01A82B
+    // Hairs-Human:        PENDING
     protected override void Dispose(bool disposing)
     {
         _isComposing = false;
@@ -260,12 +313,16 @@ public sealed class AndroidTextInputDevice(InputDeviceDescriptor descriptor, And
         base.Dispose(disposing);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=010CF5
+    // Hairs-Human:        PENDING
     private void Observe(long eventTimeMilliseconds)
     {
         if (eventTimeMilliseconds > 0)
             _clock.Observe(eventTimeMilliseconds);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DE6881
+    // Hairs-Human:        PENDING
     private InputTimestamp Timestamp(long eventTimeMilliseconds) => eventTimeMilliseconds > 0
             ? AndroidUptimeInputClock.FromUptimeMilliseconds(eventTimeMilliseconds)
             : _clock.GetTimestamp();
@@ -279,6 +336,8 @@ public sealed class AndroidTextInputDevice(InputDeviceDescriptor descriptor, And
     /// the start (0 places it immediately before). The result is clamped into the text so a caret
     /// outside it cannot be reported as a composition offset.
     /// </remarks>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=756F7B
+    // Hairs-Human:        PENDING
     internal static int ResolveCaret(int textLength, int newCursorPosition)
     {
         int caret = newCursorPosition > 0

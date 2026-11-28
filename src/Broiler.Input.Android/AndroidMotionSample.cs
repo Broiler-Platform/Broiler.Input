@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   5
+// Annotated:        5/5
+// Exempt:           9
+// Human-reviewed:   0/5
+// IP risk:          Low
+// Security risk:    Low
+// Criteria:         0/0
+// Resource impact:  1/10 max
+// Unverified:       5
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,10 +26,14 @@ namespace Broiler.Input.Android;
 /// translation needs. The host builds one of these inside <c>View.onTouchEvent</c>,
 /// <c>onGenericMotionEvent</c>, or <c>onHoverEvent</c> and forwards it.
 /// </summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=6C4E57
+// Hairs-Human:        PENDING
 public sealed class AndroidMotionSample
 {
     private readonly AndroidPointerSample[] _pointers;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=45455A
+    // Hairs-Human:        PENDING
     public AndroidMotionSample(int packedAction, IEnumerable<AndroidPointerSample> pointers, long eventTimeMilliseconds,
         long downTimeMilliseconds = 0, int metaState = 0, int buttonState = 0, int source = AndroidInputSource.Touchscreen)
     {
@@ -34,6 +55,8 @@ public sealed class AndroidMotionSample
     public int PackedAction { get; }
 
     /// <summary>The action code with the pointer index masked off.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B5235D
+    // Hairs-Human:        PENDING
     public int Action => AndroidMotionEventConstants.MaskedAction(PackedAction);
 
     /// <summary>
@@ -57,12 +80,16 @@ public sealed class AndroidMotionSample
 
     public int Source { get; }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=966411
+    // Hairs-Human:        PENDING
     public InputTimestamp Timestamp => AndroidUptimeInputClock.FromUptimeMilliseconds(EventTimeMilliseconds);
 
     /// <summary>
     /// Convenience factory for a single-pointer event, which is every event a mouse or a
     /// one-finger gesture produces.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=46704C
+    // Hairs-Human:        PENDING
     public static AndroidMotionSample SinglePointer(int action, int pointerId, float x, float y, long eventTimeMilliseconds,
         float pressure = 1f, int toolType = AndroidMotionEventConstants.ToolTypeFinger, int metaState = 0, int buttonState = 0,
         int source = AndroidInputSource.Touchscreen) =>

@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   5
+// Annotated:        5/5
+// Exempt:           0
+// Human-reviewed:   0/5
+// IP risk:          None
+// Security risk:    Low
+// Criteria:         0/0
+// Resource impact:  0/10 max
+// Unverified:       5
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 namespace Broiler.Input.Text.Android;
 
 /// <summary>
@@ -15,23 +32,33 @@ namespace Broiler.Input.Text.Android;
 /// the host implements it directly over whatever editor it is driving, and an implementation that
 /// returns empty strings degrades an IME rather than breaking it.
 /// </remarks>
+// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=99C0C6
+// Hairs-Human:        PENDING
 public interface IAndroidEditorTextSource
 {
     /// <summary>
     /// Text immediately before the cursor, at most <paramref name="maxLength"/> UTF-16 code units.
     /// Backs <c>InputConnection.getTextBeforeCursor</c>.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=B8A242
+    // Hairs-Human:        PENDING
     string GetTextBeforeCursor(int maxLength);
 
     /// <summary>
     /// Text immediately after the cursor, at most <paramref name="maxLength"/> UTF-16 code units.
     /// Backs <c>InputConnection.getTextAfterCursor</c>.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=57D6D7
+    // Hairs-Human:        PENDING
     string GetTextAfterCursor(int maxLength);
 
     /// <summary>The selected text, or an empty string for a caret. Backs <c>getSelectedText</c>.</summary>
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=AC4796
+    // Hairs-Human:        PENDING
     string GetSelectedText();
 
     /// <summary>The current selection and composing region. Backs <c>getExtractedText</c> reporting.</summary>
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=E0E78C
+    // Hairs-Human:        PENDING
     AndroidEditorSelection GetSelection();
 }

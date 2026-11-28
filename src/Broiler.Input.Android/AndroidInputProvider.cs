@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   9
+// Annotated:        9/9
+// Exempt:           4
+// Human-reviewed:   0/9
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         7/7
+// Resource impact:  3/10 max
+// Unverified:       9
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Collections.Generic;
 using System.Threading;
@@ -15,6 +32,9 @@ namespace Broiler.Input.Android;
 /// calls <see cref="RegisterDevice"/> and <see cref="RemoveDevice"/>, and the provider turns those
 /// into the same <see cref="InputDeviceChange"/> notifications every other provider emits.
 /// </remarks>
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=AA6C04
+// Hairs-Falsified-If: Concurrent RegisterDevice or RemoveDevice calls invoke DeviceChanged outside _gate out of order with _descriptors/_openDevices state, or open devices in _openDevices are leaked when the provider is abandoned without disposal.
+// Hairs-Human:        PENDING
 public abstract class AndroidInputProvider<TDevice, TOptions>(AndroidUptimeInputClock? clock = null) :
     IInputProvider<TDevice, TOptions>, IInputDeviceWatcher where TDevice : InputDevice
 {
@@ -22,6 +42,8 @@ public abstract class AndroidInputProvider<TDevice, TOptions>(AndroidUptimeInput
     private readonly Dictionary<InputDeviceId, TDevice> _openDevices = [];
     private readonly Lock _gate = new();
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=4910EE
+    // Hairs-Human:        PENDING
     public event Action<InputDeviceChange>? DeviceChanged;
 
     protected AndroidUptimeInputClock Clock { get; } = clock ?? new AndroidUptimeInputClock();
@@ -30,6 +52,9 @@ public abstract class AndroidInputProvider<TDevice, TOptions>(AndroidUptimeInput
     /// Adds or updates a device descriptor. Returns true when the descriptor is new, false when it
     /// replaced an existing entry for the same id.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=9908F4
+    // Hairs-Falsified-If: Locking _gate around _descriptors update while invoking DeviceChanged outside the lock allows concurrent RegisterDevice/RemoveDevice calls to reorder event delivery relative to dictionary state.
+    // Hairs-Human:        PENDING
     public bool RegisterDevice(InputDeviceDescriptor descriptor)
     {
         ArgumentNullException.ThrowIfNull(descriptor);
@@ -52,6 +77,9 @@ public abstract class AndroidInputProvider<TDevice, TOptions>(AndroidUptimeInput
     /// Removes a device. Any open device for that id is marked unavailable with a device-removed
     /// fault rather than being left running against hardware that is gone.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=E24FF0
+    // Hairs-Falsified-If: Releasing _gate before NotifyRemoved and DeviceChanged allows concurrent RegisterDevice or OpenAsync calls to observe stale removal ordering or miss a newly registered device with the same id.
+    // Hairs-Human:        PENDING
     public bool RemoveDevice(InputDeviceId id)
     {
         InputDeviceDescriptor? descriptor;
@@ -88,6 +116,9 @@ public abstract class AndroidInputProvider<TDevice, TOptions>(AndroidUptimeInput
     /// Tells every open device that input capture ended. The host calls this from
     /// <c>onPause</c>, on window-focus loss, and when a parent view intercepts a gesture.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=41B5F2
+    // Hairs-Falsified-If: Snapshotting _openDevices under _gate and calling NotifyCaptureLost outside the lock can invoke capture-lost on a device being concurrently removed or disposed if state transitions outside the lock.
+    // Hairs-Human:        PENDING
     public void NotifyCaptureLost(string reason = "capture lost")
     {
         TDevice[] devices;
@@ -110,6 +141,9 @@ public abstract class AndroidInputProvider<TDevice, TOptions>(AndroidUptimeInput
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=62D7E0
+    // Hairs-Falsified-If: Locking _gate fails to synchronize _descriptors snapshot or throws when GetDevicesAsync contends with concurrent device registration or removal.
+    // Hairs-Human:        PENDING
     public ValueTask<IReadOnlyList<InputDeviceDescriptor>> GetDevicesAsync(CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -118,6 +152,9 @@ public abstract class AndroidInputProvider<TDevice, TOptions>(AndroidUptimeInput
             return ValueTask.FromResult<IReadOnlyList<InputDeviceDescriptor>>([.. _descriptors.Values]);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=824BCA
+    // Hairs-Falsified-If: Creating the device outside _gate races with RemoveDevice or concurrent OpenAsync, or disposing the raced device inside _gate deadlocks or leaks if CreateDevice partially allocates resources.
+    // Hairs-Human:        PENDING
     public ValueTask<TDevice> OpenAsync(InputDeviceDescriptor descriptor, TOptions options, 
         CancellationToken cancellationToken = default)
     {
@@ -158,6 +195,9 @@ public abstract class AndroidInputProvider<TDevice, TOptions>(AndroidUptimeInput
     }
 
     /// <summary>Returns the open device for an id, if one exists.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=5FFFEE
+    // Hairs-Falsified-If: Reading device.State and removing disposed entries from _openDevices under _gate races with concurrent disposal or causes lock-reentrancy issues when called from OpenAsync.
+    // Hairs-Human:        PENDING
     public bool TryGetOpenDevice(InputDeviceId id, out TDevice? device)
     {
         lock (_gate)
@@ -176,5 +216,7 @@ public abstract class AndroidInputProvider<TDevice, TOptions>(AndroidUptimeInput
     }
 
     /// <summary>Creates the concrete device for a descriptor.</summary>
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=6ABD7E
+    // Hairs-Human:        PENDING
     protected abstract TDevice CreateDevice(InputDeviceDescriptor descriptor, TOptions options);
 }

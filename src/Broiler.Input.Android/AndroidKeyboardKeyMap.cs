@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   8
+// Annotated:        8/8
+// Exempt:           0
+// Human-reviewed:   0/8
+// IP risk:          Low
+// Security risk:    Low
+// Criteria:         0/0
+// Resource impact:  1/10 max
+// Unverified:       8
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System.Globalization;
 using Broiler.Input.Keyboard;
 
@@ -12,8 +29,12 @@ namespace Broiler.Input.Android;
 /// the same on both platforms. Unmapped codes fall back to <c>"VirtualKey:&lt;code&gt;"</c>, which is
 /// the form the Broiler.UI controls already accept as a native-code escape hatch.
 /// </remarks>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=CDA0A9
+// Hairs-Human:        PENDING
 public static class AndroidKeyboardKeyMap
 {
+    // Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=1; Fingerprint=C94196
+    // Hairs-Human:        PENDING
     private static readonly string[] s_letterNames =
     [
         "KeyA", "KeyB", "KeyC", "KeyD", "KeyE", "KeyF", "KeyG", "KeyH", "KeyI",
@@ -21,12 +42,16 @@ public static class AndroidKeyboardKeyMap
         "KeyS", "KeyT", "KeyU", "KeyV", "KeyW", "KeyX", "KeyY", "KeyZ",
     ];
 
+    // Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=1; Fingerprint=EC8948
+    // Hairs-Human:        PENDING
     private static readonly string[] s_digitNames =
     [
         "Digit0", "Digit1", "Digit2", "Digit3", "Digit4",
         "Digit5", "Digit6", "Digit7", "Digit8", "Digit9",
     ];
 
+    // Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=1; Fingerprint=4F4241
+    // Hairs-Human:        PENDING
     private static readonly string[] s_numpadNames =
     [
         "Numpad0", "Numpad1", "Numpad2", "Numpad3", "Numpad4",
@@ -34,9 +59,13 @@ public static class AndroidKeyboardKeyMap
     ];
 
     /// <summary>Returns the Broiler key name for an Android key code.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=20751A
+    // Hairs-Human:        PENDING
     public static KeyboardKey ToKeyboardKey(int keyCode) => KeyboardKey.FromName(ToKeyName(keyCode));
 
     /// <summary>Returns the Broiler key name for an Android key code.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=670A55
+    // Hairs-Human:        PENDING
     public static string ToKeyName(int keyCode)
     {
         if (keyCode >= AndroidKeyEventConstants.KeycodeA && keyCode <= AndroidKeyEventConstants.KeycodeZ)
@@ -122,6 +151,8 @@ public static class AndroidKeyboardKeyMap
     }
 
     /// <summary>Returns the physical location Broiler reports for an Android key code.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0BB88F
+    // Hairs-Human:        PENDING
     public static KeyboardKeyLocation ToKeyLocation(int keyCode)
     {
         if (keyCode >= AndroidKeyEventConstants.KeycodeNumpad0 && keyCode <= AndroidKeyEventConstants.KeycodeNumpadEquals)
@@ -147,6 +178,8 @@ public static class AndroidKeyboardKeyMap
     /// Reports the extended-key flag for the navigation and right-hand modifier cluster, matching
     /// the set the Linux translator marks extended.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=38E847
+    // Hairs-Human:        PENDING
     public static bool IsExtendedKey(int keyCode)
     {
         if (keyCode is AndroidKeyEventConstants.KeycodeNumpadEnter or AndroidKeyEventConstants.KeycodeNumpadDivide)

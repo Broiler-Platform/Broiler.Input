@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   10
+// Annotated:        10/10
+// Exempt:           6
+// Human-reviewed:   0/10
+// IP risk:          Low
+// Security risk:    Medium
+// Criteria:         0/0
+// Resource impact:  2/10 max
+// Unverified:       10
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Collections.Generic;
 using System.Threading;
@@ -20,6 +37,8 @@ namespace Broiler.Input.Pen.Android;
 /// Hover is delivered from <c>onHoverEvent</c>, whose <c>ACTION_HOVER_*</c> actions report a stylus
 /// detected above the surface.
 /// </remarks>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=202B8B
+// Hairs-Human:        PENDING
 public sealed class AndroidPenInputDevice(InputDeviceDescriptor descriptor, AndroidCoordinateSpace coordinateSpace,
     AndroidUptimeInputClock clock, PenOpenOptions? options = null) : PenInputDevice(descriptor, clock), IAndroidInputDevice
 {
@@ -35,6 +54,8 @@ public sealed class AndroidPenInputDevice(InputDeviceDescriptor descriptor, Andr
     /// Translates one <c>MotionEvent</c> and raises the resulting pen event.
     /// </summary>
     /// <returns>True when the event produced a pen event.</returns>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=D96E68
+    // Hairs-Human:        PENDING
     public bool ProcessMotionEvent(AndroidMotionSample sample)
     {
         ArgumentNullException.ThrowIfNull(sample);
@@ -80,6 +101,8 @@ public sealed class AndroidPenInputDevice(InputDeviceDescriptor descriptor, Andr
     }
 
     /// <summary>Cancels a contact in flight when capture is lost.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=6AF7F7
+    // Hairs-Human:        PENDING
     public bool CancelActiveContact(string reason = "capture lost")
     {
         ThrowIfDisposed();
@@ -96,12 +119,16 @@ public sealed class AndroidPenInputDevice(InputDeviceDescriptor descriptor, Andr
         return true;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C44D2B
+    // Hairs-Human:        PENDING
     public override ValueTask StopAsync(CancellationToken cancellationToken = default)
     {
         CancelActiveContact("device stopped");
         return base.StopAsync(cancellationToken);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=81D8D1
+    // Hairs-Human:        PENDING
     void IAndroidInputDevice.NotifyRemoved(InputFault fault)
     {
         CancelActiveContact("device removed");
@@ -110,6 +137,8 @@ public sealed class AndroidPenInputDevice(InputDeviceDescriptor descriptor, Andr
 
     void IAndroidInputDevice.NotifyCaptureLost(string reason) => CancelActiveContact(reason);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D74463
+    // Hairs-Human:        PENDING
     private static bool TryGetPenPointer(AndroidMotionSample sample, out AndroidPointerSample pointer)
     {
         // For a pointer-indexed action the acting pointer decides; otherwise take the first stylus
@@ -135,9 +164,13 @@ public sealed class AndroidPenInputDevice(InputDeviceDescriptor descriptor, Andr
         return false;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=19980B
+    // Hairs-Human:        PENDING
     private static bool IsPen(int toolType) =>
         toolType is AndroidMotionEventConstants.ToolTypeStylus or AndroidMotionEventConstants.ToolTypeEraser;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=6D9EDA
+    // Hairs-Human:        PENDING
     private void Raise(AndroidMotionSample sample, AndroidPointerSample pointer, PenContactState state)
     {
         (double tiltX, double tiltY) = _options.ReportTilt ?
@@ -154,6 +187,8 @@ public sealed class AndroidPenInputDevice(InputDeviceDescriptor descriptor, Andr
     /// tool type rather than a button, so an eraser tool sets the eraser flag regardless of which
     /// buttons are pressed.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=140D3D
+    // Hairs-Human:        PENDING
     internal static PenButtons ToPenButtons(int buttonState, int toolType)
     {
         PenButtons buttons = PenButtons.None;
@@ -173,6 +208,8 @@ public sealed class AndroidPenInputDevice(InputDeviceDescriptor descriptor, Andr
         return buttons;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=04AADB
+    // Hairs-Human:        PENDING
     private static double ClampPressure(float pressure) =>
         !float.IsFinite(pressure) ? 0 : Math.Clamp(pressure, 0f, 1f);
 }

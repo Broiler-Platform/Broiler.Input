@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   13
+// Annotated:        13/13
+// Exempt:           6
+// Human-reviewed:   0/13
+// IP risk:          Low
+// Security risk:    Medium
+// Criteria:         0/0
+// Resource impact:  2/10 max
+// Unverified:       13
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Collections.Generic;
 using System.Threading;
@@ -16,6 +33,8 @@ namespace Broiler.Input.Touch.Android;
 /// down, because Android's pointer <em>index</em> is only a position within one event and shifts
 /// whenever a finger lifts.
 /// </remarks>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=B6F62B
+// Hairs-Human:        PENDING
 public sealed class AndroidTouchInputDevice(InputDeviceDescriptor descriptor, AndroidCoordinateSpace coordinateSpace,
     AndroidUptimeInputClock clock, TouchOpenOptions? options = null) : TouchInputDevice(descriptor, clock), IAndroidInputDevice
 {
@@ -34,6 +53,8 @@ public sealed class AndroidTouchInputDevice(InputDeviceDescriptor descriptor, An
     /// True when the event produced at least one contact event. A host can return this from
     /// <c>onTouchEvent</c> so Android knows the gesture was consumed.
     /// </returns>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=507EAB
+    // Hairs-Human:        PENDING
     public bool ProcessMotionEvent(AndroidMotionSample sample)
     {
         ArgumentNullException.ThrowIfNull(sample);
@@ -75,6 +96,8 @@ public sealed class AndroidTouchInputDevice(InputDeviceDescriptor descriptor, An
     /// Cancels every contact still down. The host calls this when the Activity pauses, the window
     /// loses focus, or a parent view intercepts the gesture.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=121378
+    // Hairs-Human:        PENDING
     public bool CancelActiveContacts(string reason = "capture lost")
     {
         ThrowIfDisposed();
@@ -92,12 +115,16 @@ public sealed class AndroidTouchInputDevice(InputDeviceDescriptor descriptor, An
         return CancelAll(_clock.GetTimestamp().IsValid ? _clock.GetTimestamp() : null);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E24686
+    // Hairs-Human:        PENDING
     public override ValueTask StopAsync(CancellationToken cancellationToken = default)
     {
         CancelActiveContacts("device stopped");
         return base.StopAsync(cancellationToken);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=078EE2
+    // Hairs-Human:        PENDING
     void IAndroidInputDevice.NotifyRemoved(InputFault fault)
     {
         CancelActiveContacts("device removed");
@@ -106,12 +133,16 @@ public sealed class AndroidTouchInputDevice(InputDeviceDescriptor descriptor, An
 
     void IAndroidInputDevice.NotifyCaptureLost(string reason) => CancelActiveContacts(reason);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=20FE25
+    // Hairs-Human:        PENDING
     protected override void Dispose(bool disposing)
     {
         _activeContacts.Clear();
         base.Dispose(disposing);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E8C5E3
+    // Hairs-Human:        PENDING
     private static bool ContainsFingerPointer(AndroidMotionSample sample)
     {
         foreach (AndroidPointerSample pointer in sample.Pointers)
@@ -123,9 +154,13 @@ public sealed class AndroidTouchInputDevice(InputDeviceDescriptor descriptor, An
         return false;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=28C9EA
+    // Hairs-Human:        PENDING
     private static bool IsFinger(int toolType) =>
         toolType is AndroidMotionEventConstants.ToolTypeFinger or AndroidMotionEventConstants.ToolTypeUnknown;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=3A3CAD
+    // Hairs-Human:        PENDING
     private bool RaiseForActionPointer(AndroidMotionSample sample, TouchContactState state)
     {
         if (sample.Pointers.Count == 0)
@@ -144,6 +179,8 @@ public sealed class AndroidTouchInputDevice(InputDeviceDescriptor descriptor, An
         return true;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=98FC7A
+    // Hairs-Human:        PENDING
     private bool RaiseForAllPointers(AndroidMotionSample sample, TouchContactState state)
     {
         bool raised = false;
@@ -163,6 +200,8 @@ public sealed class AndroidTouchInputDevice(InputDeviceDescriptor descriptor, An
         return raised;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=6D18D6
+    // Hairs-Human:        PENDING
     private bool CancelAll(InputTimestamp? timestamp)
     {
         if (_activeContacts.Count == 0)
@@ -181,6 +220,8 @@ public sealed class AndroidTouchInputDevice(InputDeviceDescriptor descriptor, An
         return true;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A498D9
+    // Hairs-Human:        PENDING
     private void Raise(AndroidMotionSample sample, AndroidPointerSample pointer, TouchContactState state)
     {
         RaiseContactChanged(new TouchContactEvent(NextEventHeader(sample.Timestamp), pointer.PointerId,
@@ -191,5 +232,7 @@ public sealed class AndroidTouchInputDevice(InputDeviceDescriptor descriptor, An
 
     // Android documents getPressure as "normally" 0..1 but allows values above 1 on devices with a
     // wider calibrated range, so the value is clamped rather than trusted.
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=04AADB
+    // Hairs-Human:        PENDING
     private static double ClampPressure(float pressure) => !float.IsFinite(pressure) ? 0 : Math.Clamp(pressure, 0f, 1f);
 }

@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   5
+// Annotated:        5/5
+// Exempt:           5
+// Human-reviewed:   0/5
+// IP risk:          Low
+// Security risk:    Low
+// Criteria:         0/0
+// Resource impact:  0/10 max
+// Unverified:       5
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 namespace Broiler.Input.Text.Android;
 
 /// <summary>
@@ -46,21 +63,31 @@ public enum AndroidTextEditRequestKind
 /// delete after the cursor. For the selection and composing-region kinds, the end offset. Unused
 /// for <see cref="AndroidTextEditRequestKind.EditorAction"/>.
 /// </param>
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=83C756
+// Hairs-Human:        PENDING
 public readonly record struct AndroidTextEditRequest(AndroidTextEditRequestKind Kind, int Start, int End = 0)
 {
     /// <summary>Builds a delete-surrounding-text request.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=38BB95
+    // Hairs-Human:        PENDING
     public static AndroidTextEditRequest DeleteSurrounding(int beforeLength, int afterLength) =>
         new(AndroidTextEditRequestKind.DeleteSurroundingText, beforeLength, afterLength);
 
     /// <summary>Builds a set-selection request.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8D91E9
+    // Hairs-Human:        PENDING
     public static AndroidTextEditRequest Selection(int start, int end) =>
         new(AndroidTextEditRequestKind.SetSelection, start, end);
 
     /// <summary>Builds a set-composing-region request.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BFA74C
+    // Hairs-Human:        PENDING
     public static AndroidTextEditRequest ComposingRegion(int start, int end) =>
         new(AndroidTextEditRequestKind.SetComposingRegion, start, end);
 
     /// <summary>Builds an editor-action request.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8D93E4
+    // Hairs-Human:        PENDING
     public static AndroidTextEditRequest EditorAction(int actionCode) =>
         new(AndroidTextEditRequestKind.EditorAction, actionCode);
 }

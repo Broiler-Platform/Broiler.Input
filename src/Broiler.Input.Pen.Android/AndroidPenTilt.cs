@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   3
+// Annotated:        3/3
+// Exempt:           0
+// Human-reviewed:   0/3
+// IP risk:          Low
+// Security risk:    Medium
+// Criteria:         0/0
+// Resource impact:  0/10 max
+// Unverified:       3
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 
 namespace Broiler.Input.Pen.Android;
@@ -16,9 +33,13 @@ namespace Broiler.Input.Pen.Android;
 /// digitizer — that is part of the pen half of the phase A2 exit gate, which requires hardware.
 /// Both axes are reported in degrees.
 /// </remarks>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=50E353
+// Hairs-Human:        PENDING
 public static class AndroidPenTilt
 {
     /// <summary>Converts (tilt, orientation) in radians into (tiltX, tiltY) in degrees.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E0B292
+    // Hairs-Human:        PENDING
     public static (double TiltX, double TiltY) ToDegrees(double tiltRadians, double orientationRadians)
     {
         if (!double.IsFinite(tiltRadians) || !double.IsFinite(orientationRadians) || tiltRadians == 0)
@@ -36,5 +57,7 @@ public static class AndroidPenTilt
         return (RadiansToDegrees(tiltXRadians), RadiansToDegrees(tiltYRadians));
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=470C62
+    // Hairs-Human:        PENDING
     private static double RadiansToDegrees(double radians) => radians * 180.0 / Math.PI;
 }

@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   14
+// Annotated:        14/14
+// Exempt:           35
+// Human-reviewed:   0/14
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         2/2
+// Resource impact:  3/10 max
+// Unverified:       14
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using Broiler.Native.Windows;
 using System;
 using System.Globalization;
@@ -5,6 +22,9 @@ using Broiler.Input.Windows;
 
 namespace Broiler.Input.Keyboard.Windows;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=EF1FB6
+// Hairs-Falsified-If: Pending high-surrogate state corrupts across interleaved messages or WindowNative.GetKeyState/lParam decoding mismatches Win32 ABI.
+// Hairs-Human:        PENDING
 public sealed class WindowsKeyboardInputDevice(InputDeviceDescriptor descriptor, KeyboardOpenOptions? options = null,
     IInputClock? clock = null) : KeyboardInputDevice(descriptor, clock ?? WindowsInputClock.Shared), IWindowsInputMessageSink
 {
@@ -45,6 +65,8 @@ public sealed class WindowsKeyboardInputDevice(InputDeviceDescriptor descriptor,
     private char? _pendingHighSurrogate;
     private InputTimestamp _pendingHighSurrogateTimestamp;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=7A6BB4
+    // Hairs-Human:        PENDING
     public bool ProcessMessage(in WindowsInputMessage message)
     {
         switch (message.Message)
@@ -119,6 +141,8 @@ public sealed class WindowsKeyboardInputDevice(InputDeviceDescriptor descriptor,
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=FD62D5
+    // Hairs-Human:        PENDING
     private void DispatchKey(in WindowsInputMessage message, KeyboardKeyTransition transition, bool isSystemKey)
     {
         int virtualKey = unchecked((int)(long)message.WParam);
@@ -133,6 +157,8 @@ public sealed class WindowsKeyboardInputDevice(InputDeviceDescriptor descriptor,
             LocationFromVirtualKey(virtualKey, scanCode, isExtended), InputEventSource.Semantic, isSystemKey));
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E587FF
+    // Hairs-Human:        PENDING
     private void DispatchText(in WindowsInputMessage message)
     {
         int codeUnit = unchecked((ushort)(long)message.WParam);
@@ -142,6 +168,8 @@ public sealed class WindowsKeyboardInputDevice(InputDeviceDescriptor descriptor,
         DispatchTextCodeUnit((char)codeUnit, message.Timestamp);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=B770AB
+    // Hairs-Human:        PENDING
     private void DispatchDeadKey(in WindowsInputMessage message, bool isSystemKey)
     {
         int codeUnit = unchecked((ushort)(long)message.WParam);
@@ -153,6 +181,8 @@ public sealed class WindowsKeyboardInputDevice(InputDeviceDescriptor descriptor,
             codeUnit, isSystemKey, InputEventSource.Semantic));
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=5C3BDE
+    // Hairs-Human:        PENDING
     private void DispatchLayoutChanged(in WindowsInputMessage message)
     {
         FlushPendingSurrogateAsReplacement(message.Timestamp);
@@ -161,6 +191,8 @@ public sealed class WindowsKeyboardInputDevice(InputDeviceDescriptor descriptor,
             InputEventSource.Semantic));
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=67D585
+    // Hairs-Human:        PENDING
     private void DispatchTextCodeUnit(char codeUnit, InputTimestamp timestamp)
     {
         if (char.IsHighSurrogate(codeUnit))
@@ -192,6 +224,8 @@ public sealed class WindowsKeyboardInputDevice(InputDeviceDescriptor descriptor,
         EmitText(new string(codeUnit, 1), timestamp);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=A67020
+    // Hairs-Human:        PENDING
     private void FlushPendingSurrogateAsReplacement(InputTimestamp timestamp)
     {
         if (_pendingHighSurrogate is null)
@@ -201,9 +235,13 @@ public sealed class WindowsKeyboardInputDevice(InputDeviceDescriptor descriptor,
         EmitText("\uFFFD", timestamp);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=7FD167
+    // Hairs-Human:        PENDING
     private void EmitText(string text, InputTimestamp timestamp) => RaiseTextInput(
         new KeyboardTextEvent(NextEventHeader(timestamp), text, false, InputEventSource.Semantic));
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=43C6E1
+    // Hairs-Human:        PENDING
     private static KeyboardModifierState ReadModifiers()
     {
         KeyboardModifierState modifiers = KeyboardModifierState.None;
@@ -244,8 +282,13 @@ public sealed class WindowsKeyboardInputDevice(InputDeviceDescriptor descriptor,
         return modifiers;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=B49EFD
+    // Hairs-Falsified-If: Bitmask 0x8000 fails to match WindowNative.GetKeyState short return semantics or P/Invoke signature is wrong.
+    // Hairs-Human:        PENDING
     private static bool IsKeyDown(int virtualKey) => (WindowNative.GetKeyState(virtualKey) & unchecked((short)0x8000)) != 0;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8BD124
+    // Hairs-Human:        PENDING
     private static KeyboardKey KeyFromVirtualKey(int virtualKey)
     {
         if (virtualKey >= 0x30 && virtualKey <= 0x39)
@@ -291,6 +334,8 @@ public sealed class WindowsKeyboardInputDevice(InputDeviceDescriptor descriptor,
         };
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=095452
+    // Hairs-Human:        PENDING
     private static KeyboardKeyLocation LocationFromVirtualKey(int virtualKey, int scanCode, bool isExtended) =>
         virtualKey switch
         {
@@ -305,5 +350,7 @@ public sealed class WindowsKeyboardInputDevice(InputDeviceDescriptor descriptor,
             _ => KeyboardKeyLocation.Standard,
         };
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B2ABC7
+    // Hairs-Human:        PENDING
     private static int LowWord(long value) => unchecked((ushort)(value & 0xFFFF));
 }

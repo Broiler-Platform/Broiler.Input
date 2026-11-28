@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   10
+// Annotated:        10/10
+// Exempt:           0
+// Human-reviewed:   0/10
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         3/3
+// Resource impact:  3/10 max
+// Unverified:       10
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -8,8 +25,14 @@ using System.Text;
 
 namespace Broiler.Input.Linux;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=D911A0
+// Hairs-Falsified-If: Enumeration opens an unclosed device file stream or fails to filter/sanitize sysfs event device entries, leaking handles or misclassifying non-evdev nodes.
+// Hairs-Human:        PENDING
 public static class LinuxEvdevDeviceDiscovery
 {
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=53249D
+    // Hairs-Falsified-If: GetEventDevicePaths returns non-event paths or sysfs/device name mismatches allow an unrelated device node to be reported as an input device.
+    // Hairs-Human:        PENDING
     public static IReadOnlyList<LinuxEvdevDeviceInfo> Discover(LinuxEvdevDeviceKind kind, LinuxEvdevProviderOptions? options = null)
     {
         LinuxEvdevProviderOptions effective = (options ?? new LinuxEvdevProviderOptions()).Normalize();
@@ -36,6 +59,8 @@ public static class LinuxEvdevDeviceDiscovery
         return [.. devices.OrderBy(static device => device.EventName, StringComparer.Ordinal)];
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=2E7C0D
+    // Hairs-Human:        PENDING
     public static IReadOnlyList<LinuxEvdevDeviceInfo> DiscoverAll(LinuxEvdevProviderOptions? options = null)
     {
         List<LinuxEvdevDeviceInfo> devices = [];
@@ -46,6 +71,8 @@ public static class LinuxEvdevDeviceDiscovery
         return [.. devices.OrderBy(static device => device.EventName, StringComparer.Ordinal).ThenBy(static device => device.Kind)];
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=F6A9CE
+    // Hairs-Human:        PENDING
     private static LinuxEvdevCapabilitySet ReadCapabilities(string deviceDirectory)
     {
         string capabilitiesDirectory = Path.Combine(deviceDirectory, "capabilities");
@@ -56,6 +83,8 @@ public static class LinuxEvdevDeviceDiscovery
             LinuxEvdevCapabilitySet.ParseSysfsBitmap(ReadFirstLine(Path.Combine(capabilitiesDirectory, "abs"))));
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=93C700
+    // Hairs-Human:        PENDING
     private static bool MatchesKind(LinuxEvdevDeviceKind kind, LinuxEvdevCapabilitySet capabilities) =>
         kind switch
         {
@@ -65,6 +94,8 @@ public static class LinuxEvdevDeviceDiscovery
             _ => false,
         };
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=839237
+    // Hairs-Human:        PENDING
     private static InputKind ToInputKind(LinuxEvdevDeviceKind kind) =>
         kind switch
         {
@@ -73,6 +104,9 @@ public static class LinuxEvdevDeviceDiscovery
             _ => InputKind.Unknown,
         };
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=434B7C
+    // Hairs-Falsified-If: File.Open fails to dispose the FileStream on an unexpected exception or blocks indefinitely when probing an event device node.
+    // Hairs-Human:        PENDING
     private static InputDeviceAvailability GetAvailability(string eventPath)
     {
         try
@@ -90,6 +124,8 @@ public static class LinuxEvdevDeviceDiscovery
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=00D2C2
+    // Hairs-Human:        PENDING
     private static IReadOnlyList<InputCapability> CreateCapabilities(LinuxEvdevDeviceKind kind,
         string eventName, LinuxEvdevCapabilitySet capabilities)
     {
@@ -123,6 +159,8 @@ public static class LinuxEvdevDeviceDiscovery
         return values;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=B51F4C
+    // Hairs-Human:        PENDING
     private static string CreateOpaqueId(LinuxEvdevDeviceKind kind, string eventName, string displayName, 
         string deviceDirectory, LinuxEvdevCapabilitySet capabilities)
     {
@@ -144,6 +182,8 @@ public static class LinuxEvdevDeviceDiscovery
         return "linux:evdev:" + kind.ToString().ToLowerInvariant() + ":" + Convert.ToHexString(hash, 0, 8).ToLowerInvariant();
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=BD79AD
+    // Hairs-Human:        PENDING
     private static string? ReadFirstLine(string path)
     {
         try

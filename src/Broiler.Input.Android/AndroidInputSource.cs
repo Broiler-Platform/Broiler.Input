@@ -1,9 +1,28 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   4
+// Annotated:        4/4
+// Exempt:           18
+// Human-reviewed:   0/4
+// IP risk:          Low
+// Security risk:    Low
+// Criteria:         0/0
+// Resource impact:  0/10 max
+// Unverified:       4
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 namespace Broiler.Input.Android;
 
 /// <summary>
 /// Numeric source constants from <c>android.view.InputDevice</c>, used to classify the origin of a
 /// motion or key event.
 /// </summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7E4CC2
+// Hairs-Human:        PENDING
 public static class AndroidInputSource
 {
     public const int Unknown = 0x00000000;
@@ -28,12 +47,18 @@ public static class AndroidInputSource
     public const int Joystick = 0x01000010;
 
     /// <summary>Returns true when <paramref name="source"/> contains every bit of <paramref name="expected"/>.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5B2178
+    // Hairs-Human:        PENDING
     public static bool Matches(int source, int expected) => (source & expected) == expected;
 
     /// <summary>Returns true for any stylus source, including Bluetooth styluses.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6901F7
+    // Hairs-Human:        PENDING
     public static bool IsStylus(int source) => Matches(source, Stylus) || Matches(source, BluetoothStylus);
 
     /// <summary>Returns true for mouse, relative-mouse, and touchpad sources.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=275F1A
+    // Hairs-Human:        PENDING
     public static bool IsMouseLike(int source) => 
         Matches(source, Mouse) || Matches(source, MouseRelative) || Matches(source, Touchpad);
 }

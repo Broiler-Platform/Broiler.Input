@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   4
+// Annotated:        4/4
+// Exempt:           2
+// Human-reviewed:   0/4
+// IP risk:          Low
+// Security risk:    Medium
+// Criteria:         0/0
+// Resource impact:  0/10 max
+// Unverified:       4
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 
 namespace Broiler.Input.Android;
@@ -14,6 +31,8 @@ namespace Broiler.Input.Android;
 /// onto every consumer. <see cref="Density"/> is <c>DisplayMetrics.density</c>, which the host
 /// updates on every configuration change.
 /// </remarks>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=279911
+// Hairs-Human:        PENDING
 public sealed class AndroidCoordinateSpace
 {
     private double _density = 1.0;
@@ -24,6 +43,8 @@ public sealed class AndroidCoordinateSpace
     /// <c>DisplayMetrics.density</c>. Values that are not finite and positive are rejected, because
     /// a zero or NaN density would silently move every contact to the origin.
     /// </summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E0D322
+    // Hairs-Human:        PENDING
     public double Density
     {
         get => _density;
@@ -37,8 +58,12 @@ public sealed class AndroidCoordinateSpace
     }
 
     /// <summary>Converts a physical-pixel position into a device-independent <see cref="InputPoint"/>.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=139133
+    // Hairs-Human:        PENDING
     public InputPoint ToInputPoint(double x, double y) => InputPoint.ClientDeviceIndependentPixels(x / _density, y / _density);
 
     /// <summary>Converts a physical-pixel length into device-independent units.</summary>
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=3B2C48
+    // Hairs-Human:        PENDING
     public double ToDeviceIndependent(double physicalPixels) => physicalPixels / _density;
 }

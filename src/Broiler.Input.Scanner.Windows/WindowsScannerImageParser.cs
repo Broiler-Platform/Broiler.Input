@@ -1,9 +1,28 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   4
+// Annotated:        4/4
+// Exempt:           3
+// Human-reviewed:   0/4
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         2/2
+// Resource impact:  2/10 max
+// Unverified:       4
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
 
 namespace Broiler.Input.Scanner.Windows;
 
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=55D48E
+// Hairs-Human:        PENDING
 internal readonly record struct ParsedScannerPage(
     byte[] PixelBytes,
     int Width,
@@ -11,12 +30,18 @@ internal readonly record struct ParsedScannerPage(
     ScannerPixelFormat PixelFormat,
     IReadOnlyList<ScannerImagePlane> Planes);
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=35F259
+// Hairs-Falsified-If: DIB/BMP header offsets, stride calculations, or pixel buffer slices overflow or read past the input ReadOnlySpan<byte> bounds.
+// Hairs-Human:        PENDING
 internal static class WindowsScannerImageParser
 {
     private const int BitmapFileHeaderSize = 14;
     private const int BitmapInfoHeaderMinSize = 40;
     private const uint BiRgb = 0;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=7D6FDA
+    // Hairs-Falsified-If: Checked arithmetic on colorsUsed/width*bitsPerPixel/pixelDataOffset overflows or sourceStride/destinationStride mismatch causes out-of-bounds span slicing.
+    // Hairs-Human:        PENDING
     public static ParsedScannerPage ParseDibOrBmp(ReadOnlySpan<byte> data)
     {
         if (data.Length < BitmapInfoHeaderMinSize)
@@ -109,6 +134,8 @@ internal static class WindowsScannerImageParser
         return new ParsedScannerPage(output, width, height, pixelFormat, planes);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=50E2C3
+    // Hairs-Human:        PENDING
     public static IReadOnlyList<ScannerImagePlane> CreatePlanes(ScannerPixelFormat pixelFormat, int width, int height, int byteLength)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(width);

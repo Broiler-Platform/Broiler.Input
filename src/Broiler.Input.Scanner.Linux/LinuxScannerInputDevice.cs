@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   19
+// Annotated:        19/19
+// Exempt:           16
+// Human-reviewed:   0/19
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         12/12
+// Resource impact:  5/10 max
+// Unverified:       19
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -6,6 +23,9 @@ using System.Threading.Tasks;
 
 namespace Broiler.Input.Scanner.Linux;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=225281
+// Hairs-Falsified-If: Fails if the native SANE handle or SANE subsystem is leaked or double-closed, or if concurrent lifecycle calls race on _handle or _captureTask.
+// Hairs-Human:        PENDING
 public sealed class LinuxScannerInputDevice : ScannerInputDevice
 {
     [ThreadStatic]
@@ -28,6 +48,8 @@ public sealed class LinuxScannerInputDevice : ScannerInputDevice
     private long _formatChangedCount;
     private long _bytesTransferred;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CA94A0
+    // Hairs-Human:        PENDING
     public LinuxScannerInputDevice(
         InputDeviceDescriptor descriptor,
         string deviceName,
@@ -38,6 +60,8 @@ public sealed class LinuxScannerInputDevice : ScannerInputDevice
     {
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=729E25
+    // Hairs-Human:        PENDING
     internal LinuxScannerInputDevice(
         InputDeviceDescriptor descriptor,
         string deviceName,
@@ -53,6 +77,9 @@ public sealed class LinuxScannerInputDevice : ScannerInputDevice
         _interop = interop ?? throw new ArgumentNullException(nameof(interop));
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=151570
+    // Hairs-Falsified-If: Fails if _interop.Open fails or is cancelled after _saneInitialized is set and CloseNativeHandle leaves the handle or SANE init state inconsistent, or if concurrent OpenAsync calls race on _handle.
+    // Hairs-Human:        PENDING
     public override async ValueTask OpenAsync(CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -90,6 +117,9 @@ public sealed class LinuxScannerInputDevice : ScannerInputDevice
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=056B45
+    // Hairs-Falsified-If: Fails if StartAsync is called concurrently or if base.StartAsync throws after TransitionCaptureTo without resetting capture state, or if _sessionCts leaks when overwritten under _gate.
+    // Hairs-Human:        PENDING
     public override async ValueTask StartAsync(CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -136,6 +166,8 @@ public sealed class LinuxScannerInputDevice : ScannerInputDevice
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=845569
+    // Hairs-Human:        PENDING
     public override async ValueTask StopAsync(CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -153,6 +185,8 @@ public sealed class LinuxScannerInputDevice : ScannerInputDevice
         TransitionCaptureTo(ScannerCaptureState.Stopped);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=94B5B5
+    // Hairs-Human:        PENDING
     public override async ValueTask CloseAsync(CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -162,6 +196,9 @@ public sealed class LinuxScannerInputDevice : ScannerInputDevice
         TransitionCaptureTo(ScannerCaptureState.Stopped);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=70ECDE
+    // Hairs-Falsified-If: Fails if StopCaptureTaskAsync throws before CloseNativeHandle executes, leaking the native SANE handle or SANE subsystem initialization.
+    // Hairs-Human:        PENDING
     public override async ValueTask DisposeAsync()
     {
         await StopCaptureTaskAsync(CancellationToken.None).ConfigureAwait(false);
@@ -169,6 +206,9 @@ public sealed class LinuxScannerInputDevice : ScannerInputDevice
         await base.DisposeAsync().ConfigureAwait(false);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=3B25A7
+    // Hairs-Falsified-If: Fails if StopCaptureTaskAsync synchronously blocked via GetAwaiter().GetResult() deadlocks or throws before CloseNativeHandle releases the native SANE handle, or if unmanaged handle cleanup is skipped when disposing is false.
+    // Hairs-Human:        PENDING
     protected override void Dispose(bool disposing)
     {
         if (disposing)
@@ -180,6 +220,8 @@ public sealed class LinuxScannerInputDevice : ScannerInputDevice
         base.Dispose(disposing);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=7EAE57
+    // Hairs-Human:        PENDING
     private ScannerFormat NegotiateFormat(IntPtr handle)
     {
         ScannerFormat preferred = _options.PreferredFormat
@@ -240,6 +282,9 @@ public sealed class LinuxScannerInputDevice : ScannerInputDevice
         return new ScannerFormat(actualSource, preferred.DpiX, preferred.DpiY, preferred.PixelFormat, preferred.Region);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=19F2A4
+    // Hairs-Falsified-If: Fails if handle is closed concurrently via CloseNativeHandle before finally calls _interop.Cancel(handle), or if an unhandled exception in DrainQueue/ClearQueue leaves leases or capture state inconsistent.
+    // Hairs-Human:        PENDING
     private void RunCaptureSession(IntPtr handle, ScannerFormat negotiatedFormat, CancellationToken cancellationToken)
     {
         long pageNumber = 0;
@@ -361,6 +406,9 @@ public sealed class LinuxScannerInputDevice : ScannerInputDevice
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=674F90
+    // Hairs-Falsified-If: Fails if _interop.Read returns bytesRead exceeding buffer.Length or if parameters.Lines * parameters.BytesPerLine overflows Int32 to a negative value passed to MemoryStream.
+    // Hairs-Human:        PENDING
     private byte[] ReadPageBytes(IntPtr handle, SaneParameters parameters, long pageNumber, CancellationToken cancellationToken)
     {
         int expectedBytes = parameters.Lines > 0 && parameters.BytesPerLine > 0
@@ -396,6 +444,9 @@ public sealed class LinuxScannerInputDevice : ScannerInputDevice
         return stream.ToArray();
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=91C6EC
+    // Hairs-Falsified-If: Fails if delivery.Capacity <= 0 causes Dequeue on an empty queue under DropOldest, or if a lease is leaked when an exception occurs between Enqueue and DrainQueue.
+    // Hairs-Human:        PENDING
     private void EnqueueAndDeliver(ScannerPageLease lease, CancellationToken cancellationToken)
     {
         InputDeliveryOptions delivery = _options.SessionOptions.DeliveryOptions;
@@ -442,6 +493,9 @@ public sealed class LinuxScannerInputDevice : ScannerInputDevice
         DrainQueue(cancellationToken);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=768910
+    // Hairs-Falsified-If: Fails if RaisePageReady throws and callers do not clear remaining queued leases, or if concurrent DrainQueue calls race on s_CallbackOwner or out-of-order page delivery.
+    // Hairs-Human:        PENDING
     private void DrainQueue(CancellationToken cancellationToken)
     {
         while (!cancellationToken.IsCancellationRequested)
@@ -480,6 +534,8 @@ public sealed class LinuxScannerInputDevice : ScannerInputDevice
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=C11B96
+    // Hairs-Human:        PENDING
     private void PublishStatisticsLocked()
     {
         SetCaptureStatistics(new ScannerCaptureStatistics(
@@ -492,6 +548,9 @@ public sealed class LinuxScannerInputDevice : ScannerInputDevice
             _queue.Count));
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=E5A1FC
+    // Hairs-Falsified-If: Fails if page.Dispose() throws mid-loop, leaving remaining leases in _queue undisposed and PublishStatisticsLocked uncalled.
+    // Hairs-Human:        PENDING
     private void ClearQueue()
     {
         lock (_gate)
@@ -502,6 +561,9 @@ public sealed class LinuxScannerInputDevice : ScannerInputDevice
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=1F1F46
+    // Hairs-Falsified-If: Fails if _handle is closed concurrently between the null check and _interop.Cancel(_handle), or if cancellationToken cancels WaitAsync leaving the background capture task still running while cts is disposed.
+    // Hairs-Human:        PENDING
     private async ValueTask StopCaptureTaskAsync(CancellationToken cancellationToken)
     {
         Task taskToWait;
@@ -533,6 +595,9 @@ public sealed class LinuxScannerInputDevice : ScannerInputDevice
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=E4AA85
+    // Hairs-Falsified-If: Fails if concurrent CloseNativeHandle calls double-call _interop.Exit() because _saneInitialized is not synchronized, or if _interop.Close(handle) runs while RunCaptureSession is still reading from handle.
+    // Hairs-Human:        PENDING
     private void CloseNativeHandle()
     {
         IntPtr handle = Interlocked.Exchange(ref _handle, IntPtr.Zero);
@@ -549,6 +614,8 @@ public sealed class LinuxScannerInputDevice : ScannerInputDevice
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BDB086
+    // Hairs-Human:        PENDING
     private static ScannerPixelFormat ResolvePixelFormat(SaneParameters parameters, ScannerPixelFormat fallback) =>
         parameters.Format switch
         {

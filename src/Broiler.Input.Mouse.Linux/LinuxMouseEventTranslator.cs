@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   20
+// Annotated:        20/20
+// Exempt:           32
+// Human-reviewed:   0/20
+// IP risk:          Low
+// Security risk:    Medium
+// Criteria:         0/0
+// Resource impact:  1/10 max
+// Unverified:       20
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using System;
 using System.Collections.Generic;
 using Broiler.Input.Linux;
@@ -22,6 +39,8 @@ public enum LinuxPointerMotionMode
 }
 
 /// <summary>Range/resolution of one absolute axis, with a derived pixels-per-unit scale.</summary>
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4225CD
+// Hairs-Human:        PENDING
 public readonly record struct LinuxAbsAxis(int Minimum = 0, int Maximum = 0, int Resolution = 0)
 {
     // Pointer speed for resolution-aware pads (device reports units/mm).
@@ -32,24 +51,36 @@ public readonly record struct LinuxAbsAxis(int Minimum = 0, int Maximum = 0, int
     private const double FullTraversalPixels = 1600.0;
     private const double DefaultScale = 0.5;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D34B2E
+    // Hairs-Human:        PENDING
     public double PixelScale => Resolution > 0
             ? PixelsPerMillimeter / Resolution
             : (Maximum > Minimum ? FullTraversalPixels / (Maximum - Minimum) : DefaultScale);
 }
 
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=F1F7E5
+// Hairs-Human:        PENDING
 public readonly record struct LinuxMouseTranslatedEvent(LinuxMouseTranslatedEventKind Kind,
     MouseMoveEvent? Move = null, MouseButtonEvent? Button = null, MouseWheelEvent? Wheel = null)
 {
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=91B733
+    // Hairs-Human:        PENDING
     public static LinuxMouseTranslatedEvent FromMove(MouseMoveEvent inputEvent) =>
         new(LinuxMouseTranslatedEventKind.Move, Move: inputEvent);
 
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=BC2DC5
+    // Hairs-Human:        PENDING
     public static LinuxMouseTranslatedEvent FromButton(MouseButtonEvent inputEvent) =>
         new(LinuxMouseTranslatedEventKind.Button, Button: inputEvent);
 
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=EBC1D2
+    // Hairs-Human:        PENDING
     public static LinuxMouseTranslatedEvent FromWheel(MouseWheelEvent inputEvent) =>
         new(LinuxMouseTranslatedEventKind.Wheel, Wheel: inputEvent);
 }
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=666B75
+// Hairs-Human:        PENDING
 public sealed class LinuxMouseEventTranslator(LinuxPointerMotionMode mode, LinuxAbsAxis absXAxis, LinuxAbsAxis absYAxis)
 {
     // Tap-to-click thresholds: a brief, near-stationary contact is a left click.
@@ -78,8 +109,12 @@ public sealed class LinuxMouseEventTranslator(LinuxPointerMotionMode mode, Linux
     private double _touchMovementPixels;
     private bool _physicalButtonDuringTouch;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2DFCF1
+    // Hairs-Human:        PENDING
     public LinuxMouseEventTranslator() : this(LinuxPointerMotionMode.Relative, default, default) { }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=4F50D1
+    // Hairs-Human:        PENDING
     public void Process(in LinuxInputEvent inputEvent, Func<InputTimestamp, InputEventHeader> createHeader,
         MouseOpenOptions options, ICollection<LinuxMouseTranslatedEvent> output)
     {
@@ -114,6 +149,8 @@ public sealed class LinuxMouseEventTranslator(LinuxPointerMotionMode mode, Linux
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=6B30CD
+    // Hairs-Human:        PENDING
     private void ProcessRelative(in LinuxInputEvent inputEvent)
     {
         switch (inputEvent.Code)
@@ -139,6 +176,8 @@ public sealed class LinuxMouseEventTranslator(LinuxPointerMotionMode mode, Linux
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A4D886
+    // Hairs-Human:        PENDING
     private void ProcessAbsolute(in LinuxInputEvent inputEvent)
     {
         switch (inputEvent.Code)
@@ -156,6 +195,8 @@ public sealed class LinuxMouseEventTranslator(LinuxPointerMotionMode mode, Linux
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=B66178
+    // Hairs-Human:        PENDING
     private void AccumulateTouchpadMotion()
     {
         if (!_touching || !_haveAbsX || !_haveAbsY)
@@ -181,6 +222,8 @@ public sealed class LinuxMouseEventTranslator(LinuxPointerMotionMode mode, Linux
         _haveLastAbs = true;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=3012C7
+    // Hairs-Human:        PENDING
     private void ProcessButton(in LinuxInputEvent inputEvent,
         Func<InputTimestamp, InputEventHeader> createHeader,
         ICollection<LinuxMouseTranslatedEvent> output)
@@ -217,6 +260,8 @@ public sealed class LinuxMouseEventTranslator(LinuxPointerMotionMode mode, Linux
             RawPoint(0, 0), _buttons, button, transition, InputEventSource.Raw)));
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=53A002
+    // Hairs-Human:        PENDING
     private void HandleTouchContact(in LinuxInputEvent inputEvent, Func<InputTimestamp, InputEventHeader> createHeader,
         ICollection<LinuxMouseTranslatedEvent> output)
     {
@@ -244,6 +289,8 @@ public sealed class LinuxMouseEventTranslator(LinuxPointerMotionMode mode, Linux
             EmitClick(inputEvent.Timestamp, createHeader, output);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=ADDFBC
+    // Hairs-Human:        PENDING
     private void EmitClick(InputTimestamp timestamp, Func<InputTimestamp, InputEventHeader> createHeader,
         ICollection<LinuxMouseTranslatedEvent> output)
     {
@@ -256,6 +303,8 @@ public sealed class LinuxMouseEventTranslator(LinuxPointerMotionMode mode, Linux
             RawPoint(0, 0), _buttons, MouseButton.Left, MouseButtonTransition.Up, InputEventSource.Raw)));
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=0C914F
+    // Hairs-Human:        PENDING
     private void Flush(InputTimestamp timestamp, Func<InputTimestamp, InputEventHeader> createHeader,
         MouseOpenOptions options, ICollection<LinuxMouseTranslatedEvent> output)
     {
@@ -290,6 +339,8 @@ public sealed class LinuxMouseEventTranslator(LinuxPointerMotionMode mode, Linux
         ResetPending();
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E944D8
+    // Hairs-Human:        PENDING
     private void ResetPending()
     {
         _pendingX = 0;
@@ -300,8 +351,12 @@ public sealed class LinuxMouseEventTranslator(LinuxPointerMotionMode mode, Linux
         _pendingHorizontalWheelHiRes = 0;
     }
 
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=4D367C
+    // Hairs-Human:        PENDING
     private static InputPoint RawPoint(double x, double y) => new(x, y, "raw-relative-counts");
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=96B66A
+    // Hairs-Human:        PENDING
     private static MouseButton ButtonFromEvdevCode(int code) =>
         code switch
         {
@@ -313,6 +368,8 @@ public sealed class LinuxMouseEventTranslator(LinuxPointerMotionMode mode, Linux
             _ => MouseButton.None,
         };
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C711E8
+    // Hairs-Human:        PENDING
     private static MouseButtons ButtonFlag(MouseButton button) =>
         button switch
         {

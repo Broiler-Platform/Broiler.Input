@@ -1,0 +1,398 @@
+{
+  "totalAssets": 43,
+  "verified": 0,
+  "stale": 0,
+  "flagged": 0,
+  "unreviewed": 43,
+  "coveragePercent": 0,
+  "isCompliant": false,
+  "assets": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "type": "BuildPipeline",
+      "description": "GitHub Actions CI/CD workflow definition",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:a6b7abd9648d7769569c3a0413aeafaac0890e1c5fa9752896d9134a3348a558"
+    },
+    {
+      "path": ".github/workflows/publish.yml",
+      "type": "BuildPipeline",
+      "description": "GitHub Actions CI/CD workflow definition",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:5ac3aac2ad88b5363b229ae461c7c0077778d4c1d6b54f5ed00a9d8d1ccc3814"
+    },
+    {
+      "path": "eng/pack.ps1",
+      "type": "BuildPipeline",
+      "description": "Build and packaging automation script",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:c4d3125f61acdad3b8856dbf5b84713b61fb93a9da1bd26970d7f7d8355636c0"
+    },
+    {
+      "path": "eng/run-tests.sh",
+      "type": "BuildPipeline",
+      "description": "Build and packaging automation script",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:536c23e567311d30d5005bbfdc10104ae7f925017123af31a79b58c96e9974ef"
+    },
+    {
+      "path": "eng/verify-feed.ps1",
+      "type": "BuildPipeline",
+      "description": "Build and packaging automation script",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:6d58d08073a14df74212193497df803f5648ec0fba1840bad4d80333998e38a3"
+    },
+    {
+      "path": "src/Broiler.Input/Broiler.Input.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:d504d66a7122c65aa1c2ebecd99ef26da620bec77cd29a9481a78831cbd298bf"
+    },
+    {
+      "path": "src/Broiler.Input.All/Broiler.Input.All.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:3b78aac2799c5b4ebbf83d105aac227d94d7e43473c917e55c87e1cd4b78b755"
+    },
+    {
+      "path": "src/Broiler.Input.Android/Broiler.Input.Android.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:221ff2d36fa6e297e0f90998aacd076f70fc40788c43f3287b50b9f2de9c38c5"
+    },
+    {
+      "path": "src/Broiler.Input.Camera/Broiler.Input.Camera.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:73951caeb3f4ee83914ea68473ecedf04455a28fa8f27d8aa70b5de404e5191e"
+    },
+    {
+      "path": "src/Broiler.Input.Camera.Windows/Broiler.Input.Camera.Windows.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:ecaa413e988b9eee3f6cdccecb53b6e7ec096b1a541501e3afe66f026629afd5"
+    },
+    {
+      "path": "src/Broiler.Input.Keyboard/Broiler.Input.Keyboard.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:221230efe5e9d9f6f64464f82977ec40ba37e997271bc2138ec707be0571749e"
+    },
+    {
+      "path": "src/Broiler.Input.Keyboard.Android/Broiler.Input.Keyboard.Android.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:37ed4c10f29b92174f59b434070785165be3f901c7020fae1f91a834614c2bce"
+    },
+    {
+      "path": "src/Broiler.Input.Keyboard.Linux/Broiler.Input.Keyboard.Linux.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:6a59e4bac9fcea035c1f780c758bb1e07c087148351d75e78ae64c767d56539b"
+    },
+    {
+      "path": "src/Broiler.Input.Keyboard.Windows/Broiler.Input.Keyboard.Windows.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:4e308f3db3d42b96ecfc0c6bf555382c7c06886e72a58393c21fe1083e9c8640"
+    },
+    {
+      "path": "src/Broiler.Input.Legacy/Broiler.Input.Legacy.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:9cc44cbda3e4c96fef8bee41fbb2343522b227fba9ef77493ecd04c07a9f4209"
+    },
+    {
+      "path": "src/Broiler.Input.Linux/Broiler.Input.Linux.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:e57142c8bd52bb24d201ee3c7bef8eded2fa1aa31b067b1eecb2216a31bfefd0"
+    },
+    {
+      "path": "src/Broiler.Input.Linux.Diagnostic/Broiler.Input.Linux.Diagnostic.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:f13197a1d5054a268f9f0300c2edcb3992e108d1a63f60b2e8e24deda95e3181"
+    },
+    {
+      "path": "src/Broiler.Input.Microphone/Broiler.Input.Microphone.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:1bf781f09d3d92a21c577ebae1b0121f305fd3e40cfbb3ba2b2c846856808e46"
+    },
+    {
+      "path": "src/Broiler.Input.Microphone.Windows/Broiler.Input.Microphone.Windows.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:d7d700e4066c6bf30c5ad6817f1078bf88cc03a7becb79a611c2c4cf5d42d15d"
+    },
+    {
+      "path": "src/Broiler.Input.Mouse/Broiler.Input.Mouse.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:f665b0bb0844e7e22cae850f049ccdd6dd014aea86b66a13f0cdfee97373407f"
+    },
+    {
+      "path": "src/Broiler.Input.Mouse.Linux/Broiler.Input.Mouse.Linux.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:484cb15e0375f90f8b15a5a1c701da0e99b4a0572679b761ec8108f7f10960e5"
+    },
+    {
+      "path": "src/Broiler.Input.Mouse.Windows/Broiler.Input.Mouse.Windows.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:0a4029d1a4da0b987249fab290ee346944c86929216d594cbb00cbddc5455bee"
+    },
+    {
+      "path": "src/Broiler.Input.Pen/Broiler.Input.Pen.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:2e3647c5d36b5397677cd403f636bf4cc4e2ed441e7dbb1b801eb59f145957a2"
+    },
+    {
+      "path": "src/Broiler.Input.Pen.Android/Broiler.Input.Pen.Android.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:22d13ddd754e699da8795c2f51d8a5e37dab353ae460413e1e4a6fd279bd2a8a"
+    },
+    {
+      "path": "src/Broiler.Input.Scanner/Broiler.Input.Scanner.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:9c1054e833a71a882cfa77f59cb752f3126ce9539a3e0ada66abb97e47e502ad"
+    },
+    {
+      "path": "src/Broiler.Input.Scanner.Android/Broiler.Input.Scanner.Android.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:a679da4fc10ee47fec7f775b53b951b266bec6e660ca24a360807291236fa1a7"
+    },
+    {
+      "path": "src/Broiler.Input.Scanner.Linux/Broiler.Input.Scanner.Linux.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:5b04ad104ad3f1c40a2e9f2f28b8d6270ebed71f6ca3280c60fd7cf6f2f2ad0c"
+    },
+    {
+      "path": "src/Broiler.Input.Scanner.Windows/Broiler.Input.Scanner.Windows.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:e0146b9afd3425b04e5eca9fda27cd9f66759cdb9b457bd2a5b8887854f0c3e0"
+    },
+    {
+      "path": "src/Broiler.Input.Text/Broiler.Input.Text.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:f79f191e5fd5dee316dd2f1f35c5951fbbc1a0a8eae6a2eaff299725a2ed2ac3"
+    },
+    {
+      "path": "src/Broiler.Input.Text.Android/Broiler.Input.Text.Android.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:f4c7fd9a37b4073f17de048f7f81e70e77b40f5338fdf400bcb70d8ec7d7e99a"
+    },
+    {
+      "path": "src/Broiler.Input.Touch/Broiler.Input.Touch.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:ee514c497185077f55751f1583fca3118d7723e61728efc13d4bf9bdab347b38"
+    },
+    {
+      "path": "src/Broiler.Input.Touch.Android/Broiler.Input.Touch.Android.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:0dee8ca12cd745e997e089879783d8611f9529bb8e15a34f55f63041079be5af"
+    },
+    {
+      "path": "src/Broiler.Input.Windows/Broiler.Input.Windows.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:06bf85b871e784120cb199cd12f547fe90204836f5988ad2efeb4ad8828d9084"
+    },
+    {
+      "path": "src/tests/Broiler.Input.Android.Tests/Broiler.Input.Android.Tests.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:c59092299616e0c44ce1716bc8ab71bd5bb443d784555156b3bc5fee47539792"
+    },
+    {
+      "path": "src/tests/Broiler.Input.Contract.Tests/Broiler.Input.Contract.Tests.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:ae6ecb28c80c60035d081eb403fad1cf2e2f5c73dbc4cd218a43137783a00663"
+    },
+    {
+      "path": "src/tests/Broiler.Input.Linux.Tests/Broiler.Input.Linux.Tests.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:6b38d62d792cd9984a6768bd20caece42502d8b336d3196bd4b34c330a17d6a1"
+    },
+    {
+      "path": "src/tests/Broiler.Input.Testing/Broiler.Input.Testing.csproj",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:36c55f09484d82bd066a2ae062247af5145e64e5dbd98fd0bd2192eaadef486c"
+    },
+    {
+      "path": ".gitattributes",
+      "type": "Configuration",
+      "description": "Repository security, assurance, or environment configuration",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:058e6b1026cae04be4c8fff59c462ea06db27cd11b5e97f81246acf0bcc632a4"
+    },
+    {
+      "path": ".gitignore",
+      "type": "Configuration",
+      "description": "Repository security, assurance, or environment configuration",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:fdf3b1b7b296b05d05966dcea14e7dc0b64c0d5e11f3a51d699376ceb3e773e4"
+    },
+    {
+      "path": "Broiler.Input.slnx",
+      "type": "PackageManifest",
+      "description": "Project and solution structure specification",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:6ad4e4652006f4558fea5a5ab49b299ce48d09ff25231f6695320b79a8813907"
+    },
+    {
+      "path": "Directory.Build.props",
+      "type": "PackageManifest",
+      "description": "Central package management / dependency manifest",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:af00e0946033989d4dc928fb07b8dea6ea4ef4305532051035563b94f47342bb"
+    },
+    {
+      "path": "Directory.Packages.props",
+      "type": "PackageManifest",
+      "description": "Central package management / dependency manifest",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:2d8d85361b411294809ffcb6aca6469f0c077f914191854cfc3184eb6a01e05a"
+    },
+    {
+      "path": "NuGet.config",
+      "type": "Configuration",
+      "description": "Repository security, assurance, or environment configuration",
+      "status": "Unreviewed",
+      "isFresh": false,
+      "reviewer": "",
+      "contentHash": "sha256-nlf:294514761c409dbed28088f1f3b749d099fe24526486a645d0f720a43f99fd98"
+    }
+  ]
+}

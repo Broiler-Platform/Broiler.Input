@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   7
+// Annotated:        7/7
+// Exempt:           0
+// Human-reviewed:   0/7
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         3/3
+// Resource impact:  1/10 max
+// Unverified:       7
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using Broiler.Native.Windows.MediaFoundation;
 using System;
 using System.Collections.Generic;
@@ -6,8 +23,14 @@ using Broiler.Native.Windows.MediaFoundation.Capture;
 
 namespace Broiler.Input.Camera.Windows;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=F84FA2
+// Hairs-Falsified-If: IMFMediaType/IMFAttributes COM calls misinterpret packed uint32 attributes or CreatePlanes computes plane strides or offsets exceeding byteLength.
+// Hairs-Human:        PENDING
 internal static class WindowsCameraMediaType
 {
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=BA2657
+    // Hairs-Falsified-If: IMFMediaType.GetGUID or GetPackedUInt32Pair fails to validate HRESULTs or checked int casts overflow on oversized frame dimensions or frame rates.
+    // Hairs-Human:        PENDING
     public static CameraFormat ReadFormat(IMFMediaType mediaType)
     {
         ArgumentNullException.ThrowIfNull(mediaType);
@@ -43,6 +66,8 @@ internal static class WindowsCameraMediaType
             checked((int)frameRateDenominator), ToPixelFormat(subtype));
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=EC1A2C
+    // Hairs-Human:        PENDING
     public static IReadOnlyList<CameraFramePlane> CreatePlanes(CameraFormat format, int byteLength)
     {
         ArgumentNullException.ThrowIfNull(format);
@@ -62,6 +87,8 @@ internal static class WindowsCameraMediaType
         };
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=70A4E8
+    // Hairs-Human:        PENDING
     private static (uint High, uint Low) GetPackedUInt32Pair(IMFAttributes attributes, ref Guid key, string message)
     {
         int result = TryGetPackedUInt32Pair(attributes, ref key, out uint high, out uint low);
@@ -70,6 +97,9 @@ internal static class WindowsCameraMediaType
         return (high, low);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=1828BC
+    // Hairs-Falsified-If: IMFAttributes.GetUINT64 COM call returns an unexpected layout or bit-unpacking swaps or truncates the high and low uint32 halves.
+    // Hairs-Human:        PENDING
     private static int TryGetPackedUInt32Pair(IMFAttributes attributes, ref Guid key, out uint high, out uint low)
     {
         high = 0;
@@ -87,6 +117,8 @@ internal static class WindowsCameraMediaType
         return result;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=9C6586
+    // Hairs-Human:        PENDING
     private static IReadOnlyList<CameraFramePlane> CreateNv12Planes(int width, int height, int byteLength)
     {
         int yLength = Math.Min(byteLength, width * height);
@@ -99,6 +131,8 @@ internal static class WindowsCameraMediaType
         ];
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=80B7CB
+    // Hairs-Human:        PENDING
     private static CameraPixelFormat ToPixelFormat(Guid subtype)
     {
         if (subtype == WindowsMediaFoundationNative.MFVideoFormatRgb32)

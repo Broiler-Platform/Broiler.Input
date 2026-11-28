@@ -1,9 +1,28 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   15
+// Annotated:        15/15
+// Exempt:           12
+// Human-reviewed:   0/15
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         1/1
+// Resource impact:  1/10 max
+// Unverified:       15
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using Broiler.Native.Windows;
 using System;
 using Broiler.Input.Windows;
 
 namespace Broiler.Input.Mouse.Windows;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=DD3357
+// Hairs-Human:        PENDING
 public sealed class WindowsMouseInputDevice(InputDeviceDescriptor descriptor, MouseOpenOptions? options = null, IInputClock? clock = null,
     WindowsMouseMessageOptions? messageOptions = null) : MouseInputDevice(descriptor, clock ?? WindowsInputClock.Shared), IWindowsInputMessageSink
 {
@@ -27,8 +46,12 @@ public sealed class WindowsMouseInputDevice(InputDeviceDescriptor descriptor, Mo
     private readonly MouseOpenOptions _options = options ?? new MouseOpenOptions();
     private readonly WindowsMouseMessageOptions _messageOptions = messageOptions ?? new WindowsMouseMessageOptions();
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3B24CA
+    // Hairs-Human:        PENDING
     public bool ProcessMessage(in WindowsInputMessage message) => ProcessMessage(message, _messageOptions);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=9553BE
+    // Hairs-Human:        PENDING
     public bool ProcessMessage(in WindowsInputMessage message, WindowsMouseMessageOptions options)
     {
         ArgumentNullException.ThrowIfNull(options);
@@ -94,6 +117,8 @@ public sealed class WindowsMouseInputDevice(InputDeviceDescriptor descriptor, Mo
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=A37701
+    // Hairs-Human:        PENDING
     private void DispatchButton(in WindowsInputMessage message, WindowsMouseMessageOptions options, MouseButtonTransition transition)
     {
         RaiseButtonChanged(new MouseButtonEvent(NextEventHeader(message.Timestamp), PositionFromLParam(message.LParam, options),
@@ -101,6 +126,8 @@ public sealed class WindowsMouseInputDevice(InputDeviceDescriptor descriptor, Mo
             ModifiersFromWParam(message.WParam)));
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=7C1EF0
+    // Hairs-Human:        PENDING
     private void DispatchWheel(in WindowsInputMessage message, WindowsMouseMessageOptions options, MouseWheelAxis axis)
     {
         double delta = SignedHighWord(message.WParam) / (double)WheelDelta;
@@ -109,9 +136,14 @@ public sealed class WindowsMouseInputDevice(InputDeviceDescriptor descriptor, Mo
             ButtonsFromWParam(message.WParam), axis, delta, InputEventSource.Semantic, ModifiersFromWParam(message.WParam)));
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=915AC2
+    // Hairs-Human:        PENDING
     private static InputPoint PositionFromLParam(IntPtr lParam, WindowsMouseMessageOptions options) =>
         ToPoint(SignedLowWord(lParam), SignedHighWord(lParam), options);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=046D19
+    // Hairs-Falsified-If: WindowNative.ScreenToClient returns false on an invalid or destroyed message.Hwnd and the method silently falls back to screen coordinates under client coordinate-space metadata.
+    // Hairs-Human:        PENDING
     private static InputPoint WheelPositionFromLParam(in WindowsInputMessage message, WindowsMouseMessageOptions options)
     {
         int x = SignedLowWord(message.LParam);
@@ -130,12 +162,16 @@ public sealed class WindowsMouseInputDevice(InputDeviceDescriptor descriptor, Mo
         return ToPoint(x, y, options);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=B173BF
+    // Hairs-Human:        PENDING
     private static InputPoint ToPoint(int x, int y, WindowsMouseMessageOptions options)
     {
         double scale = options.CoordinateScale <= 0 ? 1.0 : options.CoordinateScale;
         return new InputPoint(x / scale, y / scale, string.IsNullOrWhiteSpace(options.CoordinateSpace) ? "client-pixels" : options.CoordinateSpace);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B8022E
+    // Hairs-Human:        PENDING
     private static InputModifiers ModifiersFromWParam(IntPtr wParam)
     {
         int keys = LowWord(wParam);
@@ -150,6 +186,8 @@ public sealed class WindowsMouseInputDevice(InputDeviceDescriptor descriptor, Mo
         return modifiers;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=BBE920
+    // Hairs-Human:        PENDING
     private static MouseButtons ButtonsFromWParam(IntPtr wParam)
     {
         int keys = LowWord(wParam);
@@ -173,6 +211,8 @@ public sealed class WindowsMouseInputDevice(InputDeviceDescriptor descriptor, Mo
         return buttons;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=766217
+    // Hairs-Human:        PENDING
     private static MouseButton ButtonFromMessage(uint message, IntPtr wParam) => message switch
     {
         WindowsMessageIds.LeftButtonDown or WindowsMessageIds.LeftButtonUp => MouseButton.Left,
@@ -187,11 +227,19 @@ public sealed class WindowsMouseInputDevice(InputDeviceDescriptor descriptor, Mo
         _ => MouseButton.None,
     };
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7EF41A
+    // Hairs-Human:        PENDING
     private static int LowWord(IntPtr value) => unchecked((ushort)((long)value & 0xFFFF));
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=595496
+    // Hairs-Human:        PENDING
     private static int HighWord(IntPtr value) => unchecked((ushort)(((long)value >> 16) & 0xFFFF));
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=354A78
+    // Hairs-Human:        PENDING
     private static int SignedLowWord(IntPtr value) => unchecked((short)((long)value & 0xFFFF));
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=EFBB2D
+    // Hairs-Human:        PENDING
     private static int SignedHighWord(IntPtr value) => unchecked((short)(((long)value >> 16) & 0xFFFF));
 }

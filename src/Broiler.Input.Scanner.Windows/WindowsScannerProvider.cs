@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   7
+// Annotated:        7/7
+// Exempt:           3
+// Human-reviewed:   0/7
+// IP risk:          Low
+// Security risk:    High
+// Criteria:         4/4
+// Resource impact:  3/10 max
+// Unverified:       7
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using Broiler.Input.Windows;
 using System;
 using System.Collections.Generic;
@@ -8,6 +25,9 @@ using System.Threading.Tasks;
 
 namespace Broiler.Input.Scanner.Windows;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=E06FF2
+// Hairs-Falsified-If: If GetDevicesAsync/RefreshDevicesAsync accesses _knownDevices concurrently without synchronization or fails to handle OS scanner enumeration failures.
+// Hairs-Human:        PENDING
 [SupportedOSPlatform("windows")]
 public sealed class WindowsScannerProvider(IInputClock? clock = null, IInputDiagnosticSink? diagnostics = null)
     : IScannerInputProvider, IInputDeviceWatcher
@@ -16,8 +36,13 @@ public sealed class WindowsScannerProvider(IInputClock? clock = null, IInputDiag
     private readonly IInputDiagnosticSink _diagnostics = diagnostics ?? NullInputDiagnosticSink.Shared;
     private readonly Dictionary<InputDeviceId, InputDeviceDescriptor> _knownDevices = [];
 
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=4910EE
+    // Hairs-Human:        PENDING
     public event Action<InputDeviceChange>? DeviceChanged;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=D6E7EF
+    // Hairs-Falsified-If: If cancellation is not checked before enumeration or EnumerateScanners() leaks WIA COM device enumerator or property storage interfaces.
+    // Hairs-Human:        PENDING
     public ValueTask<IReadOnlyList<InputDeviceDescriptor>> GetDevicesAsync(CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -25,6 +50,9 @@ public sealed class WindowsScannerProvider(IInputClock? clock = null, IInputDiag
         return ValueTask.FromResult(devices);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=D08E9B
+    // Hairs-Falsified-If: If concurrent RefreshDevicesAsync calls race on _knownDevices across the GetDevicesAsync await or duplicate device IDs cause ToDictionary to throw.
+    // Hairs-Human:        PENDING
     public async ValueTask RefreshDevicesAsync(CancellationToken cancellationToken = default)
     {
         IReadOnlyList<InputDeviceDescriptor> current = await GetDevicesAsync(cancellationToken).ConfigureAwait(false);
@@ -56,6 +84,9 @@ public sealed class WindowsScannerProvider(IInputClock? clock = null, IInputDiag
             _knownDevices[descriptor.Id] = descriptor;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=4B245C
+    // Hairs-Falsified-If: If OpenAsync accepts non-scanner or unavailable descriptors or creates a device without checking options and cancellation.
+    // Hairs-Human:        PENDING
     public ValueTask<ScannerInputDevice> OpenAsync(
         InputDeviceDescriptor descriptor,
         ScannerOpenOptions options,
@@ -76,6 +107,8 @@ public sealed class WindowsScannerProvider(IInputClock? clock = null, IInputDiag
         return ValueTask.FromResult(device);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9337BC
+    // Hairs-Human:        PENDING
     private static bool CapabilitiesMatch(IReadOnlyList<InputCapability> previous, IReadOnlyList<InputCapability> current)
     {
         if (previous.Count != current.Count)
@@ -90,6 +123,8 @@ public sealed class WindowsScannerProvider(IInputClock? clock = null, IInputDiag
         return true;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=3AA727
+    // Hairs-Human:        PENDING
     private void RaiseDeviceChanged(InputDeviceChangeKind kind, InputDeviceDescriptor descriptor) =>
         DeviceChanged?.Invoke(new InputDeviceChange(kind, descriptor, _clock.GetTimestamp()));
 }

@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   20
+// Annotated:        20/20
+// Exempt:           17
+// Human-reviewed:   0/20
+// IP risk:          Low
+// Security risk:    Critical
+// Criteria:         12/12
+// Resource impact:  5/10 max
+// Unverified:       20
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using Broiler.Input.Windows;
 using Broiler.Native.Windows;
 using Broiler.Native.Windows.MediaFoundation;
@@ -11,6 +28,9 @@ using System.Threading.Tasks;
 
 namespace Broiler.Input.Camera.Windows;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=8AA4AD
+// Hairs-Falsified-If: The session leaks COM references or races between InterruptCapture and RunCapture cleanup on _sourceReader.
+// Hairs-Human:        PENDING
 [SupportedOSPlatform("windows")]
 internal sealed class WindowsCameraCaptureSession : IDisposable, IAsyncDisposable
 {
@@ -34,6 +54,8 @@ internal sealed class WindowsCameraCaptureSession : IDisposable, IAsyncDisposabl
     private long _discontinuousCount;
     private long _frameNumber;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=E55C0F
+    // Hairs-Human:        PENDING
     public WindowsCameraCaptureSession(InputDeviceDescriptor descriptor, CameraOpenOptions options,
         Action<CameraFrameLease> deliver, Action<InputFault> faulted, Action<CameraFormat> formatNegotiated,
         Action<CameraCaptureStatistics> statisticsChanged, IInputClock clock, IInputDiagnosticSink? diagnostics)
@@ -51,16 +73,31 @@ internal sealed class WindowsCameraCaptureSession : IDisposable, IAsyncDisposabl
             exception => _faulted(((InputCameraException)exception).Fault), ReportCallbackFailure, PublishStatistics);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=A431EB
+    // Hairs-Human:        PENDING
     public Task StartAsync(CancellationToken cancellationToken) => _worker.StartAsync(cancellationToken);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=9F46EF
+    // Hairs-Human:        PENDING
     public void EnableDelivery() => _worker.EnableDelivery();
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=59B455
+    // Hairs-Human:        PENDING
     public ValueTask StopAsync(CancellationToken cancellationToken) => _worker.StopAsync(cancellationToken);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=0CA968
+    // Hairs-Falsified-If: Disposing fails to tear down the worker or blocks indefinitely while native capture is shutting down.
+    // Hairs-Human:        PENDING
     public void Dispose() => _worker.Dispose();
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=AE7ED7
+    // Hairs-Falsified-If: Async disposal fails to stop the worker or leaves native capture resources unreleased.
+    // Hairs-Human:        PENDING
     public ValueTask DisposeAsync() => _worker.DisposeAsync();
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=D3F95E
+    // Hairs-Falsified-If: Flush is invoked on a released or wrong-apartment _sourceReader due to missing lock or lifetime mismatch.
+    // Hairs-Human:        PENDING
     private void InterruptCapture()
     {
         // The worker runs interruption on a pool thread. Hold the native-lifetime
@@ -82,6 +119,9 @@ internal sealed class WindowsCameraCaptureSession : IDisposable, IAsyncDisposabl
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=5; Fingerprint=884635
+    // Hairs-Falsified-If: Any created COM object or MediaFoundationPlatformScope leaks or is released in an unsafe order on error or shutdown.
+    // Hairs-Human:        PENDING
     private void RunCapture()
     {
         Interlocked.Exchange(ref _capturedCount, 0);
@@ -141,6 +181,9 @@ internal sealed class WindowsCameraCaptureSession : IDisposable, IAsyncDisposabl
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=74BAA4
+    // Hairs-Falsified-If: Created IMFAttributes COM reference leaks on SetUINT32 failure or MFCreateAttributes returns an invalid object.
+    // Hairs-Human:        PENDING
     private static IMFAttributes CreateSourceReaderAttributes()
     {
         WindowsCameraFaults.ThrowIfFailed(
@@ -168,6 +211,9 @@ internal sealed class WindowsCameraCaptureSession : IDisposable, IAsyncDisposabl
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=5F3D97
+    // Hairs-Falsified-If: An enumerated IMFMediaType COM reference leaks or SetCurrentMediaType fails to apply the matched format.
+    // Hairs-Human:        PENDING
     private CameraFormat NegotiateFormat(IMFSourceReader reader)
     {
         CameraFormat? preferred = _options.PreferredFormat;
@@ -204,6 +250,9 @@ internal sealed class WindowsCameraCaptureSession : IDisposable, IAsyncDisposabl
             $"Requested camera format {preferred.Width}x{preferred.Height} {preferred.PixelFormat} {preferred.FrameRateNumerator}/{preferred.FrameRateDenominator} is not available.");
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=A54AAB
+    // Hairs-Falsified-If: Any retrieved IMFMediaType COM reference is not released on exception or early return.
+    // Hairs-Human:        PENDING
     private static CameraFormat NegotiateDefaultFormat(IMFSourceReader reader)
     {
         int fallbackIndex = -1;
@@ -258,6 +307,9 @@ internal sealed class WindowsCameraCaptureSession : IDisposable, IAsyncDisposabl
         throw WindowsCameraFaults.CreateException(MediaFoundationPlatformNative.MF_E_INVALIDMEDIATYPE, "Camera source did not expose a readable media type.");
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=32B470
+    // Hairs-Falsified-If: The retrieved IMFMediaType COM reference leaks if SetCurrentMediaType or ReadFormat throws.
+    // Hairs-Human:        PENDING
     private static CameraFormat SelectNativeMediaType(IMFSourceReader reader, int index)
     {
         int result = reader.GetNativeMediaType(VideoStreamIndex, index, out IMFMediaType nativeType);
@@ -276,6 +328,8 @@ internal sealed class WindowsCameraCaptureSession : IDisposable, IAsyncDisposabl
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=D83FE8
+    // Hairs-Human:        PENDING
     private static bool IsPreferredDefaultFormat(CameraFormat format) =>
         format.PixelFormat is CameraPixelFormat.Bgra32 or
             CameraPixelFormat.Rgba32 or
@@ -284,6 +338,9 @@ internal sealed class WindowsCameraCaptureSession : IDisposable, IAsyncDisposabl
             CameraPixelFormat.Yuy2 or
             CameraPixelFormat.Gray8;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=92449B
+    // Hairs-Falsified-If: Either IMFSample or IMFMediaType COM reference leaks when ReadSample or CaptureSample throws or returns early.
+    // Hairs-Human:        PENDING
     private void ReadOneFrame(IMFSourceReader reader, ref CameraFormat negotiatedFormat)
     {
         int result = reader.ReadSample(VideoStreamIndex, 0, out _, out SourceReaderFlags streamFlags,
@@ -346,6 +403,9 @@ internal sealed class WindowsCameraCaptureSession : IDisposable, IAsyncDisposabl
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=6DAA61
+    // Hairs-Falsified-If: currentLength is negative causing new byte[] to throw before Unlock, or buffer.Unlock/Release is skipped or Marshal.Copy reads out of bounds.
+    // Hairs-Human:        PENDING
     private void CaptureSample(IMFSample sample, CameraFormat format, long timestamp, CameraFrameFlags flags)
     {
         int result = sample.GetBufferCount(out int bufferCount);
@@ -398,6 +458,9 @@ internal sealed class WindowsCameraCaptureSession : IDisposable, IAsyncDisposabl
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=06FFE7
+    // Hairs-Falsified-If: Holding _statisticsGate while invoking _statisticsChanged deadlocks on re-entrant caller callbacks or reports torn metrics.
+    // Hairs-Human:        PENDING
     private void PublishStatistics()
     {
         lock (_statisticsGate)
@@ -408,11 +471,15 @@ internal sealed class WindowsCameraCaptureSession : IDisposable, IAsyncDisposabl
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=07A09A
+    // Hairs-Human:        PENDING
     private static Exception TranslateFailure(Exception exception) => exception is InputCameraException
         ? exception
         : new InputCameraException(new InputFault(InputErrorCategory.NativeFailure,
             "MediaFoundation camera capture failed.", exception, nativeFacility: "MediaFoundation"));
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=C2A9A3
+    // Hairs-Human:        PENDING
     private void ReportCallbackFailure(Exception exception) =>
         _diagnostics.Write(new InputDiagnosticEvent(InputDiagnosticLevel.Error, "camera.callback.failed",
             _clock.GetTimestamp(), _descriptor.Id, InputErrorCategory.NativeFailure,
@@ -422,6 +489,8 @@ internal sealed class WindowsCameraCaptureSession : IDisposable, IAsyncDisposabl
                 ["message"] = exception.Message,
             }));
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=04C97C
+    // Hairs-Human:        PENDING
     private static bool FormatMatches(CameraFormat expected, CameraFormat actual) =>
         expected.Width == actual.Width &&
         expected.Height == actual.Height &&

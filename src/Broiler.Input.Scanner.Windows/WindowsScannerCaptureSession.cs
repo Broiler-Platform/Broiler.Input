@@ -1,3 +1,20 @@
+// SPDX-FileCopyrightText: 2026 Broiler Platform contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// HAIRS Code Assurance
+// --------------------
+// Relevant units:   22
+// Annotated:        22/22
+// Exempt:           22
+// Human-reviewed:   0/22
+// IP risk:          Low
+// Security risk:    Critical
+// Criteria:         14/14
+// Resource impact:  5/10 max
+// Unverified:       22
+//
+// GENERATED - DO NOT EDIT MANUALLY
+
 using Broiler.Input.Windows;
 using Broiler.Native.Windows;
 using System;
@@ -10,6 +27,9 @@ using System.Threading.Tasks;
 
 namespace Broiler.Input.Scanner.Windows;
 
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=3CF175
+// Hairs-Falsified-If: _gate or _statisticsGate is bypassed when updating _activeTransfer/_activeCallback or COM objects and _worker resources leak on failure or disposal.
+// Hairs-Human:        PENDING
 [SupportedOSPlatform("windows")]
 internal sealed partial class WindowsScannerCaptureSession : IDisposable, IAsyncDisposable
 {
@@ -36,6 +56,8 @@ internal sealed partial class WindowsScannerCaptureSession : IDisposable, IAsync
     private long _bytesTransferred;
     private long _pageNumber;
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=A942B2
+    // Hairs-Human:        PENDING
     public WindowsScannerCaptureSession(
         InputDeviceDescriptor descriptor,
         ScannerOpenOptions options,
@@ -70,16 +92,31 @@ internal sealed partial class WindowsScannerCaptureSession : IDisposable, IAsync
             PublishStatistics);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=A431EB
+    // Hairs-Human:        PENDING
     public Task StartAsync(CancellationToken cancellationToken) => _worker.StartAsync(cancellationToken);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=9F46EF
+    // Hairs-Human:        PENDING
     public void EnableDelivery() => _worker.EnableDelivery();
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=59B455
+    // Hairs-Human:        PENDING
     public ValueTask StopAsync(CancellationToken cancellationToken) => _worker.StopAsync(cancellationToken);
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=0CA968
+    // Hairs-Falsified-If: _worker.Dispose() fails to interrupt and join the capture worker or leaves active COM transfer references unreleased.
+    // Hairs-Human:        PENDING
     public void Dispose() => _worker.Dispose();
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=AE7ED7
+    // Hairs-Falsified-If: _worker.DisposeAsync() completes before capture cancellation finishes or leaks active COM transfer references.
+    // Hairs-Human:        PENDING
     public ValueTask DisposeAsync() => _worker.DisposeAsync();
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=3C9D75
+    // Hairs-Falsified-If: Holding _gate across transfer.Cancel() deadlocks with RunCapture or transfer.Cancel() fails due to incompatible COM apartment state.
+    // Hairs-Human:        PENDING
     private void InterruptCapture()
     {
         lock (_gate)
@@ -100,6 +137,9 @@ internal sealed partial class WindowsScannerCaptureSession : IDisposable, IAsync
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=5; Fingerprint=756799
+    // Hairs-Falsified-If: An exception during capture leaves _activeTransfer/_activeCallback populated or fails to release scanItem, rootItemObject, or devMgrObject in finally.
+    // Hairs-Human:        PENDING
     private void RunCapture()
     {
         Interlocked.Exchange(ref _capturedCount, 0);
@@ -171,6 +211,9 @@ internal sealed partial class WindowsScannerCaptureSession : IDisposable, IAsync
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=6F9F89
+    // Hairs-Falsified-If: enumItems.Next returns a non-zero itemPointer for which WindowsComInterop.Wrap<IWiaItem2> returns null without releasing it, or fallbackItem/enumItems leaks on exit.
+    // Hairs-Human:        PENDING
     private static IWiaItem2 SelectScanItem(IWiaItem2 rootItem, ScannerSourceKind requestedSource, out ScannerSourceKind selectedSource)
     {
         selectedSource = requestedSource == ScannerSourceKind.Auto ? ScannerSourceKind.Flatbed : requestedSource;
@@ -240,6 +283,9 @@ internal sealed partial class WindowsScannerCaptureSession : IDisposable, IAsync
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=7A4391
+    // Hairs-Falsified-If: Unchecked casts or ignored TryWriteInt32/TryWriteGuid failures leave mismatched WIA pixel format, DPI, or crop extents relative to the returned ScannerFormat.
+    // Hairs-Human:        PENDING
     private ScannerFormat NegotiateFormat(IWiaItem2 rootItem, IWiaItem2 scanItem, ScannerSourceKind actualSource)
     {
         ScannerFormat preferred = _options.PreferredFormat
@@ -309,6 +355,9 @@ internal sealed partial class WindowsScannerCaptureSession : IDisposable, IAsync
         return new ScannerFormat(actualSource, dpiX, dpiY, preferred.PixelFormat, region);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=2B7BE6
+    // Hairs-Falsified-If: Concurrent stream completion races _pageNumber/_capturedCount updates or misses RequestCancel() at MaxPages, causing extra pages or wrong duplex/batch flags.
+    // Hairs-Human:        PENDING
     private void OnStreamCompleted(IStream stream, ScannerFormat negotiatedFormat)
     {
         byte[] rawBytes = ReadAllBytes(stream);
@@ -365,6 +414,9 @@ internal sealed partial class WindowsScannerCaptureSession : IDisposable, IAsync
         PublishStatistics();
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=55DAB5
+    // Hairs-Falsified-If: length exceeds int.MaxValue or stream.Read returns early/errors leaving uninitialized trailing bytes in buffer passed to the caller.
+    // Hairs-Human:        PENDING
     private static unsafe byte[] ReadAllBytes(IStream stream)
     {
         if (stream.Seek(0, StreamSeekEnd, out ulong length) < 0 || length == 0)
@@ -390,6 +442,9 @@ internal sealed partial class WindowsScannerCaptureSession : IDisposable, IAsync
         return buffer;
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=96F7EC
+    // Hairs-Falsified-If: _statisticsChanged is invoked outside _statisticsGate or throws while holding _statisticsGate, causing out-of-order stats or lock contention.
+    // Hairs-Human:        PENDING
     private void PublishStatistics()
     {
         lock (_statisticsGate)
@@ -406,6 +461,8 @@ internal sealed partial class WindowsScannerCaptureSession : IDisposable, IAsync
         }
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=DC6CB4
+    // Hairs-Human:        PENDING
     private void HandleWorkerFailure(Exception exception)
     {
         if (exception is InputScannerException scannerException)
@@ -419,11 +476,15 @@ internal sealed partial class WindowsScannerCaptureSession : IDisposable, IAsync
             ScannerFaultCode.None);
     }
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C7E92A
+    // Hairs-Human:        PENDING
     private static Exception TranslateFailure(Exception exception) => exception is InputScannerException
         ? exception
         : new InputScannerException(new InputFault(InputErrorCategory.NativeFailure,
             "WIA scanner capture failed.", exception, nativeFacility: "WIA"));
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=46AF00
+    // Hairs-Human:        PENDING
     private void ReportCallbackFailure(Exception exception) =>
         _diagnostics.Write(new InputDiagnosticEvent(
             InputDiagnosticLevel.Error,
@@ -437,14 +498,22 @@ internal sealed partial class WindowsScannerCaptureSession : IDisposable, IAsync
                 ["message"] = exception.Message,
             }));
 
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=68754E
+    // Hairs-Falsified-If: COM callback invocation order or missing FlushPendingPage/Release leaves _currentStream leaked or accessed concurrently across threads.
+    // Hairs-Human:        PENDING
     [GeneratedComClass]
     internal sealed partial class WiaTransferCallback(WindowsScannerCaptureSession session, ScannerFormat format) : IWiaTransferCallback
     {
         private IStream? _currentStream;
         private volatile bool _cancelRequested;
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=180696
+        // Hairs-Human:        PENDING
         public void RequestCancel() => _cancelRequested = true;
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=512C97
+        // Hairs-Falsified-If: CreateStreamOnHGlobal fails or succeeds without releasing a prior _currentStream, leaking the COM IStream reference.
+        // Hairs-Human:        PENDING
         public int GetNextStream(int flags, string itemName, string fullItemName, out IStream destination)
         {
             FlushPendingPage();
@@ -456,6 +525,9 @@ internal sealed partial class WindowsScannerCaptureSession : IDisposable, IAsync
             return hr;
         }
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=499791
+        // Hairs-Falsified-If: Unmanaged WiaTransferParams marshaling mismatch or unhandled exception across the COM callback boundary crashes the native WIA caller.
+        // Hairs-Human:        PENDING
         public int TransferCallback(int flags, ref WiaTransferParams transferParams)
         {
             if (_cancelRequested || session._worker.IsStopRequested)
@@ -483,6 +555,9 @@ internal sealed partial class WindowsScannerCaptureSession : IDisposable, IAsync
             return _cancelRequested || session._worker.IsStopRequested ? ComNative.S_FALSE : ComNative.S_OK;
         }
 
+        // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=AB69B9
+        // Hairs-Falsified-If: OnStreamCompleted throws without executing the finally block or _currentStream is released twice on concurrent FlushPendingPage calls.
+        // Hairs-Human:        PENDING
         public void FlushPendingPage()
         {
             IStream? stream = Interlocked.Exchange(ref _currentStream, null);
