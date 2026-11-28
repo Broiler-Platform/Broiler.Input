@@ -19,11 +19,11 @@ using System;
 
 namespace Broiler.Input.Camera;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8DD704
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=8DD704
 // Hairs-Human:        PENDING
 public sealed record CameraFormat
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=6EF906
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=6EF906
     // Hairs-Human:        PENDING
     public CameraFormat(int width, int height, int frameRateNumerator, int frameRateDenominator, CameraPixelFormat pixelFormat)
     {
@@ -56,7 +56,7 @@ public sealed record CameraFormat
 
     public CameraPixelFormat PixelFormat { get; }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7E1E75
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=7E1E75
     // Hairs-Human:        PENDING
     public double FramesPerSecond => FrameRateDenominator == 0 ? 0 : (double)FrameRateNumerator / FrameRateDenominator;
 }

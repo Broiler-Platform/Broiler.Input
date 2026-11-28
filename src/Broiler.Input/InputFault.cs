@@ -19,7 +19,7 @@ using System;
 
 namespace Broiler.Input;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=6A1402
+// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=6A1402
 // Hairs-Human:        PENDING
 public sealed class InputFault(InputErrorCategory category, string message, Exception? exception = null,
     int? nativeErrorCode = null, string? nativeFacility = null)
@@ -34,7 +34,7 @@ public sealed class InputFault(InputErrorCategory category, string message, Exce
 
     public string? NativeFacility { get; } = nativeFacility;
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=D5F7E7
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=D5F7E7
     // Hairs-Human:        PENDING
     public override string ToString() => Message;
 }

@@ -23,7 +23,7 @@ namespace Broiler.Input.Text.Android;
 /// <summary>
 /// Opens <see cref="AndroidTextInputDevice"/> instances for the Android input method.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=5BC9C9
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=7; CL=5; Fingerprint=5BC9C9
 // Hairs-Human:        PENDING
 public sealed class AndroidTextInputProvider(AndroidUptimeInputClock? clock = null) :
     AndroidInputProvider<TextInputDevice, TextInputOpenOptions>(clock), ITextInputProvider
@@ -33,7 +33,7 @@ public sealed class AndroidTextInputProvider(AndroidUptimeInputClock? clock = nu
     /// The editor an input method queries. Assigning it after devices are open updates them, so a
     /// host can attach the editor when focus moves rather than when the device is created.
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=EE50D5
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=7; CL=5; Fingerprint=EE50D5
     // Hairs-Human:        PENDING
     public IAndroidEditorTextSource? EditorTextSource
     {
@@ -50,7 +50,7 @@ public sealed class AndroidTextInputProvider(AndroidUptimeInputClock? clock = nu
     }
 
     /// <summary>Registers the input-method device and returns its descriptor.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=ACDB53
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=7; CL=5; Fingerprint=ACDB53
     // Hairs-Human:        PENDING
     public InputDeviceDescriptor RegisterInputMethod()
     {
@@ -59,7 +59,7 @@ public sealed class AndroidTextInputProvider(AndroidUptimeInputClock? clock = nu
         return descriptor;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=A50244
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=7; CL=5; Fingerprint=A50244
     // Hairs-Human:        PENDING
     protected override TextInputDevice CreateDevice(InputDeviceDescriptor descriptor, TextInputOpenOptions options)
     {

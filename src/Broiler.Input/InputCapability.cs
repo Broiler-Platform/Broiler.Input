@@ -19,11 +19,11 @@ using System;
 
 namespace Broiler.Input;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=BF9302
+// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=BF9302
 // Hairs-Human:        PENDING
 public readonly record struct InputCapability
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=5DC10E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=5DC10E
     // Hairs-Human:        PENDING
     public InputCapability(string name, string value)
     {

@@ -26,7 +26,7 @@ using System.Threading.Tasks;
 
 namespace Broiler.Input.Scanner.Linux;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=FC5A28
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=7; CL=5; Fingerprint=FC5A28
 // Hairs-Falsified-If: Fails if concurrent RefreshDevicesAsync calls race on _knownDevices (which is not guarded by _gate) or if DiscoverDevices leaks SANE init/exit state across threads.
 // Hairs-Human:        PENDING
 public sealed class LinuxScannerProvider : IScannerInputProvider, IInputDeviceWatcher
@@ -41,14 +41,14 @@ public sealed class LinuxScannerProvider : IScannerInputProvider, IInputDeviceWa
     private readonly Dictionary<InputDeviceId, string> _deviceNamesById = [];
     private readonly Lock _gate = new();
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=82913C
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=82913C
     // Hairs-Human:        PENDING
     public LinuxScannerProvider(IInputClock? clock = null, IInputDiagnosticSink? diagnostics = null)
         : this(NativeLinuxSaneInterop.Shared, clock, diagnostics)
     {
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=BFD87C
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; CS=7; CL=5; Fingerprint=BFD87C
     // Hairs-Human:        PENDING
     internal LinuxScannerProvider(
         ILinuxSaneInterop interop,
@@ -60,16 +60,16 @@ public sealed class LinuxScannerProvider : IScannerInputProvider, IInputDeviceWa
         _diagnostics = diagnostics ?? NullInputDiagnosticSink.Shared;
     }
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=4910EE
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; CS=7; CL=5; Fingerprint=4910EE
     // Hairs-Human:        PENDING
     public event Action<InputDeviceChange>? DeviceChanged;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C3904D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=C3904D
     // Hairs-Human:        PENDING
     public static LinuxInputNativeLibraryStatus CheckDependencies() =>
         LinuxInputNativeLibraryProbe.Check(LinuxInputNativeLibraryProbe.Sane);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=A1BAA9
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=7; CL=5; Fingerprint=A1BAA9
     // Hairs-Human:        PENDING
     public ValueTask<IReadOnlyList<InputDeviceDescriptor>> GetDevicesAsync(CancellationToken cancellationToken = default)
     {
@@ -78,7 +78,7 @@ public sealed class LinuxScannerProvider : IScannerInputProvider, IInputDeviceWa
         return ValueTask.FromResult(descriptors);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=938544
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=7; CL=5; Fingerprint=938544
     // Hairs-Human:        PENDING
     public async ValueTask RefreshDevicesAsync(CancellationToken cancellationToken = default)
     {
@@ -110,7 +110,7 @@ public sealed class LinuxScannerProvider : IScannerInputProvider, IInputDeviceWa
             _knownDevices[descriptor.Id] = descriptor;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=4E3BFB
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; CS=7; CL=5; Fingerprint=4E3BFB
     // Hairs-Falsified-If: Fails if descriptor validation allows a non-available or mismatched device to be opened, or if ResolveBackendDeviceName returns a stale name after device reconnection.
     // Hairs-Human:        PENDING
     public ValueTask<ScannerInputDevice> OpenAsync(
@@ -136,7 +136,7 @@ public sealed class LinuxScannerProvider : IScannerInputProvider, IInputDeviceWa
         return ValueTask.FromResult(device);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=3C2B2E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; CS=7; CL=5; Fingerprint=3C2B2E
     // Hairs-Human:        PENDING
     internal static string ToStableInputId(string backendDeviceName)
     {
@@ -145,7 +145,7 @@ public sealed class LinuxScannerProvider : IScannerInputProvider, IInputDeviceWa
         return $"linux:sane:scanner:{suffix}";
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=C9AC0F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=7; CL=5; Fingerprint=C9AC0F
     // Hairs-Falsified-If: Fails if concurrent DiscoverDevices calls invoke _interop.Init/_interop.Exit without synchronization or if _interop.GetDevices throws/fails leaving _deviceNamesById stale.
     // Hairs-Human:        PENDING
     private IReadOnlyList<InputDeviceDescriptor> DiscoverDevices()
@@ -193,7 +193,7 @@ public sealed class LinuxScannerProvider : IScannerInputProvider, IInputDeviceWa
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=BF5B3A
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; CS=7; CL=5; Fingerprint=BF5B3A
     // Hairs-Falsified-If: Fails if concurrent DiscoverDevices calls clear _deviceNamesById between the fallback discovery and the second lock acquisition, causing a valid device ID lookup to return null.
     // Hairs-Human:        PENDING
     private string? ResolveBackendDeviceName(InputDeviceId id)
@@ -212,7 +212,7 @@ public sealed class LinuxScannerProvider : IScannerInputProvider, IInputDeviceWa
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B4B356
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=B4B356
     // Hairs-Human:        PENDING
     private static string BuildDisplayName(SaneDeviceInfo info)
     {
@@ -228,7 +228,7 @@ public sealed class LinuxScannerProvider : IScannerInputProvider, IInputDeviceWa
         return "Linux SANE Scanner";
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9337BC
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=9337BC
     // Hairs-Human:        PENDING
     private static bool CapabilitiesMatch(IReadOnlyList<InputCapability> previous, IReadOnlyList<InputCapability> current)
     {
@@ -244,7 +244,7 @@ public sealed class LinuxScannerProvider : IScannerInputProvider, IInputDeviceWa
         return true;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=3AA727
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=7; CL=5; Fingerprint=3AA727
     // Hairs-Human:        PENDING
     private void RaiseDeviceChanged(InputDeviceChangeKind kind, InputDeviceDescriptor descriptor) =>
         DeviceChanged?.Invoke(new InputDeviceChange(kind, descriptor, _clock.GetTimestamp()));

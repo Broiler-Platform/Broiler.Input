@@ -19,11 +19,11 @@ using System;
 
 namespace Broiler.Input.Scanner;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=0A41E0
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=0A41E0
 // Hairs-Human:        PENDING
 public sealed record ScannerOpenOptions
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=E94CCF
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=E94CCF
     // Hairs-Human:        PENDING
     public ScannerOpenOptions(ScannerFormat? preferredFormat = null, ScannerSessionOptions? sessionOptions = null)
     {
@@ -37,7 +37,7 @@ public sealed record ScannerOpenOptions
 
     public static ScannerOpenOptions Default { get; } = new();
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C007D2
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=C007D2
     // Hairs-Human:        PENDING
     public static ScannerOpenOptions WithPreferredFormat(ScannerFormat format)
     {

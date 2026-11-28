@@ -19,15 +19,15 @@ using System;
 
 namespace Broiler.Input;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=ECBAF8
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; CS=9; CL=2; Fingerprint=ECBAF8
 // Hairs-Human:        PENDING
 public readonly record struct InputTimestamp(long Ticks, long Frequency, string ClockName)
 {
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=881C52
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=881C52
     // Hairs-Human:        PENDING
     public bool IsValid => Frequency > 0;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AB8AF2
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=AB8AF2
     // Hairs-Human:        PENDING
     public TimeSpan ToElapsedTime() => Frequency <= 0 ? TimeSpan.Zero : TimeSpan.FromSeconds((double)Ticks / Frequency);
 }

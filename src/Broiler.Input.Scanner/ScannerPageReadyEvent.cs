@@ -17,6 +17,6 @@
 
 namespace Broiler.Input.Scanner;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=38C9F9
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; CS=9; CL=2; Fingerprint=38C9F9
 // Hairs-Human:        PENDING
 public readonly record struct ScannerPageReadyEvent(InputEventHeader Header, ScannerPageLease Page);

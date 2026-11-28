@@ -17,7 +17,7 @@
 
 namespace Broiler.Input.Pen;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=6B0715
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; CS=9; CL=2; Fingerprint=6B0715
 // Hairs-Human:        PENDING
 public readonly record struct PenContactEvent(InputEventHeader Header, InputPoint Position, PenContactState State, 
     PenButtons Buttons, double Pressure = 0, double TiltX = 0, double TiltY = 0, InputEventSource Source = InputEventSource.Semantic);

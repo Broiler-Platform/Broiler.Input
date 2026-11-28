@@ -17,7 +17,7 @@
 
 namespace Broiler.Input;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=72CB61
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; CS=9; CL=2; Fingerprint=72CB61
 // Hairs-Human:        PENDING
 public readonly record struct InputEventHeader(
     InputDeviceId DeviceId,

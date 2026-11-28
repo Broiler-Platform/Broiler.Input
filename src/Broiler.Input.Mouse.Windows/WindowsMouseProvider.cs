@@ -26,7 +26,7 @@ using Broiler.Input.Windows;
 
 namespace Broiler.Input.Mouse.Windows;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=810A08
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=7; CL=5; Fingerprint=810A08
 // Hairs-Falsified-If: BeginMouseLeaveTracking passes an invalid HWND or mismatched TRACKMOUSEEVENT size to TrackMouseEvent, or OpenAsync/OpenDefaultAsync leaks a newly created WindowsMouseInputDevice if opening fails.
 // Hairs-Human:        PENDING
 public sealed class WindowsMouseProvider(IInputClock? clock = null) : IMouseInputProvider, IInputDeviceWatcher, IWindowsInputMessageSink
@@ -36,7 +36,7 @@ public sealed class WindowsMouseProvider(IInputClock? clock = null) : IMouseInpu
 
     private const uint TmeLeave = 0x00000002;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=4FEC3C
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; CS=7; CL=5; Fingerprint=4FEC3C
     // Hairs-Human:        PENDING
     private static readonly InputDeviceDescriptor s_descriptor = new(InputDeviceId.FromOpaqueValue("windows:mouse:semantic-message-source"),
         InputKind.Mouse, "Windows mouse message source", InputDeviceAvailability.Available,
@@ -50,11 +50,11 @@ public sealed class WindowsMouseProvider(IInputClock? clock = null) : IMouseInpu
 
     private readonly IInputClock _clock = clock ?? WindowsInputClock.Shared;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=4910EE
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; CS=7; CL=5; Fingerprint=4910EE
     // Hairs-Human:        PENDING
     public event Action<InputDeviceChange>? DeviceChanged;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=2742FB
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=7; CL=5; Fingerprint=2742FB
     // Hairs-Human:        PENDING
     public bool ProcessMessage(in WindowsInputMessage message)
     {
@@ -68,7 +68,7 @@ public sealed class WindowsMouseProvider(IInputClock? clock = null) : IMouseInpu
         return false;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=8A1D22
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=7; CL=5; Fingerprint=8A1D22
     // Hairs-Human:        PENDING
     public ValueTask<IReadOnlyList<InputDeviceDescriptor>> GetDevicesAsync(CancellationToken cancellationToken = default)
     {
@@ -76,7 +76,7 @@ public sealed class WindowsMouseProvider(IInputClock? clock = null) : IMouseInpu
         return ValueTask.FromResult<IReadOnlyList<InputDeviceDescriptor>>([s_descriptor]);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=E0CB93
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=7; CL=5; Fingerprint=E0CB93
     // Hairs-Falsified-If: If device.OpenAsync throws after CreateDevice constructs the WindowsMouseInputDevice, the created device is not disposed before propagating the exception.
     // Hairs-Human:        PENDING
     public async ValueTask<MouseInputDevice> OpenAsync(InputDeviceDescriptor descriptor,MouseOpenOptions options,
@@ -87,7 +87,7 @@ public sealed class WindowsMouseProvider(IInputClock? clock = null) : IMouseInpu
         return device;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=A86E49
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=7; CL=5; Fingerprint=A86E49
     // Hairs-Falsified-If: If device.OpenAsync throws after CreateDevice constructs the default WindowsMouseInputDevice, the created device is not disposed before propagating the exception.
     // Hairs-Human:        PENDING
     public async ValueTask<WindowsMouseInputDevice> OpenDefaultAsync(MouseOpenOptions? options = null,
@@ -98,7 +98,7 @@ public sealed class WindowsMouseProvider(IInputClock? clock = null) : IMouseInpu
         return device;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=74A91F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=7; CL=5; Fingerprint=74A91F
     // Hairs-Falsified-If: targetWindow is passed directly to coordinator.RegisterMouse without checking for IntPtr.Zero, or the returned WindowsRawInputRegistrationLease is leaked if not disposed by the caller.
     // Hairs-Human:        PENDING
     public static WindowsRawInputRegistrationLease RegisterRawInput(IntPtr targetWindow,
@@ -108,7 +108,7 @@ public sealed class WindowsMouseProvider(IInputClock? clock = null) : IMouseInpu
         return coordinator.RegisterMouse(targetWindow, options);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=20EB53
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=7; CL=5; Fingerprint=20EB53
     // Hairs-Falsified-If: WindowNative.TRACKMOUSEEVENT layout or CbSize from Marshal.SizeOf mismatches Win32 TrackMouseEvent expectations, or targetWindow is an invalid HWND causing TrackMouseEvent to fail.
     // Hairs-Human:        PENDING
     public static void BeginMouseLeaveTracking(IntPtr targetWindow)
@@ -128,7 +128,7 @@ public sealed class WindowsMouseProvider(IInputClock? clock = null) : IMouseInpu
             throw new Win32Exception(Marshal.GetLastWin32Error(), "TrackMouseEvent failed.");
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=B63A1F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=7; CL=5; Fingerprint=B63A1F
     // Hairs-Human:        PENDING
     private WindowsMouseInputDevice CreateDevice(InputDeviceDescriptor descriptor, MouseOpenOptions options)
     {
@@ -141,7 +141,7 @@ public sealed class WindowsMouseProvider(IInputClock? clock = null) : IMouseInpu
         return new WindowsMouseInputDevice(descriptor, options, _clock);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CFAEC8
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=CFAEC8
     // Hairs-Human:        PENDING
     private static InputDeviceChangeKind ChangeKindFromWParam(IntPtr wParam) =>
         unchecked((int)(long)wParam) switch

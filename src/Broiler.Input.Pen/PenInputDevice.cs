@@ -19,11 +19,11 @@ using System;
 
 namespace Broiler.Input.Pen;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=23D92E
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=9; CL=2; Fingerprint=23D92E
 // Hairs-Human:        PENDING
 public abstract class PenInputDevice : InputDevice
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=4EA6DD
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=4EA6DD
     // Hairs-Human:        PENDING
     protected PenInputDevice(InputDeviceDescriptor descriptor, IInputClock? clock = null) : base(descriptor, clock)
     {
@@ -31,11 +31,11 @@ public abstract class PenInputDevice : InputDevice
             throw new ArgumentException("Pen devices require a pen descriptor.", nameof(descriptor));
     }
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=7E65FB
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; CS=9; CL=2; Fingerprint=7E65FB
     // Hairs-Human:        PENDING
     public event Action<PenContactEvent>? ContactChanged;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=EC7656
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=EC7656
     // Hairs-Human:        PENDING
     protected void RaiseContactChanged(PenContactEvent inputEvent)
     {

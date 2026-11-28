@@ -17,7 +17,7 @@
 
 namespace Broiler.Input.Touch;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=C9535F
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; CS=9; CL=2; Fingerprint=C9535F
 // Hairs-Human:        PENDING
 public readonly record struct TouchContactEvent(InputEventHeader Header, long ContactId, InputPoint Position, 
     TouchContactState State, double Pressure = 0, InputEventSource Source = InputEventSource.Semantic);

@@ -25,7 +25,7 @@ using Broiler.Input.Windows;
 
 namespace Broiler.Input.Camera.Windows;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=72A28D
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=7; CL=5; Fingerprint=72A28D
 // Hairs-Falsified-If: Concurrent RefreshDevicesAsync calls race on the unsynchronized _knownDevices dictionary or OS device enumeration/opening leaks native camera handles.
 // Hairs-Human:        PENDING
 [SupportedOSPlatform("windows")]
@@ -35,11 +35,11 @@ public sealed class WindowsCameraProvider(IInputClock? clock = null, IInputDiagn
     private readonly IInputDiagnosticSink _diagnostics = diagnostics ?? NullInputDiagnosticSink.Shared;
     private readonly Dictionary<InputDeviceId, InputDeviceDescriptor> _knownDevices = [];
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=4910EE
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; CS=7; CL=5; Fingerprint=4910EE
     // Hairs-Human:        PENDING
     public event Action<InputDeviceChange>? DeviceChanged;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=655987
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=7; CL=5; Fingerprint=655987
     // Hairs-Falsified-If: WindowsCameraDeviceEnumerator.EnumerateVideoDevices leaks Media Foundation activation handles or ignores cancellation during OS camera enumeration.
     // Hairs-Human:        PENDING
     public ValueTask<IReadOnlyList<InputDeviceDescriptor>> GetDevicesAsync(CancellationToken cancellationToken = default)
@@ -50,7 +50,7 @@ public sealed class WindowsCameraProvider(IInputClock? clock = null, IInputDiagn
         return ValueTask.FromResult(devices);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=D08E9B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; CS=7; CL=5; Fingerprint=D08E9B
     // Hairs-Falsified-If: Concurrent RefreshDevicesAsync calls race on _knownDevices across the GetDevicesAsync await or duplicate device IDs cause ToDictionary to throw.
     // Hairs-Human:        PENDING
     public async ValueTask RefreshDevicesAsync(CancellationToken cancellationToken = default)
@@ -84,7 +84,7 @@ public sealed class WindowsCameraProvider(IInputClock? clock = null, IInputDiagn
             _knownDevices[descriptor.Id] = descriptor;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=626C00
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=7; CL=5; Fingerprint=626C00
     // Hairs-Falsified-If: Descriptor kind or availability checks are bypassed or WindowsCameraInputDevice construction leaks partial session resources on error.
     // Hairs-Human:        PENDING
     public ValueTask<CameraInputDevice> OpenAsync(InputDeviceDescriptor descriptor, CameraOpenOptions options,
@@ -105,7 +105,7 @@ public sealed class WindowsCameraProvider(IInputClock? clock = null, IInputDiagn
         return ValueTask.FromResult(device);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9337BC
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=9337BC
     // Hairs-Human:        PENDING
     private static bool CapabilitiesMatch(IReadOnlyList<InputCapability> previous, IReadOnlyList<InputCapability> current)
     {
@@ -121,7 +121,7 @@ public sealed class WindowsCameraProvider(IInputClock? clock = null, IInputDiagn
         return true;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=3AA727
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=7; CL=5; Fingerprint=3AA727
     // Hairs-Human:        PENDING
     private void RaiseDeviceChanged(InputDeviceChangeKind kind, InputDeviceDescriptor descriptor) => 
         DeviceChanged?.Invoke(new InputDeviceChange(kind, descriptor, _clock.GetTimestamp()));

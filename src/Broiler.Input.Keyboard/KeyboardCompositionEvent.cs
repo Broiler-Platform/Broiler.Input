@@ -17,7 +17,7 @@
 
 namespace Broiler.Input.Keyboard;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=AF6B96
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; CS=9; CL=2; Fingerprint=AF6B96
 // Hairs-Human:        PENDING
 public readonly record struct KeyboardCompositionEvent(InputEventHeader Header, KeyboardCompositionState State, 
     string Text = "", string? Detail = null, InputEventSource Source = InputEventSource.Semantic);

@@ -17,7 +17,7 @@
 
 namespace Broiler.Input.Microphone;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=4BCF8C
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; CS=9; CL=2; Fingerprint=4BCF8C
 // Hairs-Human:        PENDING
 public readonly record struct MicrophoneCaptureStateChangedEvent(MicrophoneCaptureState PreviousState, 
     MicrophoneCaptureState CurrentState, InputTimestamp Timestamp, InputFault? Fault);

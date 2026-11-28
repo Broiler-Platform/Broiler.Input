@@ -25,7 +25,7 @@ using Broiler.Input.Windows;
 
 namespace Broiler.Input.Microphone.Windows;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=42C5E9
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=7; CL=5; Fingerprint=42C5E9
 // Hairs-Falsified-If: If concurrent RefreshDevicesAsync calls mutate _knownDevices and _knownDefaults without synchronization, or if device opening fails to validate live OS state.
 // Hairs-Human:        PENDING
 [SupportedOSPlatform("windows")]
@@ -36,11 +36,11 @@ public sealed class WindowsMicrophoneProvider(IInputClock? clock = null, IInputD
     private readonly Dictionary<InputDeviceId, InputDeviceDescriptor> _knownDevices = [];
     private readonly Dictionary<MicrophoneEndpointRole, InputDeviceId> _knownDefaults = [];
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=4910EE
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; CS=7; CL=5; Fingerprint=4910EE
     // Hairs-Human:        PENDING
     public event Action<InputDeviceChange>? DeviceChanged;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=EF611A
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=7; CL=5; Fingerprint=EF611A
     // Hairs-Falsified-If: If cancellation is ignored during synchronous EnumerateCaptureDevices execution or COM enumeration throws an unhandled non-InputMicrophoneException.
     // Hairs-Human:        PENDING
     public ValueTask<IReadOnlyList<InputDeviceDescriptor>> GetDevicesAsync(CancellationToken cancellationToken = default)
@@ -50,7 +50,7 @@ public sealed class WindowsMicrophoneProvider(IInputClock? clock = null, IInputD
         return ValueTask.FromResult(devices);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=8EE1DC
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; CS=7; CL=5; Fingerprint=8EE1DC
     // Hairs-Falsified-If: If concurrent RefreshDevicesAsync calls race on _knownDevices and _knownDefaults across the await boundary, or if duplicate device IDs cause ToDictionary to throw.
     // Hairs-Human:        PENDING
     public async ValueTask RefreshDevicesAsync(CancellationToken cancellationToken = default)
@@ -97,7 +97,7 @@ public sealed class WindowsMicrophoneProvider(IInputClock? clock = null, IInputD
             _knownDevices[descriptor.Id] = descriptor;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=BA3590
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=7; CL=5; Fingerprint=BA3590
     // Hairs-Falsified-If: If validation accepts a non-microphone or unavailable descriptor, or if stale descriptor availability allows opening a removed or inaccessible endpoint.
     // Hairs-Human:        PENDING
     public ValueTask<MicrophoneInputDevice> OpenAsync(InputDeviceDescriptor descriptor,
@@ -118,7 +118,7 @@ public sealed class WindowsMicrophoneProvider(IInputClock? clock = null, IInputD
         return ValueTask.FromResult(device);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9337BC
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=9337BC
     // Hairs-Human:        PENDING
     private static bool CapabilitiesMatch(IReadOnlyList<InputCapability> previous, IReadOnlyList<InputCapability> current)
     {
@@ -134,7 +134,7 @@ public sealed class WindowsMicrophoneProvider(IInputClock? clock = null, IInputD
         return true;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=3AA727
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=7; CL=5; Fingerprint=3AA727
     // Hairs-Human:        PENDING
     private void RaiseDeviceChanged(InputDeviceChangeKind kind, InputDeviceDescriptor descriptor) => 
         DeviceChanged?.Invoke(new InputDeviceChange(kind, descriptor, _clock.GetTimestamp()));

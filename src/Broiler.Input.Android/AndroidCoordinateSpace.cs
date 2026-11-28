@@ -31,7 +31,7 @@ namespace Broiler.Input.Android;
 /// onto every consumer. <see cref="Density"/> is <c>DisplayMetrics.density</c>, which the host
 /// updates on every configuration change.
 /// </remarks>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=279911
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=279911
 // Hairs-Human:        PENDING
 public sealed class AndroidCoordinateSpace
 {
@@ -43,7 +43,7 @@ public sealed class AndroidCoordinateSpace
     /// <c>DisplayMetrics.density</c>. Values that are not finite and positive are rejected, because
     /// a zero or NaN density would silently move every contact to the origin.
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=E0D322
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=E0D322
     // Hairs-Human:        PENDING
     public double Density
     {
@@ -58,12 +58,12 @@ public sealed class AndroidCoordinateSpace
     }
 
     /// <summary>Converts a physical-pixel position into a device-independent <see cref="InputPoint"/>.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=139133
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=139133
     // Hairs-Human:        PENDING
     public InputPoint ToInputPoint(double x, double y) => InputPoint.ClientDeviceIndependentPixels(x / _density, y / _density);
 
     /// <summary>Converts a physical-pixel length into device-independent units.</summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=3B2C48
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=3B2C48
     // Hairs-Human:        PENDING
     public double ToDeviceIndependent(double physicalPixels) => physicalPixels / _density;
 }

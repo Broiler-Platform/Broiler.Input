@@ -21,7 +21,7 @@ using System.Linq;
 
 namespace Broiler.Input.Scanner;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=BA317E
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; CS=8; CL=3; Fingerprint=BA317E
 // Hairs-Falsified-If: Memory returns a ReadOnlyMemory<byte> backed by _buffer after Dispose() sets _buffer to null, or Dispose() fails to prevent post-disposal buffer access.
 // Hairs-Human:        PENDING
 public sealed class ScannerPageLease : IDisposable
@@ -29,7 +29,7 @@ public sealed class ScannerPageLease : IDisposable
     private readonly ScannerImagePlane[] _planes;
     private byte[]? _buffer;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=CB13F6
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=8; CL=3; Fingerprint=CB13F6
     // Hairs-Human:        PENDING
     public ScannerPageLease(byte[] buffer, int width, int height, ScannerFormat format,
         IEnumerable<ScannerImagePlane> planes, InputTimestamp timestamp, long pageNumber,
@@ -58,7 +58,7 @@ public sealed class ScannerPageLease : IDisposable
         ColorSpace = colorSpace;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=73FC8A
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=8; CL=3; Fingerprint=73FC8A
     // Hairs-Falsified-If: Memory returns a slice over a null _buffer instead of throwing ObjectDisposedException after Dispose(), or exposes a writable array reference.
     // Hairs-Human:        PENDING
     public ReadOnlyMemory<byte> Memory => _buffer ?? throw new ObjectDisposedException(nameof(ScannerPageLease));
@@ -81,11 +81,11 @@ public sealed class ScannerPageLease : IDisposable
 
     public ScannerColorSpace ColorSpace { get; }
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=C24AF7
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=C24AF7
     // Hairs-Human:        PENDING
     public bool IsDisposed => _buffer is null;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=94DA5E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=8; CL=3; Fingerprint=94DA5E
     // Hairs-Falsified-If: Dispose() retains the reference to _buffer or throws when invoked multiple times.
     // Hairs-Human:        PENDING
     public void Dispose() => _buffer = null;

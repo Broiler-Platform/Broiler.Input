@@ -24,7 +24,7 @@ namespace Broiler.Input.Windows;
 
 // Native capture never waits for consumers. The delivery thread owns callbacks;
 // stop waits for both threads, except for the callback currently requesting stop.
-// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=AFA412
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=4; CS=7; CL=5; Fingerprint=AFA412
 // Hairs-Falsified-If: Thread synchronization via _gate, lifecycle TaskCompletionSources, or shutdown/disposal waiting deadlocks, leaks queued IDisposable items, or races between capture and delivery threads.
 // Hairs-Human:        PENDING
 internal sealed class WindowsCaptureWorker<T>(string name, InputDeliveryOptions options,
@@ -48,7 +48,7 @@ internal sealed class WindowsCaptureWorker<T>(string name, InputDeliveryOptions 
     private long _droppedNewest;
     private long _droppedOldest;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=B0CBFB
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=7; CL=5; Fingerprint=B0CBFB
     // Hairs-Falsified-If: Reading _stopRequested without acquiring _gate or deadlocking on _gate returns stale stop state.
     // Hairs-Human:        PENDING
     public bool IsStopRequested
@@ -56,7 +56,7 @@ internal sealed class WindowsCaptureWorker<T>(string name, InputDeliveryOptions 
         get { lock (_gate) return _stopRequested; }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=60A7FC
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=7; CL=5; Fingerprint=60A7FC
     // Hairs-Falsified-If: Snapshot of queue counters and _queue.Count is taken without _gate or reads inconsistent values across threads.
     // Hairs-Human:        PENDING
     public InputDeliveryMetrics Metrics
@@ -68,7 +68,7 @@ internal sealed class WindowsCaptureWorker<T>(string name, InputDeliveryOptions 
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=D58821
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=4; CS=7; CL=5; Fingerprint=D58821
     // Hairs-Falsified-If: Starting threads under _gate leaves threads or session state inconsistent if StartAsync throws, cancels, or races with StopAsync/Dispose.
     // Hairs-Human:        PENDING
     public async Task StartAsync(CancellationToken cancellationToken)
@@ -111,12 +111,12 @@ internal sealed class WindowsCaptureWorker<T>(string name, InputDeliveryOptions 
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=23D5FE
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=23D5FE
     // Hairs-Human:        PENDING
     public void SignalStarted() => _started.TrySetResult();
 
     // The device enables callbacks only after publishing its Running state.
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=FD97FD
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=7; CL=5; Fingerprint=FD97FD
     // Hairs-Falsified-If: Enabling delivery without holding _gate or omitting Monitor.PulseAll leaves the delivery thread blocked indefinitely.
     // Hairs-Human:        PENDING
     public void EnableDelivery()
@@ -128,7 +128,7 @@ internal sealed class WindowsCaptureWorker<T>(string name, InputDeliveryOptions 
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=D7BD44
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; CS=7; CL=5; Fingerprint=D7BD44
     // Hairs-Falsified-If: Dropped, rejected, or post-stop items are not disposed under _gate or queue overflow/pulse logic loses items or leaks disposed/undisposed state.
     // Hairs-Human:        PENDING
     public bool TryEnqueue(T item)
@@ -174,7 +174,7 @@ internal sealed class WindowsCaptureWorker<T>(string name, InputDeliveryOptions 
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=AB4DA4
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; CS=7; CL=5; Fingerprint=AB4DA4
     // Hairs-Falsified-If: Calling StopAsync from _deliveryThread deadlocks on _deliveryEnded or _stopRequested/interrupt fails to unblock capture and delivery threads.
     // Hairs-Human:        PENDING
     public ValueTask StopAsync(CancellationToken cancellationToken)
@@ -199,7 +199,7 @@ internal sealed class WindowsCaptureWorker<T>(string name, InputDeliveryOptions 
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=EF07A3
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=7; CL=5; Fingerprint=EF07A3
     // Hairs-Falsified-If: Dispose deadlocks while synchronously waiting for StopAsync or fails to mark _disposed under _gate before shutting down threads.
     // Hairs-Human:        PENDING
     public void Dispose()
@@ -208,7 +208,7 @@ internal sealed class WindowsCaptureWorker<T>(string name, InputDeliveryOptions 
         StopAsync(CancellationToken.None).GetAwaiter().GetResult();
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=1E4225
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=7; CL=5; Fingerprint=1E4225
     // Hairs-Falsified-If: DisposeAsync fails to set _disposed under _gate before delegating to StopAsync or leaves worker threads running.
     // Hairs-Human:        PENDING
     public ValueTask DisposeAsync()
@@ -217,7 +217,7 @@ internal sealed class WindowsCaptureWorker<T>(string name, InputDeliveryOptions 
         return StopAsync(CancellationToken.None);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=E9DDFE
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; CS=7; CL=5; Fingerprint=E9DDFE
     // Hairs-Falsified-If: RunCapture exits without setting _captureEnded and pulsing _gate under _gate, or fails to clear queued items on failure.
     // Hairs-Human:        PENDING
     private void RunCapture()
@@ -253,7 +253,7 @@ internal sealed class WindowsCaptureWorker<T>(string name, InputDeliveryOptions 
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=D1E5A6
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; CS=7; CL=5; Fingerprint=D1E5A6
     // Hairs-Falsified-If: Monitor.Wait loop misses wakeup conditions, leaks dequeued items when deliver throws, or exits without setting _deliveryEnded.
     // Hairs-Human:        PENDING
     private void RunDelivery()
@@ -307,7 +307,7 @@ internal sealed class WindowsCaptureWorker<T>(string name, InputDeliveryOptions 
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=3DFA52
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=3DFA52
     // Hairs-Human:        PENDING
     private void InvokeSafely(Action callback)
     {
@@ -315,7 +315,7 @@ internal sealed class WindowsCaptureWorker<T>(string name, InputDeliveryOptions 
         catch (Exception exception) { ReportCallbackFailure(exception); }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=FBA4EC
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=FBA4EC
     // Hairs-Human:        PENDING
     private void ReportCallbackFailure(Exception exception)
     {
@@ -323,7 +323,7 @@ internal sealed class WindowsCaptureWorker<T>(string name, InputDeliveryOptions 
         catch (Exception) { /* A diagnostic sink must not terminate a background thread. */ }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=02F47A
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=7; CL=5; Fingerprint=02F47A
     // Hairs-Falsified-If: ClearQueue is invoked without holding _gate or leaves IDisposable items in _queue undisposed.
     // Hairs-Human:        PENDING
     private void ClearQueue()
@@ -332,11 +332,11 @@ internal sealed class WindowsCaptureWorker<T>(string name, InputDeliveryOptions 
             item.Dispose();
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=5F80E8
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; CS=7; CL=5; Fingerprint=5F80E8
     // Hairs-Human:        PENDING
     private static TaskCompletionSource NewCompletion() => new(TaskCreationOptions.RunContinuationsAsynchronously);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=AA8E46
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; CS=7; CL=5; Fingerprint=AA8E46
     // Hairs-Human:        PENDING
     private static TaskCompletionSource Completed()
     {

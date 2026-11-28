@@ -17,6 +17,6 @@
 
 namespace Broiler.Input.Mouse;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=3111BE
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; CS=9; CL=2; Fingerprint=3111BE
 // Hairs-Human:        PENDING
 public sealed record MouseOpenOptions(bool ReceiveMovement = true, bool ReceiveWheel = true);

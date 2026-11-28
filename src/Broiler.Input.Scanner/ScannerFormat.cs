@@ -19,11 +19,11 @@ using System;
 
 namespace Broiler.Input.Scanner;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=7F4CD5
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=7F4CD5
 // Hairs-Human:        PENDING
 public sealed record ScannerFormat
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=F4C44F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=F4C44F
     // Hairs-Human:        PENDING
     public ScannerFormat(ScannerSourceKind source, int dpiX, int dpiY, ScannerPixelFormat pixelFormat,
         ScannerRegion? region = null)

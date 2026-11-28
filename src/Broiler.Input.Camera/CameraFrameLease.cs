@@ -21,7 +21,7 @@ using System.Linq;
 
 namespace Broiler.Input.Camera;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=837E30
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=8; CL=3; Fingerprint=837E30
 // Hairs-Falsified-If: _buffer can be observed as non-null or accessed after Dispose() due to unsynchronized read/write, or _planes retains no bounds validation against _buffer.Length.
 // Hairs-Human:        PENDING
 public sealed class CameraFrameLease(byte[] buffer, CameraFormat format, IEnumerable<CameraFramePlane> planes,
@@ -31,7 +31,7 @@ public sealed class CameraFrameLease(byte[] buffer, CameraFormat format, IEnumer
     private readonly CameraFramePlane[] _planes = planes?.ToArray() ?? throw new ArgumentNullException(nameof(planes));
     private byte[]? _buffer = buffer ?? throw new ArgumentNullException(nameof(buffer));
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=ACF79B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=8; CL=3; Fingerprint=ACF79B
     // Hairs-Falsified-If: Concurrent Dispose() nulling _buffer races with the null-coalescing check and returns a ReadOnlyMemory<byte> after disposal or throws inconsistently.
     // Hairs-Human:        PENDING
     public ReadOnlyMemory<byte> Memory => _buffer ?? throw new ObjectDisposedException(nameof(CameraFrameLease));
@@ -50,11 +50,11 @@ public sealed class CameraFrameLease(byte[] buffer, CameraFormat format, IEnumer
 
     public CameraColorSpace ColorSpace { get; } = colorSpace;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=C24AF7
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=8; CL=3; Fingerprint=C24AF7
     // Hairs-Human:        PENDING
     public bool IsDisposed => _buffer is null;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=94DA5E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=8; CL=3; Fingerprint=94DA5E
     // Hairs-Falsified-If: Non-volatile, unsynchronized assignment _buffer = null allows stale non-null reads from Memory/IsDisposed on other threads after Dispose() returns.
     // Hairs-Human:        PENDING
     public void Dispose() => _buffer = null;

@@ -17,7 +17,7 @@
 
 namespace Broiler.Input.Mouse;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=32185F
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; CS=9; CL=2; Fingerprint=32185F
 // Hairs-Human:        PENDING
 public readonly record struct MouseCaptureLostEvent(InputEventHeader Header, InputPoint? LastKnownPosition = null, 
     InputEventSource Source = InputEventSource.Semantic);

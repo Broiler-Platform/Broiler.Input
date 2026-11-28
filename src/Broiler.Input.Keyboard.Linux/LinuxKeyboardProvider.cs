@@ -24,7 +24,7 @@ using Broiler.Input.Linux;
 
 namespace Broiler.Input.Keyboard.Linux;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=F540E9
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=7; CL=5; Fingerprint=F540E9
 // Hairs-Falsified-If: LinuxEvdevDeviceCache or LinuxKeyboardInputDevice returned by OpenAsync leaks device handles or bypasses _options.ValidateRawAccess().
 // Hairs-Human:        PENDING
 public sealed class LinuxKeyboardProvider(LinuxEvdevProviderOptions? options = null, IInputClock? clock = null)
@@ -34,16 +34,16 @@ public sealed class LinuxKeyboardProvider(LinuxEvdevProviderOptions? options = n
     private readonly IInputClock _clock = clock ?? StopwatchInputClock.Shared;
     private readonly LinuxEvdevDeviceCache _cache = new(LinuxEvdevDeviceKind.Keyboard, (options ?? new LinuxEvdevProviderOptions()).Normalize());
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=4910EE
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; CS=7; CL=5; Fingerprint=4910EE
     // Hairs-Human:        PENDING
     public event Action<InputDeviceChange>? DeviceChanged;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=FCB624
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=FCB624
     // Hairs-Human:        PENDING
     public static LinuxInputDependencyReport CheckDependencies(string inputDirectory =
         LinuxEventDeviceAccessProbe.DefaultInputDirectory) => LinuxInputDependencies.CheckBaseline(inputDirectory);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=3BDA97
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=7; CL=5; Fingerprint=3BDA97
     // Hairs-Falsified-If: _cache.Discover() throws unhandled I/O exceptions, ignores cancellationToken, or returns non-keyboard descriptors.
     // Hairs-Human:        PENDING
     public ValueTask<IReadOnlyList<InputDeviceDescriptor>> GetDevicesAsync(CancellationToken cancellationToken = default)
@@ -54,7 +54,7 @@ public sealed class LinuxKeyboardProvider(LinuxEvdevProviderOptions? options = n
         return ValueTask.FromResult<IReadOnlyList<InputDeviceDescriptor>>([.. devices.Select(static device => device.Descriptor)]);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=D1C24B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=7; CL=5; Fingerprint=D1C24B
     // Hairs-Falsified-If: _cache.Refresh dispatches DeviceChanged with stale descriptors or skips cancellationToken checks.
     // Hairs-Human:        PENDING
     public ValueTask RefreshDevicesAsync(CancellationToken cancellationToken = default)
@@ -64,7 +64,7 @@ public sealed class LinuxKeyboardProvider(LinuxEvdevProviderOptions? options = n
         return ValueTask.CompletedTask;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=EA5205
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=4; CS=7; CL=5; Fingerprint=EA5205
     // Hairs-Falsified-If: Constructed LinuxKeyboardInputDevice leaks if keyboard.OpenAsync fails or non-keyboard/permission-denied descriptors are accepted.
     // Hairs-Human:        PENDING
     public async ValueTask<KeyboardInputDevice> OpenAsync(InputDeviceDescriptor descriptor, 
@@ -91,7 +91,7 @@ public sealed class LinuxKeyboardProvider(LinuxEvdevProviderOptions? options = n
         return keyboard;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=98F98C
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=98F98C
     // Hairs-Human:        PENDING
     private LinuxEvdevDeviceInfo ResolveDevice(InputDeviceDescriptor descriptor) =>
         _cache.Resolve(descriptor.Id) ?? throw new LinuxInputException(new InputFault(InputErrorCategory.DeviceNotFound,

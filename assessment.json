@@ -8,7 +8,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Android/AndroidCoordinateSpace.cs",
@@ -17,7 +19,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Android/AndroidCoordinateSpace.cs",
@@ -26,7 +30,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Android/AndroidCoordinateSpace.cs",
@@ -35,7 +41,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Android/AndroidInputDescriptors.cs",
@@ -171,7 +179,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 2,
-      "falsifiedIf": "Concurrent RegisterDevice or RemoveDevice calls invoke DeviceChanged outside _gate out of order with _descriptors/_openDevices state, or open devices in _openDevices are leaked when the provider is abandoned without disposal."
+      "falsifiedIf": "Concurrent RegisterDevice or RemoveDevice calls invoke DeviceChanged outside _gate out of order with _descriptors/_openDevices state, or open devices in _openDevices are leaked when the provider is abandoned without disposal.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Android/AndroidInputProvider.cs",
@@ -180,7 +190,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Android/AndroidInputProvider.cs",
@@ -190,7 +202,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "Locking _gate around _descriptors update while invoking DeviceChanged outside the lock allows concurrent RegisterDevice/RemoveDevice calls to reorder event delivery relative to dictionary state."
+      "falsifiedIf": "Locking _gate around _descriptors update while invoking DeviceChanged outside the lock allows concurrent RegisterDevice/RemoveDevice calls to reorder event delivery relative to dictionary state.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Android/AndroidInputProvider.cs",
@@ -200,7 +214,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "Releasing _gate before NotifyRemoved and DeviceChanged allows concurrent RegisterDevice or OpenAsync calls to observe stale removal ordering or miss a newly registered device with the same id."
+      "falsifiedIf": "Releasing _gate before NotifyRemoved and DeviceChanged allows concurrent RegisterDevice or OpenAsync calls to observe stale removal ordering or miss a newly registered device with the same id.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Android/AndroidInputProvider.cs",
@@ -210,7 +226,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "Snapshotting _openDevices under _gate and calling NotifyCaptureLost outside the lock can invoke capture-lost on a device being concurrently removed or disposed if state transitions outside the lock."
+      "falsifiedIf": "Snapshotting _openDevices under _gate and calling NotifyCaptureLost outside the lock can invoke capture-lost on a device being concurrently removed or disposed if state transitions outside the lock.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Android/AndroidInputProvider.cs",
@@ -220,7 +238,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "Locking _gate fails to synchronize _descriptors snapshot or throws when GetDevicesAsync contends with concurrent device registration or removal."
+      "falsifiedIf": "Locking _gate fails to synchronize _descriptors snapshot or throws when GetDevicesAsync contends with concurrent device registration or removal.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Android/AndroidInputProvider.cs",
@@ -230,7 +250,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 3,
-      "falsifiedIf": "Creating the device outside _gate races with RemoveDevice or concurrent OpenAsync, or disposing the raced device inside _gate deadlocks or leaks if CreateDevice partially allocates resources."
+      "falsifiedIf": "Creating the device outside _gate races with RemoveDevice or concurrent OpenAsync, or disposing the raced device inside _gate deadlocks or leaks if CreateDevice partially allocates resources.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Android/AndroidInputProvider.cs",
@@ -240,7 +262,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "Reading device.State and removing disposed entries from _openDevices under _gate races with concurrent disposal or causes lock-reentrancy issues when called from OpenAsync."
+      "falsifiedIf": "Reading device.State and removing disposed entries from _openDevices under _gate races with concurrent disposal or causes lock-reentrancy issues when called from OpenAsync.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Android/AndroidInputProvider.cs",
@@ -249,7 +273,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Android/AndroidInputSource.cs",
@@ -258,7 +284,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Android/AndroidInputSource.cs",
@@ -267,7 +295,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Android/AndroidInputSource.cs",
@@ -276,7 +306,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Android/AndroidInputSource.cs",
@@ -285,7 +317,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Android/AndroidKeyEventConstants.cs",
@@ -294,7 +328,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Android/AndroidKeyboardKeyMap.cs",
@@ -303,7 +339,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Android/AndroidKeyboardKeyMap.cs",
@@ -312,7 +350,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Android/AndroidKeyboardKeyMap.cs",
@@ -321,7 +361,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Android/AndroidKeyboardKeyMap.cs",
@@ -330,7 +372,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Android/AndroidKeyboardKeyMap.cs",
@@ -339,7 +383,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Android/AndroidKeyboardKeyMap.cs",
@@ -348,7 +394,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Android/AndroidKeyboardKeyMap.cs",
@@ -357,7 +405,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Android/AndroidKeyboardKeyMap.cs",
@@ -366,7 +416,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Android/AndroidModifierTranslation.cs",
@@ -402,7 +454,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Android/AndroidMotionEventConstants.cs",
@@ -411,7 +465,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Android/AndroidMotionEventConstants.cs",
@@ -420,7 +476,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Android/AndroidMotionSample.cs",
@@ -613,7 +671,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 5,
-      "falsifiedIf": "The session leaks COM references or races between InterruptCapture and RunCapture cleanup on _sourceReader."
+      "falsifiedIf": "The session leaks COM references or races between InterruptCapture and RunCapture cleanup on _sourceReader.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Camera.Windows/WindowsCameraCaptureSession.cs",
@@ -622,7 +682,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 2
+      "resources": 2,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Camera.Windows/WindowsCameraCaptureSession.cs",
@@ -631,7 +693,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Camera.Windows/WindowsCameraCaptureSession.cs",
@@ -640,7 +704,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Camera.Windows/WindowsCameraCaptureSession.cs",
@@ -649,7 +715,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Camera.Windows/WindowsCameraCaptureSession.cs",
@@ -659,7 +727,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "Disposing fails to tear down the worker or blocks indefinitely while native capture is shutting down."
+      "falsifiedIf": "Disposing fails to tear down the worker or blocks indefinitely while native capture is shutting down.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Camera.Windows/WindowsCameraCaptureSession.cs",
@@ -669,7 +739,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "Async disposal fails to stop the worker or leaves native capture resources unreleased."
+      "falsifiedIf": "Async disposal fails to stop the worker or leaves native capture resources unreleased.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Camera.Windows/WindowsCameraCaptureSession.cs",
@@ -679,7 +751,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 3,
-      "falsifiedIf": "Flush is invoked on a released or wrong-apartment _sourceReader due to missing lock or lifetime mismatch."
+      "falsifiedIf": "Flush is invoked on a released or wrong-apartment _sourceReader due to missing lock or lifetime mismatch.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Camera.Windows/WindowsCameraCaptureSession.cs",
@@ -689,7 +763,9 @@
       "ip": "Low",
       "security": "Critical",
       "resources": 5,
-      "falsifiedIf": "Any created COM object or MediaFoundationPlatformScope leaks or is released in an unsafe order on error or shutdown."
+      "falsifiedIf": "Any created COM object or MediaFoundationPlatformScope leaks or is released in an unsafe order on error or shutdown.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Camera.Windows/WindowsCameraCaptureSession.cs",
@@ -699,7 +775,9 @@
       "ip": "Low",
       "security": "Critical",
       "resources": 3,
-      "falsifiedIf": "Created IMFAttributes COM reference leaks on SetUINT32 failure or MFCreateAttributes returns an invalid object."
+      "falsifiedIf": "Created IMFAttributes COM reference leaks on SetUINT32 failure or MFCreateAttributes returns an invalid object.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Camera.Windows/WindowsCameraCaptureSession.cs",
@@ -709,7 +787,9 @@
       "ip": "Low",
       "security": "Critical",
       "resources": 3,
-      "falsifiedIf": "An enumerated IMFMediaType COM reference leaks or SetCurrentMediaType fails to apply the matched format."
+      "falsifiedIf": "An enumerated IMFMediaType COM reference leaks or SetCurrentMediaType fails to apply the matched format.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Camera.Windows/WindowsCameraCaptureSession.cs",
@@ -719,7 +799,9 @@
       "ip": "Low",
       "security": "Critical",
       "resources": 3,
-      "falsifiedIf": "Any retrieved IMFMediaType COM reference is not released on exception or early return."
+      "falsifiedIf": "Any retrieved IMFMediaType COM reference is not released on exception or early return.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Camera.Windows/WindowsCameraCaptureSession.cs",
@@ -729,7 +811,9 @@
       "ip": "Low",
       "security": "Critical",
       "resources": 3,
-      "falsifiedIf": "The retrieved IMFMediaType COM reference leaks if SetCurrentMediaType or ReadFormat throws."
+      "falsifiedIf": "The retrieved IMFMediaType COM reference leaks if SetCurrentMediaType or ReadFormat throws.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Camera.Windows/WindowsCameraCaptureSession.cs",
@@ -738,7 +822,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Camera.Windows/WindowsCameraCaptureSession.cs",
@@ -748,7 +834,9 @@
       "ip": "Low",
       "security": "Critical",
       "resources": 4,
-      "falsifiedIf": "Either IMFSample or IMFMediaType COM reference leaks when ReadSample or CaptureSample throws or returns early."
+      "falsifiedIf": "Either IMFSample or IMFMediaType COM reference leaks when ReadSample or CaptureSample throws or returns early.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Camera.Windows/WindowsCameraCaptureSession.cs",
@@ -758,7 +846,9 @@
       "ip": "Low",
       "security": "Critical",
       "resources": 4,
-      "falsifiedIf": "currentLength is negative causing new byte[] to throw before Unlock, or buffer.Unlock/Release is skipped or Marshal.Copy reads out of bounds."
+      "falsifiedIf": "currentLength is negative causing new byte[] to throw before Unlock, or buffer.Unlock/Release is skipped or Marshal.Copy reads out of bounds.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Camera.Windows/WindowsCameraCaptureSession.cs",
@@ -768,7 +858,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 2,
-      "falsifiedIf": "Holding _statisticsGate while invoking _statisticsChanged deadlocks on re-entrant caller callbacks or reports torn metrics."
+      "falsifiedIf": "Holding _statisticsGate while invoking _statisticsChanged deadlocks on re-entrant caller callbacks or reports torn metrics.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Camera.Windows/WindowsCameraCaptureSession.cs",
@@ -777,7 +869,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Camera.Windows/WindowsCameraCaptureSession.cs",
@@ -786,7 +880,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 2
+      "resources": 2,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Camera.Windows/WindowsCameraCaptureSession.cs",
@@ -795,7 +891,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Camera.Windows/WindowsCameraDeviceEnumerator.cs",
@@ -1091,7 +1189,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 3,
-      "falsifiedIf": "Concurrent RefreshDevicesAsync calls race on the unsynchronized _knownDevices dictionary or OS device enumeration/opening leaks native camera handles."
+      "falsifiedIf": "Concurrent RefreshDevicesAsync calls race on the unsynchronized _knownDevices dictionary or OS device enumeration/opening leaks native camera handles.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Camera.Windows/WindowsCameraProvider.cs",
@@ -1100,7 +1200,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Camera.Windows/WindowsCameraProvider.cs",
@@ -1110,7 +1212,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 3,
-      "falsifiedIf": "WindowsCameraDeviceEnumerator.EnumerateVideoDevices leaks Media Foundation activation handles or ignores cancellation during OS camera enumeration."
+      "falsifiedIf": "WindowsCameraDeviceEnumerator.EnumerateVideoDevices leaks Media Foundation activation handles or ignores cancellation during OS camera enumeration.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Camera.Windows/WindowsCameraProvider.cs",
@@ -1120,7 +1224,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 2,
-      "falsifiedIf": "Concurrent RefreshDevicesAsync calls race on _knownDevices across the GetDevicesAsync await or duplicate device IDs cause ToDictionary to throw."
+      "falsifiedIf": "Concurrent RefreshDevicesAsync calls race on _knownDevices across the GetDevicesAsync await or duplicate device IDs cause ToDictionary to throw.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Camera.Windows/WindowsCameraProvider.cs",
@@ -1130,7 +1236,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 3,
-      "falsifiedIf": "Descriptor kind or availability checks are bypassed or WindowsCameraInputDevice construction leaks partial session resources on error."
+      "falsifiedIf": "Descriptor kind or availability checks are bypassed or WindowsCameraInputDevice construction leaks partial session resources on error.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Camera.Windows/WindowsCameraProvider.cs",
@@ -1139,7 +1247,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Camera.Windows/WindowsCameraProvider.cs",
@@ -1148,7 +1258,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Camera.Windows/WindowsMediaFoundationLifetime.cs",
@@ -1241,7 +1353,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Camera/CameraCaptureStateChangedEvent.cs",
@@ -1250,7 +1364,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Camera/CameraCaptureStatistics.cs",
@@ -1259,7 +1375,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Camera/CameraFormat.cs",
@@ -1268,7 +1386,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Camera/CameraFormat.cs",
@@ -1277,7 +1397,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Camera/CameraFormat.cs",
@@ -1286,7 +1408,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Camera/CameraFrameLease.cs",
@@ -1296,7 +1420,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "_buffer can be observed as non-null or accessed after Dispose() due to unsynchronized read/write, or _planes retains no bounds validation against _buffer.Length."
+      "falsifiedIf": "_buffer can be observed as non-null or accessed after Dispose() due to unsynchronized read/write, or _planes retains no bounds validation against _buffer.Length.",
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Camera/CameraFrameLease.cs",
@@ -1306,7 +1432,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 0,
-      "falsifiedIf": "Concurrent Dispose() nulling _buffer races with the null-coalescing check and returns a ReadOnlyMemory<byte> after disposal or throws inconsistently."
+      "falsifiedIf": "Concurrent Dispose() nulling _buffer races with the null-coalescing check and returns a ReadOnlyMemory<byte> after disposal or throws inconsistently.",
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Camera/CameraFrameLease.cs",
@@ -1315,7 +1443,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Camera/CameraFrameLease.cs",
@@ -1325,7 +1455,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 0,
-      "falsifiedIf": "Non-volatile, unsynchronized assignment _buffer = null allows stale non-null reads from Memory/IsDisposed on other threads after Dispose() returns."
+      "falsifiedIf": "Non-volatile, unsynchronized assignment _buffer = null allows stale non-null reads from Memory/IsDisposed on other threads after Dispose() returns.",
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Camera/CameraFramePlane.cs",
@@ -1334,7 +1466,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Camera/CameraFramePlane.cs",
@@ -1343,7 +1477,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Camera/CameraFrameReadyEvent.cs",
@@ -1352,7 +1488,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Camera/CameraInputDevice.cs",
@@ -1362,7 +1500,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 2,
-      "falsifiedIf": "_captureState or NegotiatedFormat transitions race with concurrent RaiseFrameReady/SetCaptureStatistics calls because only _captureStatistics is guarded by _statisticsGate."
+      "falsifiedIf": "_captureState or NegotiatedFormat transitions race with concurrent RaiseFrameReady/SetCaptureStatistics calls because only _captureStatistics is guarded by _statisticsGate.",
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Camera/CameraInputDevice.cs",
@@ -1371,7 +1511,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Camera/CameraInputDevice.cs",
@@ -1380,7 +1522,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Camera/CameraInputDevice.cs",
@@ -1389,7 +1533,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Camera/CameraInputDevice.cs",
@@ -1399,7 +1545,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "Reading CaptureStatistics under _statisticsGate deadlocks if a caller holds _statisticsGate or returns torn state if _captureStatistics contains mutable references."
+      "falsifiedIf": "Reading CaptureStatistics under _statisticsGate deadlocks if a caller holds _statisticsGate or returns torn state if _captureStatistics contains mutable references.",
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Camera/CameraInputDevice.cs",
@@ -1408,7 +1556,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Camera/CameraInputDevice.cs",
@@ -1417,7 +1567,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Camera/CameraInputDevice.cs",
@@ -1427,7 +1579,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "Writing _captureStatistics under _statisticsGate fails to serialize against other device state transitions or deadlocks on lock reentrancy."
+      "falsifiedIf": "Writing _captureStatistics under _statisticsGate fails to serialize against other device state transitions or deadlocks on lock reentrancy.",
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Camera/CameraInputDevice.cs",
@@ -1436,7 +1590,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Camera/CameraInputDevice.cs",
@@ -1445,7 +1601,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Camera/CameraInputDevice.cs",
@@ -1454,7 +1612,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Camera/CameraLatestFramePreviewAdapter.cs",
@@ -1464,7 +1624,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 2,
-      "falsifiedIf": "Locking _gate while calling _device.FrameReady -= OnFrameReady or _latestFrame.Dispose() deadlocks if _device raises FrameReady under an external lock, or leaks a frame if Dispose races before subscription completes."
+      "falsifiedIf": "Locking _gate while calling _device.FrameReady -= OnFrameReady or _latestFrame.Dispose() deadlocks if _device raises FrameReady under an external lock, or leaks a frame if Dispose races before subscription completes.",
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Camera/CameraLatestFramePreviewAdapter.cs",
@@ -1473,7 +1635,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Camera/CameraLatestFramePreviewAdapter.cs",
@@ -1483,7 +1647,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "TryAcquireLatest returns a disposed or null-guarded lease incorrectly if _gate synchronization is bypassed, or fails to clear _latestFrame causing double-Dispose."
+      "falsifiedIf": "TryAcquireLatest returns a disposed or null-guarded lease incorrectly if _gate synchronization is bypassed, or fails to clear _latestFrame causing double-Dispose.",
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Camera/CameraLatestFramePreviewAdapter.cs",
@@ -1493,7 +1659,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "Dispose() holds _gate while unsubscribing _device.FrameReady -= OnFrameReady, risking deadlock if OnFrameReady is invoked synchronously from a thread holding another lock."
+      "falsifiedIf": "Dispose() holds _gate while unsubscribing _device.FrameReady -= OnFrameReady, risking deadlock if OnFrameReady is invoked synchronously from a thread holding another lock.",
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Camera/CameraLatestFramePreviewAdapter.cs",
@@ -1503,7 +1671,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "OnFrameReady fails to dispose inputEvent.Frame when _disposed is true or fails to dispose the superseded _latestFrame under _gate, leaking frame buffers."
+      "falsifiedIf": "OnFrameReady fails to dispose inputEvent.Frame when _disposed is true or fails to dispose the superseded _latestFrame under _gate, leaking frame buffers.",
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Camera/CameraOpenOptions.cs",
@@ -1512,7 +1682,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Camera/CameraOpenOptions.cs",
@@ -1521,7 +1693,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Camera/CameraOpenOptions.cs",
@@ -1530,7 +1704,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Camera/CameraSessionOptions.cs",
@@ -1539,7 +1715,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Camera/CameraSessionOptions.cs",
@@ -1548,7 +1726,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Camera/ICameraInputProvider.cs",
@@ -1557,7 +1737,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Keyboard.Android/AndroidKeyEventSample.cs",
@@ -1674,7 +1856,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Keyboard.Android/AndroidKeyboardProvider.cs",
@@ -1683,7 +1867,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Keyboard.Android/AndroidKeyboardProvider.cs",
@@ -1692,7 +1878,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Keyboard.Linux/LinuxKeyboardEventTranslator.cs",
@@ -1888,7 +2076,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 3,
-      "falsifiedIf": "LinuxEvdevDeviceCache or LinuxKeyboardInputDevice returned by OpenAsync leaks device handles or bypasses _options.ValidateRawAccess()."
+      "falsifiedIf": "LinuxEvdevDeviceCache or LinuxKeyboardInputDevice returned by OpenAsync leaks device handles or bypasses _options.ValidateRawAccess().",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Keyboard.Linux/LinuxKeyboardProvider.cs",
@@ -1897,7 +2087,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Keyboard.Linux/LinuxKeyboardProvider.cs",
@@ -1906,7 +2098,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Keyboard.Linux/LinuxKeyboardProvider.cs",
@@ -1916,7 +2110,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 3,
-      "falsifiedIf": "_cache.Discover() throws unhandled I/O exceptions, ignores cancellationToken, or returns non-keyboard descriptors."
+      "falsifiedIf": "_cache.Discover() throws unhandled I/O exceptions, ignores cancellationToken, or returns non-keyboard descriptors.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Keyboard.Linux/LinuxKeyboardProvider.cs",
@@ -1926,7 +2122,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 3,
-      "falsifiedIf": "_cache.Refresh dispatches DeviceChanged with stale descriptors or skips cancellationToken checks."
+      "falsifiedIf": "_cache.Refresh dispatches DeviceChanged with stale descriptors or skips cancellationToken checks.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Keyboard.Linux/LinuxKeyboardProvider.cs",
@@ -1936,7 +2134,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 4,
-      "falsifiedIf": "Constructed LinuxKeyboardInputDevice leaks if keyboard.OpenAsync fails or non-keyboard/permission-denied descriptors are accepted."
+      "falsifiedIf": "Constructed LinuxKeyboardInputDevice leaks if keyboard.OpenAsync fails or non-keyboard/permission-denied descriptors are accepted.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Keyboard.Linux/LinuxKeyboardProvider.cs",
@@ -1945,7 +2145,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Keyboard.Windows/WindowsKeyboardInputDevice.cs",
@@ -2083,7 +2285,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 3,
-      "falsifiedIf": "OpenAsync/OpenDefaultAsync leaks WindowsKeyboardInputDevice on failure or RegisterRawInput passes an invalid HWND/coordinator."
+      "falsifiedIf": "OpenAsync/OpenDefaultAsync leaks WindowsKeyboardInputDevice on failure or RegisterRawInput passes an invalid HWND/coordinator.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Keyboard.Windows/WindowsKeyboardProvider.cs",
@@ -2092,7 +2296,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Keyboard.Windows/WindowsKeyboardProvider.cs",
@@ -2101,7 +2307,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Keyboard.Windows/WindowsKeyboardProvider.cs",
@@ -2110,7 +2318,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Keyboard.Windows/WindowsKeyboardProvider.cs",
@@ -2119,7 +2329,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Keyboard.Windows/WindowsKeyboardProvider.cs",
@@ -2129,7 +2341,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 3,
-      "falsifiedIf": "Created WindowsKeyboardInputDevice is leaked if device.OpenAsync throws or cancels before returning."
+      "falsifiedIf": "Created WindowsKeyboardInputDevice is leaked if device.OpenAsync throws or cancels before returning.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Keyboard.Windows/WindowsKeyboardProvider.cs",
@@ -2139,7 +2353,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 3,
-      "falsifiedIf": "Created WindowsKeyboardInputDevice is leaked if device.OpenAsync throws or cancels before returning."
+      "falsifiedIf": "Created WindowsKeyboardInputDevice is leaked if device.OpenAsync throws or cancels before returning.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Keyboard.Windows/WindowsKeyboardProvider.cs",
@@ -2149,7 +2365,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 3,
-      "falsifiedIf": "Unvalidated targetWindow HWND or unowned coordinator causes RegisterKeyboard to fail or leak the registration lease."
+      "falsifiedIf": "Unvalidated targetWindow HWND or unowned coordinator causes RegisterKeyboard to fail or leak the registration lease.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Keyboard.Windows/WindowsKeyboardProvider.cs",
@@ -2158,7 +2376,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 2
+      "resources": 2,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Keyboard.Windows/WindowsKeyboardProvider.cs",
@@ -2167,7 +2387,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Keyboard/IKeyboardInputProvider.cs",
@@ -2176,7 +2398,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Keyboard/KeyboardCompositionEvent.cs",
@@ -2185,7 +2409,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Keyboard/KeyboardDeadKeyEvent.cs",
@@ -2194,7 +2420,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Keyboard/KeyboardInputDevice.cs",
@@ -2203,7 +2431,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 2
+      "resources": 2,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Keyboard/KeyboardInputDevice.cs",
@@ -2212,7 +2442,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Keyboard/KeyboardInputDevice.cs",
@@ -2221,7 +2453,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Keyboard/KeyboardInputDevice.cs",
@@ -2230,7 +2464,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Keyboard/KeyboardInputDevice.cs",
@@ -2239,7 +2475,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Keyboard/KeyboardInputDevice.cs",
@@ -2248,7 +2486,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Keyboard/KeyboardInputDevice.cs",
@@ -2257,7 +2497,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Keyboard/KeyboardInputDevice.cs",
@@ -2266,7 +2508,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Keyboard/KeyboardInputDevice.cs",
@@ -2275,7 +2519,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Keyboard/KeyboardInputDevice.cs",
@@ -2284,7 +2530,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Keyboard/KeyboardInputDevice.cs",
@@ -2293,7 +2541,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Keyboard/KeyboardInputDevice.cs",
@@ -2302,7 +2552,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Keyboard/KeyboardKey.cs",
@@ -2311,7 +2563,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Keyboard/KeyboardKey.cs",
@@ -2320,7 +2574,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Keyboard/KeyboardKey.cs",
@@ -2329,7 +2585,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Keyboard/KeyboardKey.cs",
@@ -2338,7 +2596,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Keyboard/KeyboardKeyEvent.cs",
@@ -2347,7 +2607,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Keyboard/KeyboardLayoutChangedEvent.cs",
@@ -2356,7 +2618,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Keyboard/KeyboardOpenOptions.cs",
@@ -2365,7 +2629,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Keyboard/KeyboardTextEvent.cs",
@@ -2374,7 +2640,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Legacy/LegacyKeyEvent.cs",
@@ -2716,7 +2984,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Linux/LinuxEvdevDeviceCache.cs",
@@ -2930,7 +3200,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Linux/LinuxEvdevProviderOptions.cs",
@@ -2939,7 +3211,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Linux/LinuxEvdevProviderOptions.cs",
@@ -2948,7 +3222,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Linux/LinuxEventDeviceAccessProbe.cs",
@@ -3208,7 +3484,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Linux/LinuxNativeLibraryProbe.cs",
@@ -3217,7 +3495,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Linux/LinuxNativeLibraryProbe.cs",
@@ -3226,7 +3506,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Linux/LinuxNativeLibraryProbe.cs",
@@ -3235,7 +3517,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Linux/LinuxNativeLibraryProbe.cs",
@@ -3244,7 +3528,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Linux/LinuxReadLoopSession.cs",
@@ -3254,7 +3540,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 4,
-      "falsifiedIf": "Concurrent Start and StopAsync calls race on _task or _cancellation, _cancellation is disposed while accessed, or StopAsync deadlocks when invoked from inside the read loop thread."
+      "falsifiedIf": "Concurrent Start and StopAsync calls race on _task or _cancellation, _cancellation is disposed while accessed, or StopAsync deadlocks when invoked from inside the read loop thread.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Linux/LinuxReadLoopSession.cs",
@@ -3264,7 +3552,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 4,
-      "falsifiedIf": "_gate fails to prevent concurrent Start calls from overwriting _task or _cancellation, or cancellation.Dispose() runs while run(cancellation.Token) or StopAsync still uses it."
+      "falsifiedIf": "_gate fails to prevent concurrent Start calls from overwriting _task or _cancellation, or cancellation.Dispose() runs while run(cancellation.Token) or StopAsync still uses it.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Linux/LinuxReadLoopSession.cs",
@@ -3274,7 +3564,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "_cancellation?.Cancel() is invoked after disposal or _executing == this fails to detect reentrant StopAsync from the loop thread, causing a deadlock."
+      "falsifiedIf": "_cancellation?.Cancel() is invoked after disposal or _executing == this fails to detect reentrant StopAsync from the loop thread, causing a deadlock.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Microphone.Windows/InputMicrophoneException.cs",
@@ -3293,7 +3585,9 @@
       "ip": "Low",
       "security": "Critical",
       "resources": 5,
-      "falsifiedIf": "Win32 _eventHandle, CoTaskMemFree(mixFormatPointer), or COM references (IMMDevice, IAudioClient, IAudioCaptureClient) leak on error/stop, or _eventHandle races between InterruptCapture and RunCapture cleanup."
+      "falsifiedIf": "Win32 _eventHandle, CoTaskMemFree(mixFormatPointer), or COM references (IMMDevice, IAudioClient, IAudioCaptureClient) leak on error/stop, or _eventHandle races between InterruptCapture and RunCapture cleanup.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Microphone.Windows/WindowsMicrophoneCaptureSession.cs",
@@ -3302,7 +3596,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 2
+      "resources": 2,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Microphone.Windows/WindowsMicrophoneCaptureSession.cs",
@@ -3311,7 +3607,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Microphone.Windows/WindowsMicrophoneCaptureSession.cs",
@@ -3320,7 +3618,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Microphone.Windows/WindowsMicrophoneCaptureSession.cs",
@@ -3329,7 +3629,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Microphone.Windows/WindowsMicrophoneCaptureSession.cs",
@@ -3339,7 +3641,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "_worker.Dispose() returns before the capture loop terminates and releases native WASAPI/event handle resources."
+      "falsifiedIf": "_worker.Dispose() returns before the capture loop terminates and releases native WASAPI/event handle resources.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Microphone.Windows/WindowsMicrophoneCaptureSession.cs",
@@ -3349,7 +3653,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "_worker.DisposeAsync() completes before the capture loop terminates and releases native WASAPI/event handle resources."
+      "falsifiedIf": "_worker.DisposeAsync() completes before the capture loop terminates and releases native WASAPI/event handle resources.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Microphone.Windows/WindowsMicrophoneCaptureSession.cs",
@@ -3359,7 +3665,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "WindowsWasapiNative.SetEvent is called on an invalid or closed _eventHandle due to missing synchronization with RunCapture's CloseHandle cleanup."
+      "falsifiedIf": "WindowsWasapiNative.SetEvent is called on an invalid or closed _eventHandle due to missing synchronization with RunCapture's CloseHandle cleanup.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Microphone.Windows/WindowsMicrophoneCaptureSession.cs",
@@ -3369,7 +3677,9 @@
       "ip": "Low",
       "security": "Critical",
       "resources": 5,
-      "falsifiedIf": "Any failure path leaks _eventHandle, mixFormatPointer (CoTaskMemFree), or COM objects (captureClient, audioClient, endpoint, enumerator), or WaitForSingleObject fails to wake on stop."
+      "falsifiedIf": "Any failure path leaks _eventHandle, mixFormatPointer (CoTaskMemFree), or COM objects (captureClient, audioClient, endpoint, enumerator), or WaitForSingleObject fails to wake on stop.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Microphone.Windows/WindowsMicrophoneCaptureSession.cs",
@@ -3379,7 +3689,9 @@
       "ip": "Low",
       "security": "Critical",
       "resources": 3,
-      "falsifiedIf": "endpoint.Activate outputs a non-zero COM interface pointer that leaks when WindowsComInterop.Wrap<IAudioClient> returns null or throws."
+      "falsifiedIf": "endpoint.Activate outputs a non-zero COM interface pointer that leaks when WindowsComInterop.Wrap<IAudioClient> returns null or throws.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Microphone.Windows/WindowsMicrophoneCaptureSession.cs",
@@ -3389,7 +3701,9 @@
       "ip": "Low",
       "security": "Critical",
       "resources": 2,
-      "falsifiedIf": "Marshal.PtrToStructure reads past the native WaveFormat allocation when FormatTag is WaveFormatExtensible, or formatPointer leaks on exception."
+      "falsifiedIf": "Marshal.PtrToStructure reads past the native WaveFormat allocation when FormatTag is WaveFormatExtensible, or formatPointer leaks on exception.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Microphone.Windows/WindowsMicrophoneCaptureSession.cs",
@@ -3398,7 +3712,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Microphone.Windows/WindowsMicrophoneCaptureSession.cs",
@@ -3407,7 +3723,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Microphone.Windows/WindowsMicrophoneCaptureSession.cs",
@@ -3417,7 +3735,9 @@
       "ip": "Low",
       "security": "Critical",
       "resources": 3,
-      "falsifiedIf": "IAudioCaptureClient.GetBuffer succeeds and ReleaseBuffer(framesToRead) is skipped or given a mismatched frame count, or AUDCLNT_E_DEVICE_INVALIDATED is mishandled."
+      "falsifiedIf": "IAudioCaptureClient.GetBuffer succeeds and ReleaseBuffer(framesToRead) is skipped or given a mismatched frame count, or AUDCLNT_E_DEVICE_INVALIDATED is mishandled.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Microphone.Windows/WindowsMicrophoneCaptureSession.cs",
@@ -3427,7 +3747,9 @@
       "ip": "Low",
       "security": "Critical",
       "resources": 2,
-      "falsifiedIf": "checked((int)framesToRead * format.BytesPerFrame) overflows or exceeds the native WASAPI buffer length behind data during Marshal.Copy."
+      "falsifiedIf": "checked((int)framesToRead * format.BytesPerFrame) overflows or exceeds the native WASAPI buffer length behind data during Marshal.Copy.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Microphone.Windows/WindowsMicrophoneCaptureSession.cs",
@@ -3437,7 +3759,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "Invoking _statisticsChanged while holding _statisticsGate deadlocks on reentrant calls or reads inconsistent snapshot metrics against atomic counters."
+      "falsifiedIf": "Invoking _statisticsChanged while holding _statisticsGate deadlocks on reentrant calls or reads inconsistent snapshot metrics against atomic counters.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Microphone.Windows/WindowsMicrophoneCaptureSession.cs",
@@ -3446,7 +3770,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Microphone.Windows/WindowsMicrophoneCaptureSession.cs",
@@ -3455,7 +3781,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Microphone.Windows/WindowsMicrophoneEndpointEnumerator.cs",
@@ -3683,7 +4011,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 3,
-      "falsifiedIf": "If concurrent RefreshDevicesAsync calls mutate _knownDevices and _knownDefaults without synchronization, or if device opening fails to validate live OS state."
+      "falsifiedIf": "If concurrent RefreshDevicesAsync calls mutate _knownDevices and _knownDefaults without synchronization, or if device opening fails to validate live OS state.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Microphone.Windows/WindowsMicrophoneProvider.cs",
@@ -3692,7 +4022,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Microphone.Windows/WindowsMicrophoneProvider.cs",
@@ -3702,7 +4034,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 3,
-      "falsifiedIf": "If cancellation is ignored during synchronous EnumerateCaptureDevices execution or COM enumeration throws an unhandled non-InputMicrophoneException."
+      "falsifiedIf": "If cancellation is ignored during synchronous EnumerateCaptureDevices execution or COM enumeration throws an unhandled non-InputMicrophoneException.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Microphone.Windows/WindowsMicrophoneProvider.cs",
@@ -3712,7 +4046,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 2,
-      "falsifiedIf": "If concurrent RefreshDevicesAsync calls race on _knownDevices and _knownDefaults across the await boundary, or if duplicate device IDs cause ToDictionary to throw."
+      "falsifiedIf": "If concurrent RefreshDevicesAsync calls race on _knownDevices and _knownDefaults across the await boundary, or if duplicate device IDs cause ToDictionary to throw.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Microphone.Windows/WindowsMicrophoneProvider.cs",
@@ -3722,7 +4058,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 3,
-      "falsifiedIf": "If validation accepts a non-microphone or unavailable descriptor, or if stale descriptor availability allows opening a removed or inaccessible endpoint."
+      "falsifiedIf": "If validation accepts a non-microphone or unavailable descriptor, or if stale descriptor availability allows opening a removed or inaccessible endpoint.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Microphone.Windows/WindowsMicrophoneProvider.cs",
@@ -3731,7 +4069,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Microphone.Windows/WindowsMicrophoneProvider.cs",
@@ -3740,7 +4080,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Microphone.Windows/WindowsWasapiLifetime.cs",
@@ -3803,7 +4145,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Microphone/MicrophoneBufferLease.cs",
@@ -3813,7 +4157,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "Concurrent access to Memory and Dispose() races on _buffer without synchronization, or caller mutates the passed byte[] while Memory is exposed."
+      "falsifiedIf": "Concurrent access to Memory and Dispose() races on _buffer without synchronization, or caller mutates the passed byte[] while Memory is exposed.",
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Microphone/MicrophoneBufferLease.cs",
@@ -3822,7 +4168,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Microphone/MicrophoneBufferLease.cs",
@@ -3832,7 +4180,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 0,
-      "falsifiedIf": "Reading Memory concurrently with Dispose() races on _buffer and can return a ReadOnlyMemory<byte> backed by a disposed buffer or throw unexpectedly."
+      "falsifiedIf": "Reading Memory concurrently with Dispose() races on _buffer and can return a ReadOnlyMemory<byte> backed by a disposed buffer or throw unexpectedly.",
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Microphone/MicrophoneBufferLease.cs",
@@ -3841,7 +4191,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Microphone/MicrophoneBufferLease.cs",
@@ -3851,7 +4203,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 0,
-      "falsifiedIf": "Dispose() clears _buffer without Volatile or lock synchronization, allowing concurrent Memory reads to observe a stale buffer reference."
+      "falsifiedIf": "Dispose() clears _buffer without Volatile or lock synchronization, allowing concurrent Memory reads to observe a stale buffer reference.",
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Microphone/MicrophoneBufferReadyEvent.cs",
@@ -3860,7 +4214,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Microphone/MicrophoneCaptureStateChangedEvent.cs",
@@ -3869,7 +4225,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Microphone/MicrophoneCaptureStatistics.cs",
@@ -3878,7 +4236,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Microphone/MicrophoneFormat.cs",
@@ -3887,7 +4247,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Microphone/MicrophoneFormat.cs",
@@ -3896,7 +4258,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Microphone/MicrophoneFormat.cs",
@@ -3905,7 +4269,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Microphone/MicrophoneFormat.cs",
@@ -3914,7 +4280,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Microphone/MicrophoneInputDevice.cs",
@@ -3924,7 +4292,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 2,
-      "falsifiedIf": "_captureState is read and written in TransitionCaptureTo without synchronization while _statisticsGate only guards _captureStatistics, allowing concurrent state transition races."
+      "falsifiedIf": "_captureState is read and written in TransitionCaptureTo without synchronization while _statisticsGate only guards _captureStatistics, allowing concurrent state transition races.",
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Microphone/MicrophoneInputDevice.cs",
@@ -3933,7 +4303,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Microphone/MicrophoneInputDevice.cs",
@@ -3942,7 +4314,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Microphone/MicrophoneInputDevice.cs",
@@ -3951,7 +4325,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Microphone/MicrophoneInputDevice.cs",
@@ -3961,7 +4337,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "Lock acquisition on _statisticsGate fails to serialize _captureStatistics reads against concurrent SetCaptureStatistics writes."
+      "falsifiedIf": "Lock acquisition on _statisticsGate fails to serialize _captureStatistics reads against concurrent SetCaptureStatistics writes.",
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Microphone/MicrophoneInputDevice.cs",
@@ -3970,7 +4348,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Microphone/MicrophoneInputDevice.cs",
@@ -3980,7 +4360,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "Lock acquisition on _statisticsGate fails to serialize _captureStatistics writes against concurrent CaptureStatistics reads."
+      "falsifiedIf": "Lock acquisition on _statisticsGate fails to serialize _captureStatistics writes against concurrent CaptureStatistics reads.",
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Microphone/MicrophoneInputDevice.cs",
@@ -3989,7 +4371,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Microphone/MicrophoneInputDevice.cs",
@@ -3998,7 +4382,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Microphone/MicrophoneInputDevice.cs",
@@ -4007,7 +4393,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Microphone/MicrophoneOpenOptions.cs",
@@ -4016,7 +4404,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Microphone/MicrophoneOpenOptions.cs",
@@ -4025,7 +4415,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Microphone/MicrophoneOpenOptions.cs",
@@ -4034,7 +4426,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Microphone/MicrophoneSessionOptions.cs",
@@ -4043,7 +4437,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Microphone/MicrophoneSessionOptions.cs",
@@ -4052,7 +4448,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Mouse.Linux/LinuxMouseEventTranslator.cs",
@@ -4356,7 +4754,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 3,
-      "falsifiedIf": "_cache device enumeration/resolution races with RefreshDevicesAsync or OpenAsync fails to enforce access, kind, and permission checks before opening an OS device."
+      "falsifiedIf": "_cache device enumeration/resolution races with RefreshDevicesAsync or OpenAsync fails to enforce access, kind, and permission checks before opening an OS device.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Mouse.Linux/LinuxMouseProvider.cs",
@@ -4365,7 +4765,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Mouse.Linux/LinuxMouseProvider.cs",
@@ -4374,7 +4776,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Mouse.Linux/LinuxMouseProvider.cs",
@@ -4384,7 +4788,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 3,
-      "falsifiedIf": "_cache.Discover() returns stale or invalid OS device descriptors or fails to honor cancellationToken before enumeration."
+      "falsifiedIf": "_cache.Discover() returns stale or invalid OS device descriptors or fails to honor cancellationToken before enumeration.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Mouse.Linux/LinuxMouseProvider.cs",
@@ -4394,7 +4800,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 2,
-      "falsifiedIf": "_cache.Refresh mutates the device cache concurrently with Discover/Resolve or dispatches inconsistent DeviceChanged events."
+      "falsifiedIf": "_cache.Refresh mutates the device cache concurrently with Discover/Resolve or dispatches inconsistent DeviceChanged events.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Mouse.Linux/LinuxMouseProvider.cs",
@@ -4404,7 +4812,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 4,
-      "falsifiedIf": "OpenAsync bypasses _options.ValidateRawAccess(), kind or permission checks, or leaks an opened LinuxMouseInputDevice if initialization fails."
+      "falsifiedIf": "OpenAsync bypasses _options.ValidateRawAccess(), kind or permission checks, or leaks an opened LinuxMouseInputDevice if initialization fails.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Mouse.Linux/LinuxMouseProvider.cs",
@@ -4413,7 +4823,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Mouse.Windows/WindowsMouseInputDevice.cs",
@@ -4568,7 +4980,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 3,
-      "falsifiedIf": "BeginMouseLeaveTracking passes an invalid HWND or mismatched TRACKMOUSEEVENT size to TrackMouseEvent, or OpenAsync/OpenDefaultAsync leaks a newly created WindowsMouseInputDevice if opening fails."
+      "falsifiedIf": "BeginMouseLeaveTracking passes an invalid HWND or mismatched TRACKMOUSEEVENT size to TrackMouseEvent, or OpenAsync/OpenDefaultAsync leaks a newly created WindowsMouseInputDevice if opening fails.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Mouse.Windows/WindowsMouseProvider.cs",
@@ -4577,7 +4991,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Mouse.Windows/WindowsMouseProvider.cs",
@@ -4586,7 +5002,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Mouse.Windows/WindowsMouseProvider.cs",
@@ -4595,7 +5013,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Mouse.Windows/WindowsMouseProvider.cs",
@@ -4604,7 +5024,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Mouse.Windows/WindowsMouseProvider.cs",
@@ -4614,7 +5036,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 3,
-      "falsifiedIf": "If device.OpenAsync throws after CreateDevice constructs the WindowsMouseInputDevice, the created device is not disposed before propagating the exception."
+      "falsifiedIf": "If device.OpenAsync throws after CreateDevice constructs the WindowsMouseInputDevice, the created device is not disposed before propagating the exception.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Mouse.Windows/WindowsMouseProvider.cs",
@@ -4624,7 +5048,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 3,
-      "falsifiedIf": "If device.OpenAsync throws after CreateDevice constructs the default WindowsMouseInputDevice, the created device is not disposed before propagating the exception."
+      "falsifiedIf": "If device.OpenAsync throws after CreateDevice constructs the default WindowsMouseInputDevice, the created device is not disposed before propagating the exception.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Mouse.Windows/WindowsMouseProvider.cs",
@@ -4634,7 +5060,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 3,
-      "falsifiedIf": "targetWindow is passed directly to coordinator.RegisterMouse without checking for IntPtr.Zero, or the returned WindowsRawInputRegistrationLease is leaked if not disposed by the caller."
+      "falsifiedIf": "targetWindow is passed directly to coordinator.RegisterMouse without checking for IntPtr.Zero, or the returned WindowsRawInputRegistrationLease is leaked if not disposed by the caller.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Mouse.Windows/WindowsMouseProvider.cs",
@@ -4644,7 +5072,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 3,
-      "falsifiedIf": "WindowNative.TRACKMOUSEEVENT layout or CbSize from Marshal.SizeOf mismatches Win32 TrackMouseEvent expectations, or targetWindow is an invalid HWND causing TrackMouseEvent to fail."
+      "falsifiedIf": "WindowNative.TRACKMOUSEEVENT layout or CbSize from Marshal.SizeOf mismatches Win32 TrackMouseEvent expectations, or targetWindow is an invalid HWND causing TrackMouseEvent to fail.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Mouse.Windows/WindowsMouseProvider.cs",
@@ -4653,7 +5083,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Mouse.Windows/WindowsMouseProvider.cs",
@@ -4662,7 +5094,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Mouse.Windows/WindowsRawMouseBuffer.cs",
@@ -4752,7 +5186,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Mouse/MouseButtonEvent.cs",
@@ -4761,7 +5197,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Mouse/MouseCaptureLostEvent.cs",
@@ -4770,7 +5208,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Mouse/MouseInputDevice.cs",
@@ -4779,7 +5219,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Mouse/MouseInputDevice.cs",
@@ -4788,7 +5230,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Mouse/MouseInputDevice.cs",
@@ -4797,7 +5241,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Mouse/MouseInputDevice.cs",
@@ -4806,7 +5252,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Mouse/MouseInputDevice.cs",
@@ -4815,7 +5263,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Mouse/MouseInputDevice.cs",
@@ -4824,7 +5274,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Mouse/MouseInputDevice.cs",
@@ -4833,7 +5285,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Mouse/MouseInputDevice.cs",
@@ -4842,7 +5296,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Mouse/MouseInputDevice.cs",
@@ -4851,7 +5307,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Mouse/MouseInputDevice.cs",
@@ -4860,7 +5318,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Mouse/MouseInputDevice.cs",
@@ -4869,7 +5329,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Mouse/MouseInputDevice.cs",
@@ -4878,7 +5340,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Mouse/MouseLeaveEvent.cs",
@@ -4887,7 +5351,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Mouse/MouseMoveEvent.cs",
@@ -4896,7 +5362,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Mouse/MouseOpenOptions.cs",
@@ -4905,7 +5373,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Mouse/MouseWheelEvent.cs",
@@ -4914,7 +5384,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Pen.Android/AndroidPenInputDevice.cs",
@@ -5013,7 +5485,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Pen.Android/AndroidPenProvider.cs",
@@ -5022,7 +5496,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Pen.Android/AndroidPenProvider.cs",
@@ -5031,7 +5507,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Pen.Android/AndroidPenTilt.cs",
@@ -5067,7 +5545,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Pen/PenContactEvent.cs",
@@ -5076,7 +5556,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Pen/PenInputDevice.cs",
@@ -5085,7 +5567,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Pen/PenInputDevice.cs",
@@ -5094,7 +5578,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Pen/PenInputDevice.cs",
@@ -5103,7 +5589,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Pen/PenInputDevice.cs",
@@ -5112,7 +5600,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Pen/PenOpenOptions.cs",
@@ -5121,7 +5611,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Scanner.Android/AndroidScannerInputDevice.cs",
@@ -5248,7 +5740,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Android/AndroidScannerProvider.cs",
@@ -5257,7 +5751,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Android/AndroidScannerProvider.cs",
@@ -5266,7 +5762,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Linux/InputScannerException.cs",
@@ -5778,7 +6276,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 3,
-      "falsifiedIf": "Fails if concurrent RefreshDevicesAsync calls race on _knownDevices (which is not guarded by _gate) or if DiscoverDevices leaks SANE init/exit state across threads."
+      "falsifiedIf": "Fails if concurrent RefreshDevicesAsync calls race on _knownDevices (which is not guarded by _gate) or if DiscoverDevices leaks SANE init/exit state across threads.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Linux/LinuxScannerProvider.cs",
@@ -5787,7 +6287,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Linux/LinuxScannerProvider.cs",
@@ -5796,7 +6298,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Linux/LinuxScannerProvider.cs",
@@ -5805,7 +6309,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Linux/LinuxScannerProvider.cs",
@@ -5814,7 +6320,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Linux/LinuxScannerProvider.cs",
@@ -5823,7 +6331,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Linux/LinuxScannerProvider.cs",
@@ -5832,7 +6342,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 2
+      "resources": 2,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Linux/LinuxScannerProvider.cs",
@@ -5842,7 +6354,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 2,
-      "falsifiedIf": "Fails if descriptor validation allows a non-available or mismatched device to be opened, or if ResolveBackendDeviceName returns a stale name after device reconnection."
+      "falsifiedIf": "Fails if descriptor validation allows a non-available or mismatched device to be opened, or if ResolveBackendDeviceName returns a stale name after device reconnection.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Linux/LinuxScannerProvider.cs",
@@ -5851,7 +6365,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Linux/LinuxScannerProvider.cs",
@@ -5861,7 +6377,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 3,
-      "falsifiedIf": "Fails if concurrent DiscoverDevices calls invoke _interop.Init/_interop.Exit without synchronization or if _interop.GetDevices throws/fails leaving _deviceNamesById stale."
+      "falsifiedIf": "Fails if concurrent DiscoverDevices calls invoke _interop.Init/_interop.Exit without synchronization or if _interop.GetDevices throws/fails leaving _deviceNamesById stale.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Linux/LinuxScannerProvider.cs",
@@ -5871,7 +6389,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 2,
-      "falsifiedIf": "Fails if concurrent DiscoverDevices calls clear _deviceNamesById between the fallback discovery and the second lock acquisition, causing a valid device ID lookup to return null."
+      "falsifiedIf": "Fails if concurrent DiscoverDevices calls clear _deviceNamesById between the fallback discovery and the second lock acquisition, causing a valid device ID lookup to return null.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Linux/LinuxScannerProvider.cs",
@@ -5880,7 +6400,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Linux/LinuxScannerProvider.cs",
@@ -5889,7 +6411,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Linux/LinuxScannerProvider.cs",
@@ -5898,7 +6422,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Windows/InputScannerException.cs",
@@ -5917,7 +6443,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 4,
-      "falsifiedIf": "_gate or _statisticsGate is bypassed when updating _activeTransfer/_activeCallback or COM objects and _worker resources leak on failure or disposal."
+      "falsifiedIf": "_gate or _statisticsGate is bypassed when updating _activeTransfer/_activeCallback or COM objects and _worker resources leak on failure or disposal.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Windows/WindowsScannerCaptureSession.cs",
@@ -5926,7 +6454,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 2
+      "resources": 2,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Windows/WindowsScannerCaptureSession.cs",
@@ -5935,7 +6465,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Windows/WindowsScannerCaptureSession.cs",
@@ -5944,7 +6476,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Windows/WindowsScannerCaptureSession.cs",
@@ -5953,7 +6487,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Windows/WindowsScannerCaptureSession.cs",
@@ -5963,7 +6499,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 2,
-      "falsifiedIf": "_worker.Dispose() fails to interrupt and join the capture worker or leaves active COM transfer references unreleased."
+      "falsifiedIf": "_worker.Dispose() fails to interrupt and join the capture worker or leaves active COM transfer references unreleased.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Windows/WindowsScannerCaptureSession.cs",
@@ -5973,7 +6511,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 2,
-      "falsifiedIf": "_worker.DisposeAsync() completes before capture cancellation finishes or leaks active COM transfer references."
+      "falsifiedIf": "_worker.DisposeAsync() completes before capture cancellation finishes or leaks active COM transfer references.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Windows/WindowsScannerCaptureSession.cs",
@@ -5983,7 +6523,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 2,
-      "falsifiedIf": "Holding _gate across transfer.Cancel() deadlocks with RunCapture or transfer.Cancel() fails due to incompatible COM apartment state."
+      "falsifiedIf": "Holding _gate across transfer.Cancel() deadlocks with RunCapture or transfer.Cancel() fails due to incompatible COM apartment state.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Windows/WindowsScannerCaptureSession.cs",
@@ -5993,7 +6535,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 5,
-      "falsifiedIf": "An exception during capture leaves _activeTransfer/_activeCallback populated or fails to release scanItem, rootItemObject, or devMgrObject in finally."
+      "falsifiedIf": "An exception during capture leaves _activeTransfer/_activeCallback populated or fails to release scanItem, rootItemObject, or devMgrObject in finally.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Windows/WindowsScannerCaptureSession.cs",
@@ -6003,7 +6547,9 @@
       "ip": "Low",
       "security": "Critical",
       "resources": 3,
-      "falsifiedIf": "enumItems.Next returns a non-zero itemPointer for which WindowsComInterop.Wrap<IWiaItem2> returns null without releasing it, or fallbackItem/enumItems leaks on exit."
+      "falsifiedIf": "enumItems.Next returns a non-zero itemPointer for which WindowsComInterop.Wrap<IWiaItem2> returns null without releasing it, or fallbackItem/enumItems leaks on exit.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Windows/WindowsScannerCaptureSession.cs",
@@ -6013,7 +6559,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 2,
-      "falsifiedIf": "Unchecked casts or ignored TryWriteInt32/TryWriteGuid failures leave mismatched WIA pixel format, DPI, or crop extents relative to the returned ScannerFormat."
+      "falsifiedIf": "Unchecked casts or ignored TryWriteInt32/TryWriteGuid failures leave mismatched WIA pixel format, DPI, or crop extents relative to the returned ScannerFormat.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Windows/WindowsScannerCaptureSession.cs",
@@ -6023,7 +6571,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 3,
-      "falsifiedIf": "Concurrent stream completion races _pageNumber/_capturedCount updates or misses RequestCancel() at MaxPages, causing extra pages or wrong duplex/batch flags."
+      "falsifiedIf": "Concurrent stream completion races _pageNumber/_capturedCount updates or misses RequestCancel() at MaxPages, causing extra pages or wrong duplex/batch flags.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Windows/WindowsScannerCaptureSession.cs",
@@ -6033,7 +6583,9 @@
       "ip": "Low",
       "security": "Critical",
       "resources": 3,
-      "falsifiedIf": "length exceeds int.MaxValue or stream.Read returns early/errors leaving uninitialized trailing bytes in buffer passed to the caller."
+      "falsifiedIf": "length exceeds int.MaxValue or stream.Read returns early/errors leaving uninitialized trailing bytes in buffer passed to the caller.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Windows/WindowsScannerCaptureSession.cs",
@@ -6043,7 +6595,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "_statisticsChanged is invoked outside _statisticsGate or throws while holding _statisticsGate, causing out-of-order stats or lock contention."
+      "falsifiedIf": "_statisticsChanged is invoked outside _statisticsGate or throws while holding _statisticsGate, causing out-of-order stats or lock contention.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Windows/WindowsScannerCaptureSession.cs",
@@ -6052,7 +6606,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Windows/WindowsScannerCaptureSession.cs",
@@ -6061,7 +6617,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Windows/WindowsScannerCaptureSession.cs",
@@ -6070,7 +6628,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Windows/WindowsScannerCaptureSession.cs",
@@ -6080,7 +6640,9 @@
       "ip": "Low",
       "security": "Critical",
       "resources": 4,
-      "falsifiedIf": "COM callback invocation order or missing FlushPendingPage/Release leaves _currentStream leaked or accessed concurrently across threads."
+      "falsifiedIf": "COM callback invocation order or missing FlushPendingPage/Release leaves _currentStream leaked or accessed concurrently across threads.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Windows/WindowsScannerCaptureSession.cs",
@@ -6089,7 +6651,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Windows/WindowsScannerCaptureSession.cs",
@@ -6099,7 +6663,9 @@
       "ip": "Low",
       "security": "Critical",
       "resources": 4,
-      "falsifiedIf": "CreateStreamOnHGlobal fails or succeeds without releasing a prior _currentStream, leaking the COM IStream reference."
+      "falsifiedIf": "CreateStreamOnHGlobal fails or succeeds without releasing a prior _currentStream, leaking the COM IStream reference.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Windows/WindowsScannerCaptureSession.cs",
@@ -6109,7 +6675,9 @@
       "ip": "Low",
       "security": "Critical",
       "resources": 2,
-      "falsifiedIf": "Unmanaged WiaTransferParams marshaling mismatch or unhandled exception across the COM callback boundary crashes the native WIA caller."
+      "falsifiedIf": "Unmanaged WiaTransferParams marshaling mismatch or unhandled exception across the COM callback boundary crashes the native WIA caller.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Windows/WindowsScannerCaptureSession.cs",
@@ -6119,7 +6687,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 3,
-      "falsifiedIf": "OnStreamCompleted throws without executing the finally block or _currentStream is released twice on concurrent FlushPendingPage calls."
+      "falsifiedIf": "OnStreamCompleted throws without executing the finally block or _currentStream is released twice on concurrent FlushPendingPage calls.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Windows/WindowsScannerDeviceEnumerator.cs",
@@ -6338,7 +6908,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 3,
-      "falsifiedIf": "If GetDevicesAsync/RefreshDevicesAsync accesses _knownDevices concurrently without synchronization or fails to handle OS scanner enumeration failures."
+      "falsifiedIf": "If GetDevicesAsync/RefreshDevicesAsync accesses _knownDevices concurrently without synchronization or fails to handle OS scanner enumeration failures.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Windows/WindowsScannerProvider.cs",
@@ -6347,7 +6919,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Windows/WindowsScannerProvider.cs",
@@ -6357,7 +6931,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 3,
-      "falsifiedIf": "If cancellation is not checked before enumeration or EnumerateScanners() leaks WIA COM device enumerator or property storage interfaces."
+      "falsifiedIf": "If cancellation is not checked before enumeration or EnumerateScanners() leaks WIA COM device enumerator or property storage interfaces.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Windows/WindowsScannerProvider.cs",
@@ -6367,7 +6943,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 3,
-      "falsifiedIf": "If concurrent RefreshDevicesAsync calls race on _knownDevices across the GetDevicesAsync await or duplicate device IDs cause ToDictionary to throw."
+      "falsifiedIf": "If concurrent RefreshDevicesAsync calls race on _knownDevices across the GetDevicesAsync await or duplicate device IDs cause ToDictionary to throw.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Windows/WindowsScannerProvider.cs",
@@ -6377,7 +6955,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 3,
-      "falsifiedIf": "If OpenAsync accepts non-scanner or unavailable descriptors or creates a device without checking options and cancellation."
+      "falsifiedIf": "If OpenAsync accepts non-scanner or unavailable descriptors or creates a device without checking options and cancellation.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Windows/WindowsScannerProvider.cs",
@@ -6386,7 +6966,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Windows/WindowsScannerProvider.cs",
@@ -6395,7 +6977,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Scanner.Windows/WindowsWiaLifetime.cs",
@@ -6866,7 +7450,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerCapability.cs",
@@ -6875,7 +7461,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerCapability.cs",
@@ -6884,7 +7472,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerCaptureStateChangedEvent.cs",
@@ -6893,7 +7483,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerCaptureStatistics.cs",
@@ -6902,7 +7494,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerFormat.cs",
@@ -6911,7 +7505,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerFormat.cs",
@@ -6920,7 +7516,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerImagePlane.cs",
@@ -6929,7 +7527,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerImagePlane.cs",
@@ -6938,7 +7538,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerInputDevice.cs",
@@ -6948,7 +7550,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 2,
-      "falsifiedIf": "CaptureStatistics reads or writes _captureStatistics outside _statisticsGate, or TransitionCaptureTo mutates _captureState and LastFaultCode concurrently without synchronization causing torn state or duplicate transitions."
+      "falsifiedIf": "CaptureStatistics reads or writes _captureStatistics outside _statisticsGate, or TransitionCaptureTo mutates _captureState and LastFaultCode concurrently without synchronization causing torn state or duplicate transitions.",
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerInputDevice.cs",
@@ -6957,7 +7561,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerInputDevice.cs",
@@ -6966,7 +7572,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerInputDevice.cs",
@@ -6975,7 +7583,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerInputDevice.cs",
@@ -6984,7 +7594,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerInputDevice.cs",
@@ -6994,7 +7606,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "CaptureStatistics reads _captureStatistics without holding _statisticsGate, allowing torn reads of the multi-field struct."
+      "falsifiedIf": "CaptureStatistics reads _captureStatistics without holding _statisticsGate, allowing torn reads of the multi-field struct.",
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerInputDevice.cs",
@@ -7003,7 +7617,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerInputDevice.cs",
@@ -7012,7 +7628,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerInputDevice.cs",
@@ -7021,7 +7639,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerInputDevice.cs",
@@ -7031,7 +7651,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "SetCaptureStatistics writes _captureStatistics without holding _statisticsGate, causing a data race or torn struct write with concurrent CaptureStatistics reads."
+      "falsifiedIf": "SetCaptureStatistics writes _captureStatistics without holding _statisticsGate, causing a data race or torn struct write with concurrent CaptureStatistics reads.",
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerInputDevice.cs",
@@ -7040,7 +7662,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerInputDevice.cs",
@@ -7049,7 +7673,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerInputDevice.cs",
@@ -7058,7 +7684,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerInputDevice.cs",
@@ -7067,7 +7695,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerOpenOptions.cs",
@@ -7076,7 +7706,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerOpenOptions.cs",
@@ -7085,7 +7717,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerOpenOptions.cs",
@@ -7094,7 +7728,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerPageLease.cs",
@@ -7104,7 +7740,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 2,
-      "falsifiedIf": "Memory returns a ReadOnlyMemory<byte> backed by _buffer after Dispose() sets _buffer to null, or Dispose() fails to prevent post-disposal buffer access."
+      "falsifiedIf": "Memory returns a ReadOnlyMemory<byte> backed by _buffer after Dispose() sets _buffer to null, or Dispose() fails to prevent post-disposal buffer access.",
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerPageLease.cs",
@@ -7113,7 +7751,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerPageLease.cs",
@@ -7123,7 +7763,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 0,
-      "falsifiedIf": "Memory returns a slice over a null _buffer instead of throwing ObjectDisposedException after Dispose(), or exposes a writable array reference."
+      "falsifiedIf": "Memory returns a slice over a null _buffer instead of throwing ObjectDisposedException after Dispose(), or exposes a writable array reference.",
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerPageLease.cs",
@@ -7132,7 +7774,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerPageLease.cs",
@@ -7142,7 +7786,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 0,
-      "falsifiedIf": "Dispose() retains the reference to _buffer or throws when invoked multiple times."
+      "falsifiedIf": "Dispose() retains the reference to _buffer or throws when invoked multiple times.",
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerPageReadyEvent.cs",
@@ -7151,7 +7797,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerPreviewAdapter.cs",
@@ -7161,7 +7809,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 2,
-      "falsifiedIf": "TryAcquireLatest, OnPageReady, or Dispose accesses _latestPage or _disposed outside _gate, leaking an undisposed ScannerPageLease or leaving PageReady subscribed after Dispose()."
+      "falsifiedIf": "TryAcquireLatest, OnPageReady, or Dispose accesses _latestPage or _disposed outside _gate, leaking an undisposed ScannerPageLease or leaving PageReady subscribed after Dispose().",
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerPreviewAdapter.cs",
@@ -7170,7 +7820,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerPreviewAdapter.cs",
@@ -7180,7 +7832,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "TryAcquireLatest reads or clears _latestPage without holding _gate, allowing two callers to acquire the same lease or racing with OnPageReady disposal."
+      "falsifiedIf": "TryAcquireLatest reads or clears _latestPage without holding _gate, allowing two callers to acquire the same lease or racing with OnPageReady disposal.",
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerPreviewAdapter.cs",
@@ -7190,7 +7844,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "Dispose() fails to unsubscribe OnPageReady under _gate or fails to dispose a pending _latestPage, leaking the lease or allowing post-disposal retention."
+      "falsifiedIf": "Dispose() fails to unsubscribe OnPageReady under _gate or fails to dispose a pending _latestPage, leaking the lease or allowing post-disposal retention.",
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerPreviewAdapter.cs",
@@ -7200,7 +7856,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "OnPageReady retains inputEvent.Page when _disposed is true or overwrites _latestPage without disposing the superseded ScannerPageLease under _gate."
+      "falsifiedIf": "OnPageReady retains inputEvent.Page when _disposed is true or overwrites _latestPage without disposing the superseded ScannerPageLease under _gate.",
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerProgressEvent.cs",
@@ -7209,7 +7867,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerProgressEvent.cs",
@@ -7218,7 +7878,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerRegion.cs",
@@ -7227,7 +7889,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerRegion.cs",
@@ -7236,7 +7900,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerRegion.cs",
@@ -7245,7 +7911,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerRegion.cs",
@@ -7254,7 +7922,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerRegion.cs",
@@ -7263,7 +7933,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 8,
+      "cl": 3
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerSessionOptions.cs",
@@ -7272,7 +7944,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Scanner/ScannerSessionOptions.cs",
@@ -7281,7 +7955,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Text.Android/AndroidEditorSelection.cs",
@@ -7551,7 +8227,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Text.Android/AndroidTextInputProvider.cs",
@@ -7560,7 +8238,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Text.Android/AndroidTextInputProvider.cs",
@@ -7569,7 +8249,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Text.Android/AndroidTextInputProvider.cs",
@@ -7578,7 +8260,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 2
+      "resources": 2,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Text.Android/IAndroidEditorTextSource.cs",
@@ -7587,7 +8271,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Text.Android/IAndroidEditorTextSource.cs",
@@ -7596,7 +8282,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Text.Android/IAndroidEditorTextSource.cs",
@@ -7605,7 +8293,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Text.Android/IAndroidEditorTextSource.cs",
@@ -7614,7 +8304,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Text.Android/IAndroidEditorTextSource.cs",
@@ -7623,7 +8315,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Text/ITextInputProvider.cs",
@@ -7632,7 +8326,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Text/TextCompositionEvent.cs",
@@ -7641,7 +8337,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Text/TextInputDevice.cs",
@@ -7650,7 +8348,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Text/TextInputDevice.cs",
@@ -7659,7 +8359,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Text/TextInputDevice.cs",
@@ -7668,7 +8370,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Text/TextInputDevice.cs",
@@ -7677,7 +8381,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Text/TextInputDevice.cs",
@@ -7686,7 +8392,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Text/TextInputDevice.cs",
@@ -7695,7 +8403,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Text/TextInputEvent.cs",
@@ -7704,7 +8414,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Text/TextInputOpenOptions.cs",
@@ -7713,7 +8425,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Touch.Android/AndroidTouchInputDevice.cs",
@@ -7839,7 +8553,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Touch.Android/AndroidTouchProvider.cs",
@@ -7848,7 +8564,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Touch.Android/AndroidTouchProvider.cs",
@@ -7857,7 +8575,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Touch/ITouchInputProvider.cs",
@@ -7866,7 +8586,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Touch/TouchContactEvent.cs",
@@ -7875,7 +8597,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Touch/TouchInputDevice.cs",
@@ -7884,7 +8608,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Touch/TouchInputDevice.cs",
@@ -7893,7 +8619,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Touch/TouchInputDevice.cs",
@@ -7902,7 +8630,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Touch/TouchInputDevice.cs",
@@ -7911,7 +8641,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Touch/TouchOpenOptions.cs",
@@ -7920,7 +8652,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input.Windows/IWindowsInputHost.cs",
@@ -7929,7 +8663,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Windows/IWindowsInputHost.cs",
@@ -7938,7 +8674,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Windows/IWindowsInputHost.cs",
@@ -7947,7 +8685,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Windows/IWindowsInputMessageSink.cs",
@@ -7975,7 +8715,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 4,
-      "falsifiedIf": "Thread synchronization via _gate, lifecycle TaskCompletionSources, or shutdown/disposal waiting deadlocks, leaks queued IDisposable items, or races between capture and delivery threads."
+      "falsifiedIf": "Thread synchronization via _gate, lifecycle TaskCompletionSources, or shutdown/disposal waiting deadlocks, leaks queued IDisposable items, or races between capture and delivery threads.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Windows/WindowsCaptureWorker.cs",
@@ -7985,7 +8727,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "Reading _stopRequested without acquiring _gate or deadlocking on _gate returns stale stop state."
+      "falsifiedIf": "Reading _stopRequested without acquiring _gate or deadlocking on _gate returns stale stop state.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Windows/WindowsCaptureWorker.cs",
@@ -7995,7 +8739,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "Snapshot of queue counters and _queue.Count is taken without _gate or reads inconsistent values across threads."
+      "falsifiedIf": "Snapshot of queue counters and _queue.Count is taken without _gate or reads inconsistent values across threads.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Windows/WindowsCaptureWorker.cs",
@@ -8005,7 +8751,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 4,
-      "falsifiedIf": "Starting threads under _gate leaves threads or session state inconsistent if StartAsync throws, cancels, or races with StopAsync/Dispose."
+      "falsifiedIf": "Starting threads under _gate leaves threads or session state inconsistent if StartAsync throws, cancels, or races with StopAsync/Dispose.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Windows/WindowsCaptureWorker.cs",
@@ -8014,7 +8762,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Windows/WindowsCaptureWorker.cs",
@@ -8024,7 +8774,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "Enabling delivery without holding _gate or omitting Monitor.PulseAll leaves the delivery thread blocked indefinitely."
+      "falsifiedIf": "Enabling delivery without holding _gate or omitting Monitor.PulseAll leaves the delivery thread blocked indefinitely.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Windows/WindowsCaptureWorker.cs",
@@ -8034,7 +8786,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 2,
-      "falsifiedIf": "Dropped, rejected, or post-stop items are not disposed under _gate or queue overflow/pulse logic loses items or leaks disposed/undisposed state."
+      "falsifiedIf": "Dropped, rejected, or post-stop items are not disposed under _gate or queue overflow/pulse logic loses items or leaks disposed/undisposed state.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Windows/WindowsCaptureWorker.cs",
@@ -8044,7 +8798,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 2,
-      "falsifiedIf": "Calling StopAsync from _deliveryThread deadlocks on _deliveryEnded or _stopRequested/interrupt fails to unblock capture and delivery threads."
+      "falsifiedIf": "Calling StopAsync from _deliveryThread deadlocks on _deliveryEnded or _stopRequested/interrupt fails to unblock capture and delivery threads.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Windows/WindowsCaptureWorker.cs",
@@ -8054,7 +8810,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "Dispose deadlocks while synchronously waiting for StopAsync or fails to mark _disposed under _gate before shutting down threads."
+      "falsifiedIf": "Dispose deadlocks while synchronously waiting for StopAsync or fails to mark _disposed under _gate before shutting down threads.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Windows/WindowsCaptureWorker.cs",
@@ -8064,7 +8822,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "DisposeAsync fails to set _disposed under _gate before delegating to StopAsync or leaves worker threads running."
+      "falsifiedIf": "DisposeAsync fails to set _disposed under _gate before delegating to StopAsync or leaves worker threads running.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Windows/WindowsCaptureWorker.cs",
@@ -8074,7 +8834,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 2,
-      "falsifiedIf": "RunCapture exits without setting _captureEnded and pulsing _gate under _gate, or fails to clear queued items on failure."
+      "falsifiedIf": "RunCapture exits without setting _captureEnded and pulsing _gate under _gate, or fails to clear queued items on failure.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Windows/WindowsCaptureWorker.cs",
@@ -8084,7 +8846,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 2,
-      "falsifiedIf": "Monitor.Wait loop misses wakeup conditions, leaks dequeued items when deliver throws, or exits without setting _deliveryEnded."
+      "falsifiedIf": "Monitor.Wait loop misses wakeup conditions, leaks dequeued items when deliver throws, or exits without setting _deliveryEnded.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Windows/WindowsCaptureWorker.cs",
@@ -8093,7 +8857,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Windows/WindowsCaptureWorker.cs",
@@ -8102,7 +8868,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Windows/WindowsCaptureWorker.cs",
@@ -8112,7 +8880,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "ClearQueue is invoked without holding _gate or leaves IDisposable items in _queue undisposed."
+      "falsifiedIf": "ClearQueue is invoked without holding _gate or leaves IDisposable items in _queue undisposed.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Windows/WindowsCaptureWorker.cs",
@@ -8121,7 +8891,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Windows/WindowsCaptureWorker.cs",
@@ -8130,7 +8902,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Windows/WindowsComApartmentScope.cs",
@@ -8382,7 +9156,9 @@
       "ip": "Low",
       "security": "Critical",
       "resources": 4,
-      "falsifiedIf": "GetRawInputData returns fewer bytes than RawInputHeader plus RawMouse or RawKeyboard before Marshal.PtrToStructure reads from the pinned buffer, or GCHandle.Free is skipped"
+      "falsifiedIf": "GetRawInputData returns fewer bytes than RawInputHeader plus RawMouse or RawKeyboard before Marshal.PtrToStructure reads from the pinned buffer, or GCHandle.Free is skipped",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Windows/WindowsRawInputReader.cs",
@@ -8392,7 +9168,9 @@
       "ip": "Low",
       "security": "Critical",
       "resources": 4,
-      "falsifiedIf": "Marshal.PtrToStructure reads RawMouse or RawKeyboard from pinned buffer without verifying size >= Marshal.SizeOf<RawInputHeader>() + payload struct size, risking out-of-bounds unmanaged read."
+      "falsifiedIf": "Marshal.PtrToStructure reads RawMouse or RawKeyboard from pinned buffer without verifying size >= Marshal.SizeOf<RawInputHeader>() + payload struct size, risking out-of-bounds unmanaged read.",
+      "cs": 7,
+      "cl": 5
     },
     {
       "file": "src/Broiler.Input.Windows/WindowsRawInputRegistrationCoordinator.cs",
@@ -8580,7 +9358,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/IInputClock.cs",
@@ -8589,7 +9369,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/IInputClock.cs",
@@ -8598,7 +9380,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/IInputClock.cs",
@@ -8607,7 +9391,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/IInputDeviceWatcher.cs",
@@ -8616,7 +9402,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/IInputDeviceWatcher.cs",
@@ -8625,7 +9413,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/IInputDiagnosticSink.cs",
@@ -8634,7 +9424,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/IInputDiagnosticSink.cs",
@@ -8643,7 +9435,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/IInputDiagnosticSink.cs",
@@ -8652,7 +9446,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/IInputDiagnosticSink.cs",
@@ -8661,7 +9457,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/IInputProvider.cs",
@@ -8670,7 +9468,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/IInputProvider.cs",
@@ -8679,7 +9479,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/IInputProvider.cs",
@@ -8688,7 +9490,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputCapability.cs",
@@ -8697,7 +9501,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputCapability.cs",
@@ -8706,7 +9512,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputDeliveryMetrics.cs",
@@ -8715,7 +9523,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputDeliveryOptions.cs",
@@ -8724,7 +9534,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputDeliveryOptions.cs",
@@ -8733,7 +9545,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputDevice.cs",
@@ -8743,7 +9557,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 2,
-      "falsifiedIf": "State transitions, StateChanged dispatch, and _disposed checks are unsynchronized and race with concurrent Dispose(bool) or async lifecycle calls."
+      "falsifiedIf": "State transitions, StateChanged dispatch, and _disposed checks are unsynchronized and race with concurrent Dispose(bool) or async lifecycle calls.",
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputDevice.cs",
@@ -8752,7 +9568,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputDevice.cs",
@@ -8761,7 +9579,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputDevice.cs",
@@ -8770,7 +9590,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputDevice.cs",
@@ -8779,7 +9601,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputDevice.cs",
@@ -8788,7 +9612,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputDevice.cs",
@@ -8797,7 +9623,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputDevice.cs",
@@ -8806,7 +9634,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputDevice.cs",
@@ -8815,7 +9645,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputDevice.cs",
@@ -8825,7 +9657,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 1,
-      "falsifiedIf": "Non-atomic _disposed check-then-set allows concurrent or re-entrant disposal, and TransitionTo executes before _disposed is set while ignoring the disposing flag."
+      "falsifiedIf": "Non-atomic _disposed check-then-set allows concurrent or re-entrant disposal, and TransitionTo executes before _disposed is set while ignoring the disposing flag.",
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputDevice.cs",
@@ -8835,7 +9669,9 @@
       "ip": "Low",
       "security": "High",
       "resources": 0,
-      "falsifiedIf": "Increments _sequenceNumber and issues headers without checking _disposed or device State, allowing events to be stamped after disposal."
+      "falsifiedIf": "Increments _sequenceNumber and issues headers without checking _disposed or device State, allowing events to be stamped after disposal.",
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputDevice.cs",
@@ -8844,7 +9680,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputDevice.cs",
@@ -8853,7 +9691,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputDevice.cs",
@@ -8862,7 +9702,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputDevice.cs",
@@ -8871,7 +9713,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputDevice.cs",
@@ -8880,7 +9724,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputDeviceChange.cs",
@@ -8889,7 +9735,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputDeviceDescriptor.cs",
@@ -8898,7 +9746,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputDeviceDescriptor.cs",
@@ -8907,7 +9757,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputDeviceId.cs",
@@ -8916,7 +9768,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputDeviceId.cs",
@@ -8925,7 +9779,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputDeviceId.cs",
@@ -8934,7 +9790,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputDeviceId.cs",
@@ -8943,7 +9801,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputDeviceStateChangedEventArgs.cs",
@@ -8952,7 +9812,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputDiagnosticEvent.cs",
@@ -8961,7 +9823,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputDiagnosticEvent.cs",
@@ -8970,7 +9834,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Medium",
-      "resources": 1
+      "resources": 1,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputEventHeader.cs",
@@ -8979,7 +9845,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputFault.cs",
@@ -8988,7 +9856,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputFault.cs",
@@ -8997,7 +9867,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputPoint.cs",
@@ -9006,7 +9878,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputPoint.cs",
@@ -9015,7 +9889,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputPoint.cs",
@@ -9024,7 +9900,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputTimestamp.cs",
@@ -9033,7 +9911,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "None",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputTimestamp.cs",
@@ -9042,7 +9922,9 @@
       "origin": "AI",
       "ip": "None",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     },
     {
       "file": "src/Broiler.Input/InputTimestamp.cs",
@@ -9051,7 +9933,9 @@
       "origin": "AI",
       "ip": "Low",
       "security": "Low",
-      "resources": 0
+      "resources": 0,
+      "cs": 9,
+      "cl": 2
     }
   ]
 }

@@ -17,6 +17,6 @@
 
 namespace Broiler.Input.Scanner;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=DC334F
+// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=DC334F
 // Hairs-Human:        PENDING
 public interface IScannerInputProvider : IInputProvider<ScannerInputDevice, ScannerOpenOptions> { }

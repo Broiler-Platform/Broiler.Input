@@ -22,7 +22,7 @@ using System.Threading.Tasks;
 
 namespace Broiler.Input;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=F77F0A
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; CS=9; CL=2; Fingerprint=F77F0A
 // Hairs-Falsified-If: State transitions, StateChanged dispatch, and _disposed checks are unsynchronized and race with concurrent Dispose(bool) or async lifecycle calls.
 // Hairs-Human:        PENDING
 public abstract class InputDevice(InputDeviceDescriptor descriptor, IInputClock? clock = null,
@@ -32,7 +32,7 @@ public abstract class InputDevice(InputDeviceDescriptor descriptor, IInputClock?
     private long _sequenceNumber;
     private bool _disposed;
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=0500DF
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; CS=9; CL=2; Fingerprint=0500DF
     // Hairs-Human:        PENDING
     public event EventHandler<InputDeviceStateChangedEventArgs>? StateChanged;
 
@@ -52,11 +52,11 @@ public abstract class InputDevice(InputDeviceDescriptor descriptor, IInputClock?
 
     protected IInputDiagnosticSink Diagnostics { get; } = diagnostics ?? NullInputDiagnosticSink.Shared;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=FA5923
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=FA5923
     // Hairs-Human:        PENDING
     protected bool CanDeliverInput => !_disposed && State == InputDeviceState.Running;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=1114E5
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=1114E5
     // Hairs-Human:        PENDING
     public virtual ValueTask OpenAsync(CancellationToken cancellationToken = default)
     {
@@ -72,7 +72,7 @@ public abstract class InputDevice(InputDeviceDescriptor descriptor, IInputClock?
         return ValueTask.CompletedTask;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C8ED9B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=C8ED9B
     // Hairs-Human:        PENDING
     public virtual ValueTask StartAsync(CancellationToken cancellationToken = default)
     {
@@ -91,7 +91,7 @@ public abstract class InputDevice(InputDeviceDescriptor descriptor, IInputClock?
         return ValueTask.CompletedTask;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=4DD71D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=4DD71D
     // Hairs-Human:        PENDING
     public virtual ValueTask StopAsync(CancellationToken cancellationToken = default)
     {
@@ -107,7 +107,7 @@ public abstract class InputDevice(InputDeviceDescriptor descriptor, IInputClock?
         return ValueTask.CompletedTask;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=621012
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=621012
     // Hairs-Human:        PENDING
     public virtual ValueTask CloseAsync(CancellationToken cancellationToken = default)
     {
@@ -126,7 +126,7 @@ public abstract class InputDevice(InputDeviceDescriptor descriptor, IInputClock?
         return ValueTask.CompletedTask;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=ABB50B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=ABB50B
     // Hairs-Human:        PENDING
     public void Dispose()
     {
@@ -134,7 +134,7 @@ public abstract class InputDevice(InputDeviceDescriptor descriptor, IInputClock?
         GC.SuppressFinalize(this);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=937966
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=937966
     // Hairs-Human:        PENDING
     public virtual ValueTask DisposeAsync()
     {
@@ -142,7 +142,7 @@ public abstract class InputDevice(InputDeviceDescriptor descriptor, IInputClock?
         return ValueTask.CompletedTask;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=6FBC25
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=9; CL=2; Fingerprint=6FBC25
     // Hairs-Falsified-If: Non-atomic _disposed check-then-set allows concurrent or re-entrant disposal, and TransitionTo executes before _disposed is set while ignoring the disposing flag.
     // Hairs-Human:        PENDING
     protected virtual void Dispose(bool disposing)
@@ -160,7 +160,7 @@ public abstract class InputDevice(InputDeviceDescriptor descriptor, IInputClock?
         _disposed = true;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; Fingerprint=A53E0F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=0; CS=9; CL=2; Fingerprint=A53E0F
     // Hairs-Falsified-If: Increments _sequenceNumber and issues headers without checking _disposed or device State, allowing events to be stamped after disposal.
     // Hairs-Human:        PENDING
     protected InputEventHeader NextEventHeader(InputTimestamp? timestamp = null)
@@ -169,7 +169,7 @@ public abstract class InputDevice(InputDeviceDescriptor descriptor, IInputClock?
         return new InputEventHeader(Id, timestamp is { IsValid: true } value ? value : _clock.GetTimestamp(), sequence);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=ED7D74
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=9; CL=2; Fingerprint=ED7D74
     // Hairs-Human:        PENDING
     protected void TransitionTo(InputDeviceState state)
     {
@@ -188,7 +188,7 @@ public abstract class InputDevice(InputDeviceDescriptor descriptor, IInputClock?
         StateChanged?.Invoke(this, new InputDeviceStateChangedEventArgs(previous, state, _clock.GetTimestamp()));
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=0F0EE3
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=9; CL=2; Fingerprint=0F0EE3
     // Hairs-Human:        PENDING
     protected void SetFault(InputFault fault)
     {
@@ -204,7 +204,7 @@ public abstract class InputDevice(InputDeviceDescriptor descriptor, IInputClock?
         TransitionTo(InputDeviceState.Faulted);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=AE6FF8
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=9; CL=2; Fingerprint=AE6FF8
     // Hairs-Human:        PENDING
     protected void MarkUnavailable(InputFault? fault = null)
     {
@@ -224,13 +224,13 @@ public abstract class InputDevice(InputDeviceDescriptor descriptor, IInputClock?
         TransitionTo(InputDeviceState.Unavailable);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=2D1EF0
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; CS=9; CL=2; Fingerprint=2D1EF0
     // Hairs-Human:        PENDING
     protected void EmitDiagnostic(InputDiagnosticLevel level, string name,
         IReadOnlyDictionary<string, string>? properties = null, InputErrorCategory? errorCategory = null) => 
             Diagnostics.Write(new InputDiagnosticEvent(level, name, _clock.GetTimestamp(), Id, errorCategory, properties));
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2E1D4B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=2E1D4B
     // Hairs-Human:        PENDING
     protected void ThrowIfDisposed() => ObjectDisposedException.ThrowIf(_disposed, this);
 }

@@ -19,11 +19,11 @@ using System;
 
 namespace Broiler.Input;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=DEF95E
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; CS=9; CL=2; Fingerprint=DEF95E
 // Hairs-Human:        PENDING
 public sealed record InputDeliveryOptions
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=BDF16C
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=BDF16C
     // Hairs-Human:        PENDING
     public InputDeliveryOptions(int capacity, InputDeliveryOverflowPolicy overflowPolicy)
     {

@@ -29,6 +29,6 @@ namespace Broiler.Input.Pen;
 /// Synthesize <see cref="PenContactState.Cancelled"/> when the device loses capture with the pen
 /// down.
 /// </param>
-// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=072F06
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; CS=9; CL=2; Fingerprint=072F06
 // Hairs-Human:        PENDING
 public sealed record PenOpenOptions(bool ReportHover = true, bool ReportTilt = true, bool CancelContactsOnCaptureLoss = true);

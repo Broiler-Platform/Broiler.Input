@@ -21,6 +21,6 @@ namespace Broiler.Input.Pen;
 /// Discovers and opens pen devices, mirroring
 /// <c>Broiler.Input.Keyboard.IKeyboardInputProvider</c>.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=744ABE
+// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=744ABE
 // Hairs-Human:        PENDING
 public interface IPenInputProvider : IInputProvider<PenInputDevice, PenOpenOptions> { }

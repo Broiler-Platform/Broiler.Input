@@ -17,6 +17,6 @@
 
 namespace Broiler.Input.Keyboard;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=91956D
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; CS=9; CL=2; Fingerprint=91956D
 // Hairs-Human:        PENDING
 public interface IKeyboardInputProvider : IInputProvider<KeyboardInputDevice, KeyboardOpenOptions> { }

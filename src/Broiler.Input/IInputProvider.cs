@@ -21,15 +21,15 @@ using System.Threading.Tasks;
 
 namespace Broiler.Input;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=B84F59
+// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=B84F59
 // Hairs-Human:        PENDING
 public interface IInputProvider<TDevice, in TOptions> where TDevice : InputDevice
 {
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=E2C64C
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=E2C64C
     // Hairs-Human:        PENDING
     ValueTask<IReadOnlyList<InputDeviceDescriptor>> GetDevicesAsync(CancellationToken cancellationToken = default);
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=6F025F
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=6F025F
     // Hairs-Human:        PENDING
     ValueTask<TDevice> OpenAsync(InputDeviceDescriptor descriptor, TOptions options, 
         CancellationToken cancellationToken = default);

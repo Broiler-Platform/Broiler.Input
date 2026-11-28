@@ -19,11 +19,11 @@ using System;
 
 namespace Broiler.Input.Mouse;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=6C959E
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=9; CL=2; Fingerprint=6C959E
 // Hairs-Human:        PENDING
 public abstract class MouseInputDevice : InputDevice
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=62EE4A
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=62EE4A
     // Hairs-Human:        PENDING
     protected MouseInputDevice(InputDeviceDescriptor descriptor, IInputClock? clock = null) : base(descriptor, clock)
     {
@@ -31,27 +31,27 @@ public abstract class MouseInputDevice : InputDevice
             throw new ArgumentException("Mouse devices require a mouse descriptor.", nameof(descriptor));
     }
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=9722E1
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; CS=9; CL=2; Fingerprint=9722E1
     // Hairs-Human:        PENDING
     public event Action<MouseMoveEvent>? Moved;
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=E290D1
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; CS=9; CL=2; Fingerprint=E290D1
     // Hairs-Human:        PENDING
     public event Action<MouseButtonEvent>? ButtonChanged;
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=4767C2
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; CS=9; CL=2; Fingerprint=4767C2
     // Hairs-Human:        PENDING
     public event Action<MouseWheelEvent>? WheelChanged;
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=AF020D
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; CS=9; CL=2; Fingerprint=AF020D
     // Hairs-Human:        PENDING
     public event Action<MouseLeaveEvent>? Left;
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=66D789
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; CS=9; CL=2; Fingerprint=66D789
     // Hairs-Human:        PENDING
     public event Action<MouseCaptureLostEvent>? CaptureLost;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=47DCD7
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=47DCD7
     // Hairs-Human:        PENDING
     protected void RaiseMoved(MouseMoveEvent inputEvent)
     {
@@ -59,7 +59,7 @@ public abstract class MouseInputDevice : InputDevice
             Moved?.Invoke(inputEvent);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=301A5B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=301A5B
     // Hairs-Human:        PENDING
     protected void RaiseButtonChanged(MouseButtonEvent inputEvent)
     {
@@ -67,7 +67,7 @@ public abstract class MouseInputDevice : InputDevice
             ButtonChanged?.Invoke(inputEvent);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=C351C8
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=C351C8
     // Hairs-Human:        PENDING
     protected void RaiseWheelChanged(MouseWheelEvent inputEvent)
     {
@@ -75,7 +75,7 @@ public abstract class MouseInputDevice : InputDevice
             WheelChanged?.Invoke(inputEvent);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=0474E9
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=0474E9
     // Hairs-Human:        PENDING
     protected void RaiseLeft(MouseLeaveEvent inputEvent)
     {
@@ -83,7 +83,7 @@ public abstract class MouseInputDevice : InputDevice
             Left?.Invoke(inputEvent);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=192617
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=192617
     // Hairs-Human:        PENDING
     protected void RaiseCaptureLost(MouseCaptureLostEvent inputEvent)
     {

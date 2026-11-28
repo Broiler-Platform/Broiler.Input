@@ -19,11 +19,11 @@ using System;
 
 namespace Broiler.Input;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=A13EEF
+// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=A13EEF
 // Hairs-Human:        PENDING
 public readonly record struct InputDeviceId
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=552855
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=552855
     // Hairs-Human:        PENDING
     public InputDeviceId(string value)
     {
@@ -35,11 +35,11 @@ public readonly record struct InputDeviceId
 
     public string Value { get; }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=6773DF
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=6773DF
     // Hairs-Human:        PENDING
     public static InputDeviceId FromOpaqueValue(string value) => new(value);
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=A2ADC2
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=A2ADC2
     // Hairs-Human:        PENDING
     public override string ToString() => Value;
 }

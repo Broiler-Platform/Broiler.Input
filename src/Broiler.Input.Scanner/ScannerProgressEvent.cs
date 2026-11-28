@@ -19,11 +19,11 @@ using System;
 
 namespace Broiler.Input.Scanner;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=61B8FB
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=61B8FB
 // Hairs-Human:        PENDING
 public readonly record struct ScannerProgressEvent
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=4666CB
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=4666CB
     // Hairs-Human:        PENDING
     public ScannerProgressEvent(InputEventHeader header, long pageNumber, double progressFraction, long bytesTransferred)
     {

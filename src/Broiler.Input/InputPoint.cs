@@ -17,15 +17,15 @@
 
 namespace Broiler.Input;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=C008B8
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; CS=9; CL=2; Fingerprint=C008B8
 // Hairs-Human:        PENDING
 public readonly record struct InputPoint(double X, double Y, string CoordinateSpace)
 {
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=E43431
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=E43431
     // Hairs-Human:        PENDING
     public static InputPoint ClientPixels(double x, double y) => new(x, y, "client-pixels");
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=96D944
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=96D944
     // Hairs-Human:        PENDING
     public static InputPoint ClientDeviceIndependentPixels(double x, double y) => new(x, y, "client-dip");
 }

@@ -19,11 +19,11 @@ using System;
 
 namespace Broiler.Input.Camera;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=0732B9
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=8; CL=3; Fingerprint=0732B9
 // Hairs-Human:        PENDING
 public readonly record struct CameraFramePlane
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=FE5A69
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=8; CL=3; Fingerprint=FE5A69
     // Hairs-Human:        PENDING
     public CameraFramePlane(int offset, int length, int stride, int width, int height)
     {

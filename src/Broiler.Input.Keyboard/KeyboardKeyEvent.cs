@@ -17,7 +17,7 @@
 
 namespace Broiler.Input.Keyboard;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=B4AE7F
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; CS=9; CL=2; Fingerprint=B4AE7F
 // Hairs-Human:        PENDING
 public readonly record struct KeyboardKeyEvent(InputEventHeader Header, KeyboardKey Key, 
     KeyboardKeyTransition Transition, KeyboardModifierState Modifiers, int NativeKeyCode, 

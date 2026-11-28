@@ -23,7 +23,7 @@ namespace Broiler.Input.Keyboard.Android;
 /// <summary>
 /// Opens <see cref="AndroidKeyboardInputDevice"/> instances for keyboards the host has registered.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=8CE9E7
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=7; CL=5; Fingerprint=8CE9E7
 // Hairs-Human:        PENDING
 public sealed class AndroidKeyboardProvider(AndroidUptimeInputClock? clock = null) :
     AndroidInputProvider<KeyboardInputDevice, KeyboardOpenOptions>(clock), IKeyboardInputProvider
@@ -34,7 +34,7 @@ public sealed class AndroidKeyboardProvider(AndroidUptimeInputClock? clock = nul
     /// unattributed key event. A host that tracks physical keyboards through
     /// <c>InputManager.InputDeviceListener</c> registers those separately so hot-plug is visible.
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=B55AA7
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=7; CL=5; Fingerprint=B55AA7
     // Hairs-Human:        PENDING
     public InputDeviceDescriptor RegisterDefaultKeyboard()
     {
@@ -44,7 +44,7 @@ public sealed class AndroidKeyboardProvider(AndroidUptimeInputClock? clock = nul
         return descriptor;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=5AEF1C
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=7; CL=5; Fingerprint=5AEF1C
     // Hairs-Human:        PENDING
     protected override KeyboardInputDevice CreateDevice(InputDeviceDescriptor descriptor, KeyboardOpenOptions options)
     {

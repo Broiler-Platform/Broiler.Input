@@ -17,7 +17,7 @@
 
 namespace Broiler.Input.Text;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=78545D
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; CS=9; CL=2; Fingerprint=78545D
 // Hairs-Human:        PENDING
 public readonly record struct TextCompositionEvent(InputEventHeader Header, string Text, TextCompositionState State, 
     int SelectionStart = 0, int SelectionLength = 0, InputEventSource Source = InputEventSource.Semantic);

@@ -27,7 +27,7 @@ using System.Threading.Tasks;
 
 namespace Broiler.Input.Microphone.Windows;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=5; Fingerprint=6A20EB
+// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=5; CS=7; CL=5; Fingerprint=6A20EB
 // Hairs-Falsified-If: Win32 _eventHandle, CoTaskMemFree(mixFormatPointer), or COM references (IMMDevice, IAudioClient, IAudioCaptureClient) leak on error/stop, or _eventHandle races between InterruptCapture and RunCapture cleanup.
 // Hairs-Human:        PENDING
 [SupportedOSPlatform("windows")]
@@ -53,7 +53,7 @@ internal sealed class WindowsMicrophoneCaptureSession : IDisposable, IAsyncDispo
     private long _silentCount;
     private long _discontinuousCount;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=2FA00C
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=7; CL=5; Fingerprint=2FA00C
     // Hairs-Human:        PENDING
     public WindowsMicrophoneCaptureSession(InputDeviceDescriptor descriptor, MicrophoneOpenOptions options,
         Action<MicrophoneBufferLease> deliver, Action<InputFault> faulted, Action<MicrophoneCaptureStatistics> statisticsChanged,
@@ -71,29 +71,29 @@ internal sealed class WindowsMicrophoneCaptureSession : IDisposable, IAsyncDispo
             exception => _faulted(((InputMicrophoneException)exception).Fault), ReportCallbackFailure, PublishStatistics);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=A431EB
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=7; CL=5; Fingerprint=A431EB
     // Hairs-Human:        PENDING
     public Task StartAsync(CancellationToken cancellationToken) => _worker.StartAsync(cancellationToken);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=9F46EF
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=7; CL=5; Fingerprint=9F46EF
     // Hairs-Human:        PENDING
     public void EnableDelivery() => _worker.EnableDelivery();
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=59B455
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=7; CL=5; Fingerprint=59B455
     // Hairs-Human:        PENDING
     public ValueTask StopAsync(CancellationToken cancellationToken) => _worker.StopAsync(cancellationToken);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=0CA968
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=7; CL=5; Fingerprint=0CA968
     // Hairs-Falsified-If: _worker.Dispose() returns before the capture loop terminates and releases native WASAPI/event handle resources.
     // Hairs-Human:        PENDING
     public void Dispose() => _worker.Dispose();
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=AE7ED7
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=7; CL=5; Fingerprint=AE7ED7
     // Hairs-Falsified-If: _worker.DisposeAsync() completes before the capture loop terminates and releases native WASAPI/event handle resources.
     // Hairs-Human:        PENDING
     public ValueTask DisposeAsync() => _worker.DisposeAsync();
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=BB67A7
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=7; CL=5; Fingerprint=BB67A7
     // Hairs-Falsified-If: WindowsWasapiNative.SetEvent is called on an invalid or closed _eventHandle due to missing synchronization with RunCapture's CloseHandle cleanup.
     // Hairs-Human:        PENDING
     private void InterruptCapture()
@@ -105,7 +105,7 @@ internal sealed class WindowsMicrophoneCaptureSession : IDisposable, IAsyncDispo
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=5; Fingerprint=4C928E
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=5; CS=7; CL=5; Fingerprint=4C928E
     // Hairs-Falsified-If: Any failure path leaks _eventHandle, mixFormatPointer (CoTaskMemFree), or COM objects (captureClient, audioClient, endpoint, enumerator), or WaitForSingleObject fails to wake on stop.
     // Hairs-Human:        PENDING
     private void RunCapture()
@@ -193,7 +193,7 @@ internal sealed class WindowsMicrophoneCaptureSession : IDisposable, IAsyncDispo
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=310ED2
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; CS=7; CL=5; Fingerprint=310ED2
     // Hairs-Falsified-If: endpoint.Activate outputs a non-zero COM interface pointer that leaks when WindowsComInterop.Wrap<IAudioClient> returns null or throws.
     // Hairs-Human:        PENDING
     private static IAudioClient ActivateAudioClient(IMMDevice endpoint, out object? audioClientObject)
@@ -211,7 +211,7 @@ internal sealed class WindowsMicrophoneCaptureSession : IDisposable, IAsyncDispo
         return audioClient;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=983FF4
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; CS=7; CL=5; Fingerprint=983FF4
     // Hairs-Falsified-If: Marshal.PtrToStructure reads past the native WaveFormat allocation when FormatTag is WaveFormatExtensible, or formatPointer leaks on exception.
     // Hairs-Human:        PENDING
     private static MicrophoneFormat GetMixFormat(IAudioClient audioClient, out IntPtr formatPointer)
@@ -238,7 +238,7 @@ internal sealed class WindowsMicrophoneCaptureSession : IDisposable, IAsyncDispo
             bitsPerSample, sampleFormat);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=367F6D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=367F6D
     // Hairs-Human:        PENDING
     private static MicrophoneSampleFormat ToSampleFormat(ushort formatTag, ushort bitsPerSample, Guid subFormat)
     {
@@ -259,7 +259,7 @@ internal sealed class WindowsMicrophoneCaptureSession : IDisposable, IAsyncDispo
         return MicrophoneSampleFormat.Unknown;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=7A0491
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=7; CL=5; Fingerprint=7A0491
     // Hairs-Human:        PENDING
     private void ValidatePreferredFormat(MicrophoneFormat actualFormat)
     {
@@ -280,7 +280,7 @@ internal sealed class WindowsMicrophoneCaptureSession : IDisposable, IAsyncDispo
             $"Requested microphone format {preferred.SampleRate} Hz/{preferred.ChannelCount} ch/{preferred.BitsPerSample} bit is not the shared-mode mix format.");
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; Fingerprint=311EB8
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=3; CS=7; CL=5; Fingerprint=311EB8
     // Hairs-Falsified-If: IAudioCaptureClient.GetBuffer succeeds and ReleaseBuffer(framesToRead) is skipped or given a mismatched frame count, or AUDCLNT_E_DEVICE_INVALIDATED is mishandled.
     // Hairs-Human:        PENDING
     private void ReadAvailablePackets(IAudioCaptureClient captureClient, MicrophoneFormat format)
@@ -314,7 +314,7 @@ internal sealed class WindowsMicrophoneCaptureSession : IDisposable, IAsyncDispo
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; Fingerprint=5378DF
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=2; CS=7; CL=5; Fingerprint=5378DF
     // Hairs-Falsified-If: checked((int)framesToRead * format.BytesPerFrame) overflows or exceeds the native WASAPI buffer length behind data during Marshal.Copy.
     // Hairs-Human:        PENDING
     private void CapturePacket(IntPtr data, uint framesToRead, AudioClientBufferFlags flags,
@@ -363,7 +363,7 @@ internal sealed class WindowsMicrophoneCaptureSession : IDisposable, IAsyncDispo
         PublishStatistics();
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=C7D75D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=7; CL=5; Fingerprint=C7D75D
     // Hairs-Falsified-If: Invoking _statisticsChanged while holding _statisticsGate deadlocks on reentrant calls or reads inconsistent snapshot metrics against atomic counters.
     // Hairs-Human:        PENDING
     private void PublishStatistics()
@@ -376,14 +376,14 @@ internal sealed class WindowsMicrophoneCaptureSession : IDisposable, IAsyncDispo
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=99E5E9
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=99E5E9
     // Hairs-Human:        PENDING
     private static Exception TranslateFailure(Exception exception) => exception is InputMicrophoneException
         ? exception
         : new InputMicrophoneException(new InputFault(InputErrorCategory.NativeFailure,
             "WASAPI microphone capture failed.", exception, nativeFacility: "WASAPI"));
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=84B8AF
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; CS=7; CL=5; Fingerprint=84B8AF
     // Hairs-Human:        PENDING
     private void ReportCallbackFailure(Exception exception) =>
         _diagnostics.Write(new InputDiagnosticEvent(InputDiagnosticLevel.Error, "microphone.callback.failed",

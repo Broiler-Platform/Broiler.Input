@@ -19,11 +19,11 @@ using System;
 
 namespace Broiler.Input.Keyboard;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=B7C691
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=B7C691
 // Hairs-Human:        PENDING
 public readonly record struct KeyboardKey
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=AE8134
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=AE8134
     // Hairs-Human:        PENDING
     public KeyboardKey(string name)
     {
@@ -37,11 +37,11 @@ public readonly record struct KeyboardKey
 
     public static KeyboardKey Unknown { get; } = new("Unknown");
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=5E8F03
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=5E8F03
     // Hairs-Human:        PENDING
     public static KeyboardKey FromName(string name) => new(name);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=659C67
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=659C67
     // Hairs-Human:        PENDING
     public override string ToString() => Name;
 }

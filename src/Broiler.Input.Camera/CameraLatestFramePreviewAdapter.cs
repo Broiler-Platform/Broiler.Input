@@ -20,7 +20,7 @@ using System.Threading;
 
 namespace Broiler.Input.Camera;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=087049
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; CS=8; CL=3; Fingerprint=087049
 // Hairs-Falsified-If: Locking _gate while calling _device.FrameReady -= OnFrameReady or _latestFrame.Dispose() deadlocks if _device raises FrameReady under an external lock, or leaks a frame if Dispose races before subscription completes.
 // Hairs-Human:        PENDING
 public sealed class CameraLatestFramePreviewAdapter : IDisposable
@@ -30,7 +30,7 @@ public sealed class CameraLatestFramePreviewAdapter : IDisposable
     private CameraFrameLease? _latestFrame;
     private bool _disposed;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=972A9F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=8; CL=3; Fingerprint=972A9F
     // Hairs-Human:        PENDING
     public CameraLatestFramePreviewAdapter(CameraInputDevice device)
     {
@@ -38,7 +38,7 @@ public sealed class CameraLatestFramePreviewAdapter : IDisposable
         _device.FrameReady += OnFrameReady;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=D5EAA5
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=8; CL=3; Fingerprint=D5EAA5
     // Hairs-Falsified-If: TryAcquireLatest returns a disposed or null-guarded lease incorrectly if _gate synchronization is bypassed, or fails to clear _latestFrame causing double-Dispose.
     // Hairs-Human:        PENDING
     public bool TryAcquireLatest(out CameraFrameLease? frame)
@@ -51,7 +51,7 @@ public sealed class CameraLatestFramePreviewAdapter : IDisposable
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=D797A6
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=8; CL=3; Fingerprint=D797A6
     // Hairs-Falsified-If: Dispose() holds _gate while unsubscribing _device.FrameReady -= OnFrameReady, risking deadlock if OnFrameReady is invoked synchronously from a thread holding another lock.
     // Hairs-Human:        PENDING
     public void Dispose()
@@ -68,7 +68,7 @@ public sealed class CameraLatestFramePreviewAdapter : IDisposable
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=DA72FC
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=8; CL=3; Fingerprint=DA72FC
     // Hairs-Falsified-If: OnFrameReady fails to dispose inputEvent.Frame when _disposed is true or fails to dispose the superseded _latestFrame under _gate, leaking frame buffers.
     // Hairs-Human:        PENDING
     private void OnFrameReady(CameraFrameReadyEvent inputEvent)

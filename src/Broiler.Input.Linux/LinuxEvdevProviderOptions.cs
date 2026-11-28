@@ -19,12 +19,12 @@ using System;
 
 namespace Broiler.Input.Linux;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=580D1E
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=7; CL=5; Fingerprint=580D1E
 // Hairs-Human:        PENDING
 public sealed record LinuxEvdevProviderOptions(string InputDirectory = LinuxEventDeviceAccessProbe.DefaultInputDirectory,
     string SysfsInputRoot = "/sys/class/input", bool AcknowledgeRawBackgroundInput = false, int PollTimeoutMilliseconds = 50)
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=1AA8E0
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=7; CL=5; Fingerprint=1AA8E0
     // Hairs-Human:        PENDING
     public void ValidateRawAccess()
     {
@@ -35,7 +35,7 @@ public sealed record LinuxEvdevProviderOptions(string InputDirectory = LinuxEven
             throw new ArgumentOutOfRangeException(nameof(PollTimeoutMilliseconds), "Linux evdev poll timeout must be positive.");
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=894829
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; CS=7; CL=5; Fingerprint=894829
     // Hairs-Human:        PENDING
     public LinuxEvdevProviderOptions Normalize() =>
         this with

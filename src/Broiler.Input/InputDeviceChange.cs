@@ -17,7 +17,7 @@
 
 namespace Broiler.Input;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=C2BAFC
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; CS=9; CL=2; Fingerprint=C2BAFC
 // Hairs-Human:        PENDING
 public sealed class InputDeviceChange(InputDeviceChangeKind kind, InputDeviceDescriptor descriptor, InputTimestamp timestamp)
 {

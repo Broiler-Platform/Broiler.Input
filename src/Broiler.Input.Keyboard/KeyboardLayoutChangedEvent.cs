@@ -17,7 +17,7 @@
 
 namespace Broiler.Input.Keyboard;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=B3B766
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; CS=9; CL=2; Fingerprint=B3B766
 // Hairs-Human:        PENDING
 public readonly record struct KeyboardLayoutChangedEvent(InputEventHeader Header, nint NativeKeyboardLayout, 
     int CharacterSet, string? LayoutName = null, InputEventSource Source = InputEventSource.Semantic);

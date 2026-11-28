@@ -19,11 +19,11 @@ using System;
 
 namespace Broiler.Input.Text;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=D02A46
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=9; CL=2; Fingerprint=D02A46
 // Hairs-Human:        PENDING
 public abstract class TextInputDevice : InputDevice
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=4C3550
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=4C3550
     // Hairs-Human:        PENDING
     protected TextInputDevice(InputDeviceDescriptor descriptor, IInputClock? clock = null) : base(descriptor, clock)
     {
@@ -31,15 +31,15 @@ public abstract class TextInputDevice : InputDevice
             throw new ArgumentException("Text input devices currently use keyboard descriptors.", nameof(descriptor));
     }
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=84515A
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; CS=9; CL=2; Fingerprint=84515A
     // Hairs-Human:        PENDING
     public event Action<TextInputEvent>? TextInput;
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=0BCDA0
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; CS=9; CL=2; Fingerprint=0BCDA0
     // Hairs-Human:        PENDING
     public event Action<TextCompositionEvent>? CompositionChanged;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=16614F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=16614F
     // Hairs-Human:        PENDING
     protected void RaiseTextInput(TextInputEvent inputEvent)
     {
@@ -47,7 +47,7 @@ public abstract class TextInputDevice : InputDevice
             TextInput?.Invoke(inputEvent);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=4AAC9D
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=4AAC9D
     // Hairs-Human:        PENDING
     protected void RaiseCompositionChanged(TextCompositionEvent inputEvent)
     {

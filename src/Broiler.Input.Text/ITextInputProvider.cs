@@ -21,6 +21,6 @@ namespace Broiler.Input.Text;
 /// Discovers and opens text/IME devices, mirroring
 /// <c>Broiler.Input.Keyboard.IKeyboardInputProvider</c>.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=E9E6A0
+// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=E9E6A0
 // Hairs-Human:        PENDING
 public interface ITextInputProvider : IInputProvider<TextInputDevice, TextInputOpenOptions> { }

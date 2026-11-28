@@ -19,7 +19,7 @@ using System;
 
 namespace Broiler.Input;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=E84438
+// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=E84438
 // Hairs-Human:        PENDING
 public sealed class InputDeviceStateChangedEventArgs(InputDeviceState previousState,
     InputDeviceState currentState, InputTimestamp timestamp) : EventArgs

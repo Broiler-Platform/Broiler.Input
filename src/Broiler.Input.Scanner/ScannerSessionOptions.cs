@@ -19,11 +19,11 @@ using System;
 
 namespace Broiler.Input.Scanner;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=0C0784
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=9; CL=2; Fingerprint=0C0784
 // Hairs-Human:        PENDING
 public sealed record ScannerSessionOptions
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=3813BC
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=9; CL=2; Fingerprint=3813BC
     // Hairs-Human:        PENDING
     public ScannerSessionOptions(InputDeliveryOptions? deliveryOptions = null,
         ScannerDeliveryMode deliveryMode = ScannerDeliveryMode.LossSensitiveBatch,

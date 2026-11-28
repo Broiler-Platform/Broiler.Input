@@ -17,7 +17,7 @@
 
 namespace Broiler.Input.Camera;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=5A9303
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; CS=8; CL=3; Fingerprint=5A9303
 // Hairs-Human:        PENDING
 public readonly record struct CameraCaptureStatistics(long CapturedCount, long DeliveredCount, long DroppedNewestCount,
     long DroppedOldestCount, long FormatChangedCount, long DiscontinuousCount, int QueueDepth);

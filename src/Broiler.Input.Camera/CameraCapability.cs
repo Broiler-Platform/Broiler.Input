@@ -17,6 +17,6 @@
 
 namespace Broiler.Input.Camera;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=087B54
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; CS=8; CL=3; Fingerprint=087B54
 // Hairs-Human:        PENDING
 public sealed record CameraCapability(CameraFormat Format, string NativeSubtype, bool IsDefault = false);

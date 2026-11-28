@@ -17,7 +17,7 @@
 
 namespace Broiler.Input.Keyboard;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=FDFCE8
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; CS=9; CL=2; Fingerprint=FDFCE8
 // Hairs-Human:        PENDING
 public readonly record struct KeyboardDeadKeyEvent(InputEventHeader Header, string Text, int NativeKeyCode, 
     bool IsSystemKey = false, InputEventSource Source = InputEventSource.Semantic);

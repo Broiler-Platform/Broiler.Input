@@ -20,7 +20,7 @@ using System.Threading;
 
 namespace Broiler.Input.Scanner;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; Fingerprint=35536D
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=2; CS=9; CL=2; Fingerprint=35536D
 // Hairs-Falsified-If: CaptureStatistics reads or writes _captureStatistics outside _statisticsGate, or TransitionCaptureTo mutates _captureState and LastFaultCode concurrently without synchronization causing torn state or duplicate transitions.
 // Hairs-Human:        PENDING
 public abstract class ScannerInputDevice : InputDevice
@@ -29,7 +29,7 @@ public abstract class ScannerInputDevice : InputDevice
     private ScannerCaptureStatistics _captureStatistics;
     private readonly Lock _statisticsGate = new();
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=FAC55B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=9; CL=2; Fingerprint=FAC55B
     // Hairs-Human:        PENDING
     protected ScannerInputDevice(InputDeviceDescriptor descriptor, IInputClock? clock = null,
         IInputDiagnosticSink? diagnostics = null) : base(descriptor, clock, diagnostics)
@@ -38,15 +38,15 @@ public abstract class ScannerInputDevice : InputDevice
             throw new ArgumentException("Scanner devices require a scanner descriptor.", nameof(descriptor));
     }
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=B7B0BE
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; CS=9; CL=2; Fingerprint=B7B0BE
     // Hairs-Human:        PENDING
     public event Action<ScannerPageReadyEvent>? PageReady;
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=7495A0
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; CS=9; CL=2; Fingerprint=7495A0
     // Hairs-Human:        PENDING
     public event Action<ScannerCaptureStateChangedEvent>? CaptureStateChanged;
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=F2EC47
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; CS=9; CL=2; Fingerprint=F2EC47
     // Hairs-Human:        PENDING
     public event Action<ScannerProgressEvent>? ProgressChanged;
 
@@ -54,7 +54,7 @@ public abstract class ScannerInputDevice : InputDevice
 
     public ScannerFaultCode LastFaultCode { get; private set; }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=C2FFAF
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=9; CL=2; Fingerprint=C2FFAF
     // Hairs-Falsified-If: CaptureStatistics reads _captureStatistics without holding _statisticsGate, allowing torn reads of the multi-field struct.
     // Hairs-Human:        PENDING
     public ScannerCaptureStatistics CaptureStatistics
@@ -64,7 +64,7 @@ public abstract class ScannerInputDevice : InputDevice
 
     public ScannerFormat? NegotiatedFormat { get; private set; }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=336526
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=9; CL=2; Fingerprint=336526
     // Hairs-Human:        PENDING
     protected void RaisePageReady(ScannerPageLease page, InputEventHeader? header = null)
     {
@@ -74,7 +74,7 @@ public abstract class ScannerInputDevice : InputDevice
         PageReady?.Invoke(new ScannerPageReadyEvent(header ?? NextEventHeader(page.Timestamp), page));
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=EF9D74
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=9; CL=2; Fingerprint=EF9D74
     // Hairs-Human:        PENDING
     protected void RaiseProgressChanged(long pageNumber, double progressFraction, long bytesTransferred,
         InputEventHeader? header = null)
@@ -85,12 +85,12 @@ public abstract class ScannerInputDevice : InputDevice
             progressFraction, bytesTransferred));
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=F54A10
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=F54A10
     // Hairs-Human:        PENDING
     protected void SetNegotiatedFormat(ScannerFormat format) =>
         NegotiatedFormat = format ?? throw new ArgumentNullException(nameof(format));
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=31BC87
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=9; CL=2; Fingerprint=31BC87
     // Hairs-Falsified-If: SetCaptureStatistics writes _captureStatistics without holding _statisticsGate, causing a data race or torn struct write with concurrent CaptureStatistics reads.
     // Hairs-Human:        PENDING
     protected void SetCaptureStatistics(ScannerCaptureStatistics statistics)
@@ -98,7 +98,7 @@ public abstract class ScannerInputDevice : InputDevice
         lock (_statisticsGate) _captureStatistics = statistics;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=7D5A55
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=9; CL=2; Fingerprint=7D5A55
     // Hairs-Human:        PENDING
     protected void TransitionCaptureTo(ScannerCaptureState state, InputFault? fault = null,
         ScannerFaultCode faultCode = ScannerFaultCode.None)
@@ -114,11 +114,11 @@ public abstract class ScannerInputDevice : InputDevice
             fault, faultCode));
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=BF61FB
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=BF61FB
     // Hairs-Human:        PENDING
     protected void MarkCaptureCompleted() => TransitionCaptureTo(ScannerCaptureState.Completed);
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=E50964
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=9; CL=2; Fingerprint=E50964
     // Hairs-Human:        PENDING
     protected void MarkCaptureInvalidated(InputFault fault, ScannerFaultCode faultCode = ScannerFaultCode.None)
     {
@@ -128,7 +128,7 @@ public abstract class ScannerInputDevice : InputDevice
             MarkUnavailable(fault);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=A5B961
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=9; CL=2; Fingerprint=A5B961
     // Hairs-Human:        PENDING
     protected void MarkCaptureFaulted(InputFault fault, ScannerFaultCode faultCode = ScannerFaultCode.None)
     {

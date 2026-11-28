@@ -17,7 +17,7 @@
 
 namespace Broiler.Input.Camera;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=974614
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; CS=9; CL=2; Fingerprint=974614
 // Hairs-Human:        PENDING
 public readonly record struct CameraCaptureStateChangedEvent(CameraCaptureState PreviousState,
     CameraCaptureState CurrentState, InputTimestamp Timestamp, InputFault? Fault);

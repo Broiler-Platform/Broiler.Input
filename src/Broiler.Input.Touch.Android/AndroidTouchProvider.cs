@@ -23,7 +23,7 @@ namespace Broiler.Input.Touch.Android;
 /// <summary>
 /// Opens <see cref="AndroidTouchInputDevice"/> instances for touch devices the host has registered.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=0F756B
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=7; CL=5; Fingerprint=0F756B
 // Hairs-Human:        PENDING
 public sealed class AndroidTouchProvider(AndroidCoordinateSpace? coordinateSpace = null, AndroidUptimeInputClock? clock = null) :
     AndroidInputProvider<TouchInputDevice, TouchOpenOptions>(clock), ITouchInputProvider
@@ -38,7 +38,7 @@ public sealed class AndroidTouchProvider(AndroidCoordinateSpace? coordinateSpace
     /// Android device ids should call <see cref="AndroidInputProvider{TDevice,TOptions}.RegisterDevice"/>
     /// with an <see cref="AndroidInputDescriptors.Touch"/> descriptor instead.
     /// </summary>
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=DD9905
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=DD9905
     // Hairs-Human:        PENDING
     public InputDeviceDescriptor RegisterDefaultTouchScreen()
     {
@@ -47,7 +47,7 @@ public sealed class AndroidTouchProvider(AndroidCoordinateSpace? coordinateSpace
         return descriptor;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=18F4C1
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=7; CL=5; Fingerprint=18F4C1
     // Hairs-Human:        PENDING
     protected override TouchInputDevice CreateDevice(InputDeviceDescriptor descriptor, TouchOpenOptions options)
     {

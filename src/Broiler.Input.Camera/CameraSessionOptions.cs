@@ -17,11 +17,11 @@
 
 namespace Broiler.Input.Camera;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=D26827
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; CS=9; CL=2; Fingerprint=D26827
 // Hairs-Human:        PENDING
 public sealed record CameraSessionOptions
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=60D1BC
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; CS=9; CL=2; Fingerprint=60D1BC
     // Hairs-Human:        PENDING
     public CameraSessionOptions(InputDeliveryOptions? deliveryOptions = null,
         CameraFrameDeliveryMode deliveryMode = CameraFrameDeliveryMode.LatestFramePreview,

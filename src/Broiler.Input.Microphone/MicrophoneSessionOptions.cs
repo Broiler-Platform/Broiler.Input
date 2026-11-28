@@ -19,11 +19,11 @@ using System;
 
 namespace Broiler.Input.Microphone;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=A4EAC4
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=A4EAC4
 // Hairs-Human:        PENDING
 public sealed record MicrophoneSessionOptions
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=14744F
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=9; CL=2; Fingerprint=14744F
     // Hairs-Human:        PENDING
     public MicrophoneSessionOptions(InputDeliveryOptions? deliveryOptions = null, bool reportSilence = true, 
         bool reportDiscontinuities = true, TimeSpan? requestedLatency = null)

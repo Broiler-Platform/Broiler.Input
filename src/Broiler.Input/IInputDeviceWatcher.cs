@@ -19,11 +19,11 @@ using System;
 
 namespace Broiler.Input;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=2763FE
+// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=2763FE
 // Hairs-Human:        PENDING
 public interface IInputDeviceWatcher
 {
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=6583A9
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=6583A9
     // Hairs-Human:        PENDING
     event Action<InputDeviceChange>? DeviceChanged;
 }

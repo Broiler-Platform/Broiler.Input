@@ -17,6 +17,6 @@
 
 namespace Broiler.Input.Camera;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=3A6D80
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; CS=9; CL=2; Fingerprint=3A6D80
 // Hairs-Human:        PENDING
 public readonly record struct CameraFrameReadyEvent(InputEventHeader Header, CameraFrameLease Frame);

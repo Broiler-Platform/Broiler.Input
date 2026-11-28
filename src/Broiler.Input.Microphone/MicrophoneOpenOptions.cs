@@ -19,11 +19,11 @@ using System;
 
 namespace Broiler.Input.Microphone;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=9F0591
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=9F0591
 // Hairs-Human:        PENDING
 public sealed record MicrophoneOpenOptions
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=4708CB
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=4708CB
     // Hairs-Human:        PENDING
     public MicrophoneOpenOptions(MicrophoneFormat? preferredFormat = null, MicrophoneSessionOptions? sessionOptions = null, 
         MicrophoneEndpointRole role = MicrophoneEndpointRole.Console)
@@ -41,7 +41,7 @@ public sealed record MicrophoneOpenOptions
 
     public static MicrophoneOpenOptions Default { get; } = new();
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=61D712
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=9; CL=2; Fingerprint=61D712
     // Hairs-Human:        PENDING
     public static MicrophoneOpenOptions WithPreferredFormat(MicrophoneFormat format)
     {

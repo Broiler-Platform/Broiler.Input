@@ -28,6 +28,6 @@ namespace Broiler.Input.Text;
 /// Emit <see cref="TextCompositionState.Cancelled"/> for an in-flight composition when the editor
 /// loses focus, rather than leaving a stale pre-edit in the document.
 /// </param>
-// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=9A4548
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; CS=9; CL=2; Fingerprint=9A4548
 // Hairs-Human:        PENDING
 public sealed record TextInputOpenOptions(bool ReportComposition = true, bool CancelCompositionOnFocusLoss = true);

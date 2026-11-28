@@ -17,6 +17,6 @@
 
 namespace Broiler.Input.Keyboard;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=439F41
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; CS=9; CL=2; Fingerprint=439F41
 // Hairs-Human:        PENDING
 public sealed record KeyboardOpenOptions(bool ReceiveText = true, bool ConsumeSystemKeyMessages = false);

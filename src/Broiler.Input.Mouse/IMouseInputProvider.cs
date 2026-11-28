@@ -17,6 +17,6 @@
 
 namespace Broiler.Input.Mouse;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=EAD4B5
+// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=EAD4B5
 // Hairs-Human:        PENDING
 public interface IMouseInputProvider : IInputProvider<MouseInputDevice, MouseOpenOptions> { }

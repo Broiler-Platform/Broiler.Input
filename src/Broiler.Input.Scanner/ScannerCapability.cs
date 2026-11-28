@@ -21,11 +21,11 @@ using System.Linq;
 
 namespace Broiler.Input.Scanner;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=F7D0A6
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; CS=8; CL=3; Fingerprint=F7D0A6
 // Hairs-Human:        PENDING
 public sealed record ScannerCapability
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=7908B8
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=8; CL=3; Fingerprint=7908B8
     // Hairs-Human:        PENDING
     public ScannerCapability(ScannerSourceKind source, int minDpi, int maxDpi, int stepDpi,
         int maxWidthMicrons, int maxHeightMicrons, IEnumerable<ScannerPixelFormat> supportedPixelFormats,

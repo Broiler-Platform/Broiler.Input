@@ -19,11 +19,11 @@ using System;
 
 namespace Broiler.Input.Windows;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=BBFBD9
+// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=BBFBD9
 // Hairs-Human:        PENDING
 public interface IWindowsInputHost
 {
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=8E0398
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=8E0398
     // Hairs-Human:        PENDING
     event Action<WindowsInputMessage>? MessageReceived;
 
@@ -31,7 +31,7 @@ public interface IWindowsInputHost
 
     bool IsOnHostThread { get; }
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=5DEA41
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=5DEA41
     // Hairs-Human:        PENDING
     bool TryPost(Action callback);
 }

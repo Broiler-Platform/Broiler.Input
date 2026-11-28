@@ -20,13 +20,13 @@ using System.Collections.Generic;
 
 namespace Broiler.Input;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=895D49
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; CS=9; CL=2; Fingerprint=895D49
 // Hairs-Human:        PENDING
 public sealed class InputDiagnosticEvent
 {
     private readonly IReadOnlyDictionary<string, string> _properties;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=BD6151
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=9; CL=2; Fingerprint=BD6151
     // Hairs-Human:        PENDING
     public InputDiagnosticEvent(InputDiagnosticLevel level, string name, InputTimestamp timestamp,
         InputDeviceId? deviceId = null, InputErrorCategory? errorCategory = null, 

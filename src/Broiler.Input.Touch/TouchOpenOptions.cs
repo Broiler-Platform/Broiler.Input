@@ -30,6 +30,6 @@ namespace Broiler.Input.Touch;
 /// device loses capture. Leaving it enabled is what keeps a backgrounded application from being
 /// left with a contact that never lifts.
 /// </param>
-// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=B8587A
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; CS=9; CL=2; Fingerprint=B8587A
 // Hairs-Human:        PENDING
 public sealed record TouchOpenOptions(bool ReportPressure = true, bool CancelContactsOnCaptureLoss = true);

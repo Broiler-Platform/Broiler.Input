@@ -17,7 +17,7 @@
 
 namespace Broiler.Input.Scanner;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=E2982F
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; CS=9; CL=2; Fingerprint=E2982F
 // Hairs-Human:        PENDING
 public readonly record struct ScannerCaptureStateChangedEvent(ScannerCaptureState PreviousState,
     ScannerCaptureState CurrentState, InputTimestamp Timestamp, InputFault? Fault = null,

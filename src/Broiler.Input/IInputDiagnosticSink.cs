@@ -17,16 +17,16 @@
 
 namespace Broiler.Input;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=F9FA17
+// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=F9FA17
 // Hairs-Human:        PENDING
 public interface IInputDiagnosticSink
 {
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=9FFB3D
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=9FFB3D
     // Hairs-Human:        PENDING
     void Write(InputDiagnosticEvent inputEvent);
 }
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=6E41A8
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; CS=9; CL=2; Fingerprint=6E41A8
 // Hairs-Human:        PENDING
 public sealed class NullInputDiagnosticSink : IInputDiagnosticSink
 {
@@ -36,7 +36,7 @@ public sealed class NullInputDiagnosticSink : IInputDiagnosticSink
     {
     }
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=DD3A9E
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=DD3A9E
     // Hairs-Human:        PENDING
     public void Write(InputDiagnosticEvent inputEvent)
     {

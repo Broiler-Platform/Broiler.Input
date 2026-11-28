@@ -19,11 +19,11 @@ using System;
 
 namespace Broiler.Input.Touch;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=483729
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=9; CL=2; Fingerprint=483729
 // Hairs-Human:        PENDING
 public abstract class TouchInputDevice : InputDevice
 {
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=DA9AC1
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=DA9AC1
     // Hairs-Human:        PENDING
     protected TouchInputDevice(InputDeviceDescriptor descriptor, IInputClock? clock = null) : base(descriptor, clock)
     {
@@ -31,11 +31,11 @@ public abstract class TouchInputDevice : InputDevice
             throw new ArgumentException("Touch devices require a touch descriptor.", nameof(descriptor));
     }
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; Fingerprint=4F8027
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=1; CS=9; CL=2; Fingerprint=4F8027
     // Hairs-Human:        PENDING
     public event Action<TouchContactEvent>? ContactChanged;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=7E0BCB
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=9; CL=2; Fingerprint=7E0BCB
     // Hairs-Human:        PENDING
     protected void RaiseContactChanged(TouchContactEvent inputEvent)
     {

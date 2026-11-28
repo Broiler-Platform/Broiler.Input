@@ -17,7 +17,7 @@
 
 namespace Broiler.Input.Mouse;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=E0E620
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; CS=9; CL=2; Fingerprint=E0E620
 // Hairs-Human:        PENDING
 public readonly record struct MouseMoveEvent(InputEventHeader Header, InputPoint Position, MouseButtons Buttons, 
     InputEventSource Source = InputEventSource.Semantic, InputModifiers Modifiers = InputModifiers.None);

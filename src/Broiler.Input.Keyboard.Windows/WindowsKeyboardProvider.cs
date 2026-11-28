@@ -23,7 +23,7 @@ using Broiler.Input.Windows;
 
 namespace Broiler.Input.Keyboard.Windows;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=A556D2
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=7; CL=5; Fingerprint=A556D2
 // Hairs-Falsified-If: OpenAsync/OpenDefaultAsync leaks WindowsKeyboardInputDevice on failure or RegisterRawInput passes an invalid HWND/coordinator.
 // Hairs-Human:        PENDING
 public sealed class WindowsKeyboardProvider(IInputClock? clock = null) : IKeyboardInputProvider, IInputDeviceWatcher, IWindowsInputMessageSink
@@ -31,7 +31,7 @@ public sealed class WindowsKeyboardProvider(IInputClock? clock = null) : IKeyboa
     private const int RawInputDeviceArrival = 1;
     private const int RawInputDeviceRemoval = 2;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=3147D0
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; CS=7; CL=5; Fingerprint=3147D0
     // Hairs-Human:        PENDING
     private static readonly InputDeviceDescriptor s_descriptor = new(InputDeviceId.FromOpaqueValue("windows:keyboard:semantic-message-source"),
         InputKind.Keyboard, "Windows keyboard message source", InputDeviceAvailability.Available,
@@ -44,11 +44,11 @@ public sealed class WindowsKeyboardProvider(IInputClock? clock = null) : IKeyboa
 
     private readonly IInputClock _clock = clock ?? WindowsInputClock.Shared;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=4910EE
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; CS=7; CL=5; Fingerprint=4910EE
     // Hairs-Human:        PENDING
     public event Action<InputDeviceChange>? DeviceChanged;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=2742FB
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=7; CL=5; Fingerprint=2742FB
     // Hairs-Human:        PENDING
     public bool ProcessMessage(in WindowsInputMessage message)
     {
@@ -59,7 +59,7 @@ public sealed class WindowsKeyboardProvider(IInputClock? clock = null) : IKeyboa
         return false;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=8A1D22
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=8A1D22
     // Hairs-Human:        PENDING
     public ValueTask<IReadOnlyList<InputDeviceDescriptor>> GetDevicesAsync(CancellationToken cancellationToken = default)
     {
@@ -67,7 +67,7 @@ public sealed class WindowsKeyboardProvider(IInputClock? clock = null) : IKeyboa
         return ValueTask.FromResult<IReadOnlyList<InputDeviceDescriptor>>([s_descriptor]);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=6968D5
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=7; CL=5; Fingerprint=6968D5
     // Hairs-Falsified-If: Created WindowsKeyboardInputDevice is leaked if device.OpenAsync throws or cancels before returning.
     // Hairs-Human:        PENDING
     public async ValueTask<KeyboardInputDevice> OpenAsync(InputDeviceDescriptor descriptor, KeyboardOpenOptions options,
@@ -78,7 +78,7 @@ public sealed class WindowsKeyboardProvider(IInputClock? clock = null) : IKeyboa
         return device;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=06B0F3
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=7; CL=5; Fingerprint=06B0F3
     // Hairs-Falsified-If: Created WindowsKeyboardInputDevice is leaked if device.OpenAsync throws or cancels before returning.
     // Hairs-Human:        PENDING
     public async ValueTask<WindowsKeyboardInputDevice> OpenDefaultAsync(KeyboardOpenOptions? options = null,
@@ -89,7 +89,7 @@ public sealed class WindowsKeyboardProvider(IInputClock? clock = null) : IKeyboa
         return device;
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; Fingerprint=8C1FFB
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=3; CS=7; CL=5; Fingerprint=8C1FFB
     // Hairs-Falsified-If: Unvalidated targetWindow HWND or unowned coordinator causes RegisterKeyboard to fail or leak the registration lease.
     // Hairs-Human:        PENDING
     public static WindowsRawInputRegistrationLease RegisterRawInput(IntPtr targetWindow,
@@ -99,7 +99,7 @@ public sealed class WindowsKeyboardProvider(IInputClock? clock = null) : IKeyboa
         return coordinator.RegisterKeyboard(targetWindow, options);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=52D431
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; CS=7; CL=5; Fingerprint=52D431
     // Hairs-Human:        PENDING
     private WindowsKeyboardInputDevice CreateDevice(InputDeviceDescriptor descriptor, KeyboardOpenOptions options)
     {
@@ -112,7 +112,7 @@ public sealed class WindowsKeyboardProvider(IInputClock? clock = null) : IKeyboa
         return new WindowsKeyboardInputDevice(descriptor, options, _clock);
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=CFAEC8
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=7; CL=5; Fingerprint=CFAEC8
     // Hairs-Human:        PENDING
     private static InputDeviceChangeKind ChangeKindFromWParam(IntPtr wParam) =>
         unchecked((int)(long)wParam) switch

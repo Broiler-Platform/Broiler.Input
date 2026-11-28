@@ -19,7 +19,7 @@ using System;
 
 namespace Broiler.Input.Scanner;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=AA45D0
+// Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=8; CL=3; Fingerprint=AA45D0
 // Hairs-Human:        PENDING
 public readonly record struct ScannerRegion
 {
@@ -27,7 +27,7 @@ public readonly record struct ScannerRegion
     private const double MicronsPerInch = 25_400.0;
     private const double MicronsPerThousandthOfInch = 25.4;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=73BF37
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=8; CL=3; Fingerprint=73BF37
     // Hairs-Human:        PENDING
     public ScannerRegion(int offsetXMicrons, int offsetYMicrons, int widthMicrons, int heightMicrons)
     {
@@ -57,7 +57,7 @@ public readonly record struct ScannerRegion
 
     public int HeightMicrons { get; }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=82E687
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=8; CL=3; Fingerprint=82E687
     // Hairs-Human:        PENDING
     public static ScannerRegion FromMillimeters(double offsetXMm, double offsetYMm, double widthMm, double heightMm) =>
         new(
@@ -66,7 +66,7 @@ public readonly record struct ScannerRegion
             checked((int)Math.Round(widthMm * MicronsPerMillimeter)),
             checked((int)Math.Round(heightMm * MicronsPerMillimeter)));
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=00E04B
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=8; CL=3; Fingerprint=00E04B
     // Hairs-Human:        PENDING
     public static ScannerRegion FromInches(double offsetXInches, double offsetYInches, double widthInches, double heightInches) =>
         new(
@@ -75,7 +75,7 @@ public readonly record struct ScannerRegion
             checked((int)Math.Round(widthInches * MicronsPerInch)),
             checked((int)Math.Round(heightInches * MicronsPerInch)));
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; Fingerprint=984604
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=0; CS=8; CL=3; Fingerprint=984604
     // Hairs-Human:        PENDING
     public static ScannerRegion FromThousandthsOfInch(int offsetXMils, int offsetYMils, int widthMils, int heightMils) =>
         new(

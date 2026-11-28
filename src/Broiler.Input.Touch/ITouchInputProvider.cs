@@ -21,6 +21,6 @@ namespace Broiler.Input.Touch;
 /// Discovers and opens touch devices, mirroring
 /// <c>Broiler.Input.Keyboard.IKeyboardInputProvider</c>.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=303807
+// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=303807
 // Hairs-Human:        PENDING
 public interface ITouchInputProvider : IInputProvider<TouchInputDevice, TouchOpenOptions> { }

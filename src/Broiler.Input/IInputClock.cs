@@ -19,7 +19,7 @@ using System.Diagnostics;
 
 namespace Broiler.Input;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=381A59
+// Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=381A59
 // Hairs-Human:        PENDING
 public interface IInputClock
 {
@@ -27,12 +27,12 @@ public interface IInputClock
 
     long Frequency { get; }
 
-    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; Fingerprint=F7FB6B
+    // Hairs-AI:           Origin=AI; IP=None; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=F7FB6B
     // Hairs-Human:        PENDING
     InputTimestamp GetTimestamp();
 }
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=800B06
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=800B06
 // Hairs-Human:        PENDING
 public sealed class StopwatchInputClock : IInputClock
 {
@@ -46,7 +46,7 @@ public sealed class StopwatchInputClock : IInputClock
 
     public long Frequency => Stopwatch.Frequency;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=AF9181
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; CS=9; CL=2; Fingerprint=AF9181
     // Hairs-Human:        PENDING
     public InputTimestamp GetTimestamp() => new(Stopwatch.GetTimestamp(), Stopwatch.Frequency, Name);
 }

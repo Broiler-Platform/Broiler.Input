@@ -21,7 +21,7 @@ using System.Threading.Tasks;
 
 namespace Broiler.Input.Linux;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=3B8A05
+// Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=4; CS=7; CL=5; Fingerprint=3B8A05
 // Hairs-Falsified-If: Concurrent Start and StopAsync calls race on _task or _cancellation, _cancellation is disposed while accessed, or StopAsync deadlocks when invoked from inside the read loop thread.
 // Hairs-Human:        PENDING
 internal sealed class LinuxReadLoopSession
@@ -31,7 +31,7 @@ internal sealed class LinuxReadLoopSession
     private CancellationTokenSource? _cancellation;
     private Task _task = Task.CompletedTask;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=4; Fingerprint=A54C22
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=4; CS=7; CL=5; Fingerprint=A54C22
     // Hairs-Falsified-If: _gate fails to prevent concurrent Start calls from overwriting _task or _cancellation, or cancellation.Dispose() runs while run(cancellation.Token) or StopAsync still uses it.
     // Hairs-Human:        PENDING
     public void Start(Action<CancellationToken> run, CancellationToken cancellationToken)
@@ -62,7 +62,7 @@ internal sealed class LinuxReadLoopSession
         }
     }
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; Fingerprint=B3E7B1
+    // Hairs-AI:           Origin=AI; IP=Low; Security=High; Resources=1; CS=7; CL=5; Fingerprint=B3E7B1
     // Hairs-Falsified-If: _cancellation?.Cancel() is invoked after disposal or _executing == this fails to detect reentrant StopAsync from the loop thread, causing a deadlock.
     // Hairs-Human:        PENDING
     public ValueTask StopAsync()

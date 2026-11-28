@@ -17,6 +17,6 @@
 
 namespace Broiler.Input.Microphone;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=49E912
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; CS=9; CL=2; Fingerprint=49E912
 // Hairs-Human:        PENDING
 public interface IMicrophoneInputProvider : IInputProvider<MicrophoneInputDevice, MicrophoneOpenOptions> { }

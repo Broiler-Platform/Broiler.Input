@@ -21,7 +21,7 @@ namespace Broiler.Input.Android;
 /// Numeric constants from <c>android.view.KeyEvent</c>: actions, meta-state bits, and the key codes
 /// the keyboard translation maps.
 /// </summary>
-// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=002A11
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; CS=9; CL=2; Fingerprint=002A11
 // Hairs-Human:        PENDING
 public static class AndroidKeyEventConstants
 {

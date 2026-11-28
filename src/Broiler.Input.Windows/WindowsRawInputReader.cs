@@ -23,7 +23,7 @@ using System.Runtime.Versioning;
 
 namespace Broiler.Input.Windows;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=103979
+// Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; CS=7; CL=5; Fingerprint=103979
 // Hairs-Falsified-If: GetRawInputData returns fewer bytes than RawInputHeader plus RawMouse or RawKeyboard before Marshal.PtrToStructure reads from the pinned buffer, or GCHandle.Free is skipped
 // Hairs-Human:        PENDING
 [SupportedOSPlatform("windows")]
@@ -32,7 +32,7 @@ public sealed partial class WindowsRawInputReader(IInputClock? clock = null)
 
     private readonly IInputClock _clock = clock ?? WindowsInputClock.Shared;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; Fingerprint=5BE356
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Critical; Resources=4; CS=7; CL=5; Fingerprint=5BE356
     // Hairs-Falsified-If: Marshal.PtrToStructure reads RawMouse or RawKeyboard from pinned buffer without verifying size >= Marshal.SizeOf<RawInputHeader>() + payload struct size, risking out-of-bounds unmanaged read.
     // Hairs-Human:        PENDING
     public bool TryRead(IntPtr rawInputHandle, out WindowsRawInputReport report)

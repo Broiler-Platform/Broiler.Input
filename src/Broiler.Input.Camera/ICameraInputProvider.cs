@@ -17,6 +17,6 @@
 
 namespace Broiler.Input.Camera;
 
-// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=973783
+// Hairs-AI:           Origin=AI; IP=None; Security=None; Resources=0; CS=9; CL=2; Fingerprint=973783
 // Hairs-Human:        PENDING
 public interface ICameraInputProvider : IInputProvider<CameraInputDevice, CameraOpenOptions> { }

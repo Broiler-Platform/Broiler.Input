@@ -21,13 +21,13 @@ using System.Linq;
 
 namespace Broiler.Input;
 
-// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=D77199
+// Hairs-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; CS=9; CL=2; Fingerprint=D77199
 // Hairs-Human:        PENDING
 public sealed class InputDeviceDescriptor
 {
     private readonly InputCapability[] _capabilities;
 
-    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; Fingerprint=EA8842
+    // Hairs-AI:           Origin=AI; IP=Low; Security=Medium; Resources=1; CS=9; CL=2; Fingerprint=EA8842
     // Hairs-Human:        PENDING
     public InputDeviceDescriptor(InputDeviceId id,InputKind kind,string displayName,
         InputDeviceAvailability availability = InputDeviceAvailability.Available,
